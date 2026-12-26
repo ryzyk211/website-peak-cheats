@@ -1,0 +1,711 @@
+.page {
+  position: relative;
+  z-index: 0;
+  padding-bottom: 72px;
+}
+
+.dotField {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.dotField::before {
+  content: "";
+  position: absolute;
+  inset: -8%;
+  background-image: radial-gradient(circle, rgba(145, 157, 218, 0.34) 1px, transparent 1.15px);
+  background-size: 22px 22px;
+  background-position: center;
+  mask-image: radial-gradient(ellipse 72% 68% at 50% 46%, #000 8%, rgba(0, 0, 0, 0.55) 42%, transparent 74%);
+  -webkit-mask-image: radial-gradient(ellipse 72% 68% at 50% 46%, #000 8%, rgba(0, 0, 0, 0.55) 42%, transparent 74%);
+}
+
+.dotField::after {
+  content: "";
+  position: absolute;
+  inset: 12% 8%;
+  background: radial-gradient(ellipse 60% 50% at 50% 40%, rgba(145, 157, 218, 0.1), transparent 72%);
+}
+
+.dotFieldWide::before {
+  background-size: 26px 26px;
+  mask-image: radial-gradient(ellipse 88% 70% at 50% 50%, #000 12%, rgba(0, 0, 0, 0.45) 48%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 88% 70% at 50% 50%, #000 12%, rgba(0, 0, 0, 0.45) 48%, transparent 78%);
+}
+
+.hero {
+  position: relative;
+  padding: 156px 0 28px;
+}
+
+.hero .dotField {
+  top: 108px;
+  right: 6%;
+  bottom: 14%;
+  left: 6%;
+}
+
+.hero .dotField::before {
+  inset: 0;
+  mask-image: radial-gradient(ellipse 62% 54% at 50% 40%, #000 4%, rgba(0, 0, 0, 0.48) 36%, transparent 68%);
+  -webkit-mask-image: radial-gradient(ellipse 62% 54% at 50% 40%, #000 4%, rgba(0, 0, 0, 0.48) 36%, transparent 68%);
+}
+
+.hero .dotField::after {
+  inset: 32% 28%;
+  background: radial-gradient(ellipse 48% 40% at 50% 42%, rgba(145, 157, 218, 0.055), transparent 68%);
+}
+
+.hero :global(.container),
+.section :global(.container) {
+  position: relative;
+  z-index: 1;
+}
+
+.heroInner {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  text-align: center;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.hero h1,
+.sectionHead h2,
+.ctaCard h2 {
+  margin: 0;
+  font-size: 40px;
+  line-height: 1.12;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.hero h1 span {
+  color: var(--primary);
+  background-image: var(--primary-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero p,
+.sectionHead p,
+.ctaCard p {
+  margin: 0;
+  max-width: 620px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.heroActionsWide {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  max-width: 680px;
+}
+
+.heroActionsWide :global(.button) {
+  width: 100%;
+  min-width: 0;
+}
+
+.ghostButton {
+  min-width: 0;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.ghostButton:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.statRow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  max-width: 680px;
+  margin-top: 14px;
+}
+
+.statCard {
+  --stat-accent: var(--primary);
+  --stat-accent-rgb: var(--primary-rgb);
+  --stat-accent-soft: var(--primary-soft);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-height: 132px;
+  padding: 16px 12px 14px;
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 50% -10%, rgba(var(--stat-accent-rgb), 0.22), transparent 58%),
+    rgba(25, 25, 25, 0.82);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 10px 24px rgba(0, 0, 0, 0.18);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.statCard::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(var(--stat-accent-rgb), 0.55), transparent);
+}
+
+.statCard:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 0 0 1px rgba(var(--stat-accent-rgb), 0.28),
+    0 14px 28px rgba(0, 0, 0, 0.24);
+}
+
+.statFree {
+  --stat-accent: #7eb4e4;
+  --stat-accent-rgb: 126, 180, 228;
+  --stat-accent-soft: rgba(126, 180, 228, 0.16);
+}
+
+.statDiscount {
+  --stat-accent: #919dda;
+  --stat-accent-rgb: 145, 157, 218;
+  --stat-accent-soft: rgba(145, 157, 218, 0.18);
+}
+
+.statVip {
+  --stat-accent: #a894d8;
+  --stat-accent-rgb: 168, 148, 216;
+  --stat-accent-soft: rgba(168, 148, 216, 0.16);
+}
+
+.statLive {
+  --stat-accent: #8aa8e6;
+  --stat-accent-rgb: 138, 168, 230;
+  --stat-accent-soft: rgba(138, 168, 230, 0.16);
+}
+
+.statIcon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  color: var(--stat-accent);
+  background: var(--stat-accent-soft);
+  box-shadow: 0 0 0 1px rgba(var(--stat-accent-rgb), 0.16);
+}
+
+.statCard strong {
+  margin-top: 2px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.statCard > span:not(.statIcon) {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+
+.section {
+  position: relative;
+  padding: 42px 0 8px;
+}
+
+.sectionHead {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--primary);
+  background-image: var(--primary-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.stepGrid,
+.toolGrid,
+.packGrid,
+.addonGrid,
+.tierGrid {
+  display: grid;
+  gap: 12px;
+}
+
+.stepGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.stepCard,
+.toolCard,
+.packCard,
+.addonCard,
+.tierCard,
+.ctaCard,
+.tierBlock,
+.embedWindow {
+  border-radius: 18px;
+  background: rgba(25, 25, 25, 0.78);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.055);
+}
+
+.stepCard,
+.toolCard,
+.packCard,
+.addonCard {
+  padding: 18px;
+}
+
+.stepCard h3,
+.toolCard h3,
+.packCard h3,
+.addonCard h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.stepCard p,
+.toolCard p,
+.addonCard p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.stepMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.stepNum {
+  color: var(--muted-2);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.stepIcon,
+.toolIcon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  color: var(--primary);
+  --icon-paint: var(--brand-paint);
+  background: var(--primary-soft);
+}
+
+.toolGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.toolCard {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.toolCard h3 {
+  margin-bottom: 4px;
+}
+
+.packGrid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-top: 8px;
+}
+
+.packCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 196px;
+}
+
+.packPopular {
+  box-shadow:
+    inset 0 0 0 1px rgba(var(--primary-rgb), 0.42),
+    0 12px 28px rgba(var(--primary-rgb), 0.12);
+}
+
+.packVip {
+  box-shadow: inset 0 0 0 1px rgba(232, 196, 104, 0.38);
+}
+
+.packBadge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.packBadgeVip {
+  background: rgba(232, 196, 104, 0.14);
+  color: #e8c468;
+}
+
+.packPay,
+.packCredit {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--muted-2);
+  font-size: 12px;
+}
+
+.packPay strong,
+.packCredit strong {
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.packCredit em {
+  font-style: normal;
+  color: var(--success);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.packUnlock,
+.packUnlockMuted {
+  margin: auto 0 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--primary);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.packUnlockMuted {
+  color: var(--muted-2);
+}
+
+.tierBlock {
+  margin-top: 16px;
+  padding: 16px;
+}
+
+.tierIntro {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.tierIntro svg {
+  margin-top: 2px;
+  color: var(--primary);
+  --icon-paint: var(--brand-paint);
+}
+
+.tierIntro strong,
+.tierIntro span {
+  display: block;
+}
+
+.tierIntro span {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.tierGrid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.tierCard {
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.tierCard small {
+  color: var(--muted-2);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.tierCard strong {
+  display: block;
+  margin: 6px 0 4px;
+  font-size: 26px;
+  letter-spacing: -0.04em;
+}
+
+.tierCard span {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.embedBlock {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.sandboxAnnounce {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 32px;
+  padding: 8px 16px;
+  box-sizing: border-box;
+  background: var(--primary-gradient);
+  color: #fff;
+  font-weight: 200;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.25;
+  border-radius: 12px 12px 0 0;
+}
+
+.sandboxAnnounce a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  opacity: 0.92;
+}
+
+.sandboxAnnounce a:hover {
+  opacity: 1;
+}
+
+.embedWindow {
+  overflow: hidden;
+  width: 100%;
+  background: #101014;
+  border-radius: 0 0 18px 18px;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 24px 60px rgba(0, 0, 0, 0.38);
+}
+
+.embedStage {
+  position: relative;
+  overflow: hidden;
+  background: #0b0b10;
+}
+
+.embedFrame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 0;
+  transform-origin: top left;
+  background: #121212;
+}
+
+.embedLoading {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  background: #0b0b10;
+  pointer-events: none;
+}
+
+.embedSpinner {
+  width: 22px;
+  height: 22px;
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.addonGrid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.addonTop {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.addonTop strong {
+  color: var(--primary);
+  background-image: var(--primary-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 15px;
+}
+
+.ctaSection {
+  padding-top: 20px;
+}
+
+.ctaCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 28px;
+  background:
+    radial-gradient(circle at 12% 20%, rgba(var(--primary-rgb), 0.16), transparent 42%),
+    rgba(25, 25, 25, 0.86);
+}
+
+.ctaCard > div:first-child {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.ctaCard h2 {
+  font-size: 28px;
+}
+
+@media (max-width: 1100px) {
+  .packGrid,
+  .addonGrid,
+  .tierGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stepGrid,
+  .ctaCard {
+    grid-template-columns: 1fr;
+  }
+
+  .ctaCard {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 720px) {
+  .hero {
+    padding-top: 132px;
+  }
+
+  .hero .dotField {
+    top: 72px;
+  }
+
+  .hero h1,
+  .sectionHead h2 {
+    font-size: 30px;
+  }
+
+  .statRow,
+  .toolGrid,
+  .packGrid,
+  .addonGrid,
+  .tierGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stepGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .sandboxAnnounce {
+    flex-direction: column;
+    gap: 6px;
+    padding: 7px 12px;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+  }
+}
+
+@media (max-width: 520px) {
+  .statRow,
+  .toolGrid,
+  .packGrid,
+  .addonGrid,
+  .tierGrid {
+    grid-template-columns: 1fr;
+  }
+}

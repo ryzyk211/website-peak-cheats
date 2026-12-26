@@ -1,0 +1,21 @@
+{
+  "name": "phantom-cheats.com",
+  "short_name": "phantom-cheats.com",
+  "icons": [
+    {
+      "src": "/images/phantom.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/phantom.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "theme_color": "#9783d1",
+  "background_color": "#0f0f10",
+  "display": "standalone"
+}
