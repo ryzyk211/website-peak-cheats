@@ -65,7 +65,7 @@ export async function GET(request) {
     return Response.json({
       ok: true,
       brand: {
-        color: brand.color || "#9783d1",
+        color: brand.color || "#1d70ff",
         brand_name: brand.brand_name || "",
         logo: brand.logo || "",
         discord_link: brand.discord_link || "",

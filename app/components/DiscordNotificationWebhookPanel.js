@@ -213,8 +213,8 @@ export function DiscordNotificationWebhookPanel({
       title: "Fortnite",
       description: "Updated to latest game patch",
       badges: [
-        { label: "UPDATE", color: "#9783d1" },
-        { label: "SECOND BADGE", color: "#1d4ed8" },
+        { label: "UPDATE", color: "#1d70ff" },
+        { label: "SECOND BADGE", color: "#00a2f5" },
       ],
       created_at: new Date().toISOString(),
     };
@@ -483,7 +483,7 @@ export function DiscordNotificationWebhookPanel({
       : "";
   const previewColor = previewBrand.custom_color_enabled
     ? previewBrand.custom_color || "#4baf72"
-    : normalizedBadgeColor || "#9783d1";
+    : normalizedBadgeColor || "#1d70ff";
   const previewName = previewBrand.display_name || "Webhook";
   const previewAvatar =
     previewBrand.avatar_url || "https://cdn.discordapp.com/embed/avatars/4.png";

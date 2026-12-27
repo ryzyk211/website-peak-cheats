@@ -1,4 +1,3 @@
-import LoaderLayoutClient from "./LoaderLayoutClient";
 import { createSiteMetadata } from "../../../lib/site-metadata";
 
 export const metadata = createSiteMetadata({
@@ -7,5 +6,5 @@ export const metadata = createSiteMetadata({
 });
 
 export default function LoaderLayout({ children }) {
-  return <LoaderLayoutClient>{children}</LoaderLayoutClient>;
+  return children;
 }

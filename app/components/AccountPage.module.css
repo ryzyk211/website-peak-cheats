@@ -212,95 +212,9 @@
   font-style: normal;
 }
 
-.winter {
-  position: absolute;
-  right: 18px;
-  bottom: -8px;
-  width: max(0px, min(100% - 450px, 420px));
-  pointer-events: none;
-}
-
-.packTile {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  width: min(100%, 390px);
-  margin-top: 26px;
-  padding: 13px 18px 13px 14px;
-  border: 1px solid rgba(var(--primary-end-rgb), 0.38);
-  border-radius: 15px;
-  background: linear-gradient(100deg, rgba(var(--primary-start-rgb), 0.34), rgba(20, 20, 26, 0.7) 62%);
-  color: #fff;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  transition: border-color 0.2s ease, transform 0.2s ease;
-}
-
-.packTile:hover {
-  border-color: rgba(var(--primary-end-rgb), 0.75);
-  transform: translateY(-2px);
-}
-
-.packTile > img {
-  width: 54px;
-  height: 54px;
-  object-fit: contain;
-}
-
-.packTile > span {
-  flex: 1;
-  min-width: 0;
-}
-
-.packTile strong,
-.packTile small,
-.gift strong,
-.gift small,
 .rowText strong,
-.rowText small,
-.switch strong,
-.switch small {
+.rowText small {
   display: block;
-}
-
-.packTile strong {
-  font-size: 14px;
-}
-
-.packTile small {
-  margin-top: 4px;
-  color: rgba(255, 255, 255, 0.62);
-  font-size: 12px;
-}
-
-.packTile > svg {
-  color: var(--primary-end);
-}
-
-.bar {
-  display: flex;
-  gap: 3px;
-  margin-top: 10px;
-}
-
-.bar i {
-  flex: 1;
-  height: 4px;
-  border-radius: 2px;
-  background: rgba(255, 255, 255, 0.2);
-}
-
-.bar i[data-status="opened"] {
-  background: var(--primary-end);
-}
-
-.bar i[data-status="missed"] {
-  background: rgba(255, 255, 255, 0.07);
-}
-
-.bar i[data-status="today"] {
-  background: rgba(255, 255, 255, 0.55);
 }
 
 /* Panels and rows */
@@ -348,185 +262,7 @@
   color: var(--primary-end);
 }
 
-.gift {
-  display: flex;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 14px;
-  background: linear-gradient(100deg, rgba(var(--rarity, var(--primary-rgb)), 0.16), rgba(255, 255, 255, 0.04) 46%);
-  transition: border-color 0.2s ease;
-}
-
-/* The second column is as wide as the widest code, so the separators stay in line. */
-.gifts {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 8px 0;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.gifts .gift {
-  display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: subgrid;
-}
-
-.gifts .giftOpen:last-child {
-  grid-column: 1 / -1;
-}
-
-.giftOpen {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  min-width: 0;
-  padding: 9px 6px 9px 12px;
-  border: 0;
-  border-radius: 14px;
-  background: none;
-  color: #fff;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-
-/* The right part of the gift, behind a separator. All of it copies the code. */
-.giftCode {
-  position: relative;
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 0 12px 0 22px;
-  border: 0;
-  border-radius: 0 13px 13px 0;
-  background: none;
-  color: #fff;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-
-.giftCode::before {
-  content: "";
-  position: absolute;
-  top: 9px;
-  bottom: 9px;
-  left: 0;
-  width: 1px;
-  background: rgba(255, 255, 255, 0.12);
-}
-
-.giftCode span {
-  font-size: 13px;
-  white-space: nowrap;
-}
-
-.giftCode code {
-  font-family: inherit;
-  font-size: 13px;
-  white-space: nowrap;
-  transition: filter 0.2s ease;
-}
-
 /* Hidden from people looking over the shoulder; touch screens cannot hover, so there it stays readable. */
-@media (hover: hover) {
-  .giftCode:not(:hover, :focus-visible) code {
-    filter: blur(5px);
-  }
-}
-
-.giftCode i {
-  display: grid;
-  flex-shrink: 0;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  color: rgba(255, 255, 255, 0.75);
-  transition: background 0.2s ease, color 0.2s ease;
-}
-
-.giftCode:hover i {
-  background: rgba(var(--rarity, var(--primary-rgb)), 0.28);
-  color: #fff;
-}
-
-.giftCode i[data-copied] {
-  background: rgba(84, 214, 140, 0.16);
-  color: rgb(104, 224, 156);
-}
-
-.giftOpen:focus-visible,
-.giftCode:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 2px;
-}
-
-.gift:hover {
-  border-color: rgba(var(--rarity, var(--primary-rgb)), 0.7);
-}
-
-.gift[data-rarity="common"] {
-  --rarity: 95, 208, 196;
-}
-
-.gift[data-rarity="rare"] {
-  --rarity: 96, 138, 245;
-}
-
-.gift[data-rarity="epic"] {
-  --rarity: 158, 104, 245;
-}
-
-.gift[data-rarity="legendary"] {
-  --rarity: 245, 172, 72;
-}
-
-.giftOpen > span:last-of-type {
-  flex: 1;
-  min-width: 0;
-}
-
-.gift strong {
-  font-size: 13px;
-}
-
-.gift small {
-  margin-top: 4px;
-  color: rgba(255, 255, 255, 0.6);
-  font-size: 12px;
-}
-
-.giftOpen > svg {
-  color: rgba(255, 255, 255, 0.5);
-}
-
-.giftCard {
-  display: grid;
-  flex-shrink: 0;
-  place-items: center;
-  width: 38px;
-  height: 52px;
-  border: 1px solid rgba(var(--rarity, var(--primary-rgb)), 0.8);
-  border-radius: 6px;
-  background: linear-gradient(150deg, rgba(var(--rarity, var(--primary-rgb)), 0.65), #15131f 85%);
-  transform: rotate(-5deg);
-  transition: transform 0.25s ease;
-}
-
-.gift:hover .giftCard {
-  transform: rotate(0deg) scale(1.06);
-}
-
-.giftCard img {
-  width: 30px;
-  height: 34px;
-  object-fit: contain;
-}
 
 .rows {
   margin: 0;
@@ -832,26 +568,6 @@
   border-radius: 999px;
 }
 
-.boneBar {
-  display: block;
-  width: 100%;
-  height: 4px;
-  margin-top: 10px;
-  border-radius: 2px;
-}
-
-.boneCard {
-  flex-shrink: 0;
-  width: 38px;
-  height: 52px;
-  border-radius: 6px;
-}
-
-.packTile[data-loading],
-.giftOpen[data-loading] {
-  pointer-events: none;
-}
-
 @keyframes shine {
   from {
     background-position: -60vw 0;
@@ -982,57 +698,6 @@
   text-align: right;
 }
 
-.switch {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  cursor: pointer;
-}
-
-.switch strong {
-  font-size: 13px;
-}
-
-.switch small {
-  margin-top: 5px;
-  color: rgba(255, 255, 255, 0.55);
-  font-size: 12px;
-}
-
-.switch input {
-  position: relative;
-  flex-shrink: 0;
-  width: 44px;
-  height: 25px;
-  margin: 0;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
-  appearance: none;
-  cursor: pointer;
-  transition: background 0.2s ease;
-}
-
-.switch input::after {
-  content: "";
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 19px;
-  height: 19px;
-  border-radius: 50%;
-  background: #fff;
-  transition: transform 0.2s ease;
-}
-
-.switch input:checked {
-  background: var(--primary-gradient);
-}
-
-.switch input:checked::after {
-  transform: translateX(19px);
-}
-
 .guest {
   display: grid;
   gap: 14px;
@@ -1056,8 +721,7 @@
 }
 
 .page a:focus-visible,
-.page button:focus-visible,
-.switch input:focus-visible {
+.page button:focus-visible {
   outline: 2px solid var(--primary-end);
   outline-offset: 2px;
 }
@@ -1108,10 +772,5 @@
 @media (prefers-reduced-motion: reduce) {
   .bone {
     animation: none;
-  }
-
-  .packTile:hover,
-  .gift:hover .giftCard {
-    transform: none;
   }
 }

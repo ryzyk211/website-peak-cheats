@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { artwork } from "./BestSellersShowcase";
 import ShelfNote from "./ShelfNote";
-import SnowCap from "./SnowCap";
 import styles from "./ProductShelf.module.css";
 
 function statusTone(status) {
@@ -14,7 +13,7 @@ function statusTone(status) {
   return value === "detected" ? styles.statusBad : styles.statusWarn;
 }
 
-function ShelfCard({ product, statuses, snowCap }) {
+function ShelfCard({ product, statuses }) {
   const art = artwork[product.slug] || {};
   // A card can group several products; by default it stands for the single product it links to.
   const slugs = product.productSlugs || [product.slug];
@@ -67,7 +66,6 @@ function ShelfCard({ product, statuses, snowCap }) {
             </span>
           </span>
         </Link>
-        <SnowCap className={styles.snow} variant={snowCap} />
       </div>
     </article>
   );
@@ -89,11 +87,11 @@ export default function ProductShelf({ products }) {
 
   return (
     <div className={styles.grid} data-reveal-group data-reveal-base="130">
-      {products.map((product, index) => (
-        <ShelfCard key={product.slug} product={product} statuses={statuses} snowCap={index} />
+      {products.map((product) => (
+        <ShelfCard key={product.slug} product={product} statuses={statuses} />
       ))}
       {/* Wide or as narrow as a product, whichever fills the last row. */}
-      <ShelfNote narrowCap={products.length % 2 ? products.length : null} />
+      <ShelfNote isNarrow={products.length % 2 === 1} />
     </div>
   );
 }

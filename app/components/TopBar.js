@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { DISCORD_INVITE_URL } from "../../lib/discord";
 import { useAuthUser, useIsClient } from "../../lib/use-auth-user";
-import HolidayCalendar from "./HolidayCalendar";
 import styles from "./TopBar.module.css";
 import UserMenu, { UserMenuPreview } from "./UserMenu";
 
@@ -14,12 +13,11 @@ import UserMenu, { UserMenuPreview } from "./UserMenu";
 const LINKS = [
   { key: "home", href: "/", label: "Home" },
   { key: "loader", href: "/loader", label: "Loader" },
-  { key: "reviews", href: "/reviews", label: "Reviews" },
   { key: "support", href: DISCORD_INVITE_URL, label: "Support", newTab: true },
   { key: "account", href: "/account", label: "Dashboard", needsUser: true },
 ];
 
-/** The bar at the top of every store page: pages, gift, cart and account. */
+/** The bar at the top of every store page: pages, cart and account. */
 export default function TopBar({ active, cartCount }) {
   const pathname = usePathname();
   const isClient = useIsClient();
@@ -32,8 +30,8 @@ export default function TopBar({ active, cartCount }) {
     <header className={styles.wrap}>
       <div className={`container ${styles.container}`}>
         <nav className={styles.bar} data-edge={pathname.startsWith("/product/") || undefined} aria-label="Main">
-          <Link className={styles.logo} href="/" aria-label="phantom-cheats.com home">
-            <img src="/images/phantom-cheats-header.png" alt="" />
+          <Link className={styles.logo} href="/" aria-label="peak-cheats.com home">
+            <img src="/images/peak-cheats-header.png" alt="" />
           </Link>
 
           <ul id="main-links" className={styles.links} data-open={isMenuOpen || undefined}>
@@ -51,7 +49,6 @@ export default function TopBar({ active, cartCount }) {
           </ul>
 
           <ul className={styles.actions}>
-            <HolidayCalendar />
             <li>
               <Link className={styles.cart} href="/cart" aria-label={`Cart with ${cartCount} products`}>
                 <ShoppingCart size={18} strokeWidth={2} aria-hidden="true" />

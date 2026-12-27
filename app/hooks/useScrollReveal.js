@@ -17,10 +17,6 @@ export const revealSelector = [
   ".cart-row",
   ".cart-summary-card",
   ".features-legend > div",
-  ".review-card-reveal",
-  ".reviews-pagination-arrow",
-  ".reviews-pagination-page",
-  ".reviews-pagination-ellipsis",
 ].join(",");
 
 export default function useScrollReveal() {

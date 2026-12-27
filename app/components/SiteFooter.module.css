@@ -38,18 +38,9 @@
   border-radius: 4px;
 }
 
-.footer svg[data-on] {
-  fill: #e5b04a;
-  stroke: #e5b04a;
-}
-
-/* About the shop and reviews */
+/* About the shop */
 
 .top {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 580px);
-  align-items: center;
-  gap: 48px 72px;
   padding-top: 72px;
   padding-bottom: 52px;
 }
@@ -114,177 +105,6 @@
   font-size: 26px;
   font-weight: 600;
   line-height: 1.15;
-}
-
-.reviews {
-  padding: 22px 24px 0;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 16px;
-  /* The same neutral tint as the other cards of the site */
-  background: rgba(255, 255, 255, 0.035);
-}
-
-.reviews header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.reviews h3 {
-  color: #c3c6d2;
-  font-size: 13px;
-  font-weight: 500;
-}
-
-.reviews header p {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 11.5px;
-}
-
-.reviews header strong {
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-/* All reviews lie on top of each other, so the card never changes its height. */
-.slides {
-  position: relative;
-  height: 156px;
-}
-
-.slides figure {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  padding-top: 16px;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(8px);
-  transition:
-    opacity 0.5s ease,
-    transform 0.6s ease,
-    visibility 0s 0.6s;
-}
-
-.slides figure[data-current] {
-  opacity: 1;
-  visibility: visible;
-  transform: none;
-  transition:
-    opacity 0.5s ease 0.12s,
-    transform 0.6s ease 0.12s,
-    visibility 0s;
-}
-
-.stars {
-  display: flex;
-  gap: 3px;
-}
-
-.stars svg {
-  stroke: #4a4d59;
-}
-
-.slides blockquote {
-  display: -webkit-box;
-  overflow: hidden;
-  margin-top: 11px;
-  color: #ffffff;
-  font-size: 14.5px;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-}
-
-.slides figcaption {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  margin-top: 13px;
-}
-
-.slides figcaption img {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: #2a2c35;
-  object-fit: cover;
-}
-
-.slides figcaption span {
-  display: grid;
-  min-width: 0;
-  gap: 2px;
-}
-
-.slides figcaption strong {
-  overflow: hidden;
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 560;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.slides figcaption small {
-  font-size: 11.5px;
-}
-
-.slides figcaption em {
-  margin-left: auto;
-  color: #57c99a;
-  font-size: 11.5px;
-  font-style: normal;
-  white-space: nowrap;
-}
-
-.reviewsFoot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 54px;
-  margin-top: 14px;
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
-}
-
-.dots {
-  display: flex;
-  margin-left: -4px;
-}
-
-.dots button {
-  height: 22px;
-  padding: 0 4px;
-  border: 0;
-  background: none;
-  cursor: pointer;
-}
-
-.dots button::before {
-  content: "";
-  display: block;
-  width: 6px;
-  height: 6px;
-  border-radius: 3px;
-  background: #42454f;
-  transition:
-    width 0.35s ease,
-    background 0.35s ease;
-}
-
-.dots button:hover::before {
-  background: #7d8190;
-}
-
-.dots button[aria-current]::before {
-  width: 18px;
-  background: #ffffff;
 }
 
 .footer .more {
@@ -489,11 +309,6 @@
 }
 
 @media (max-width: 1100px) {
-  .top {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
-    gap: 40px;
-  }
-
   .about dl > div + div {
     margin-left: 18px;
     padding-left: 18px;
@@ -510,7 +325,6 @@
 
 @media (max-width: 1000px) {
   .top {
-    grid-template-columns: minmax(0, 1fr);
     padding-top: 52px;
   }
 
@@ -536,16 +350,5 @@
   .about dl {
     flex-wrap: wrap;
     gap: 18px 0;
-  }
-
-  .slides figcaption em {
-    display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .slides figure,
-  .slides figure[data-current] {
-    transition: none;
   }
 }

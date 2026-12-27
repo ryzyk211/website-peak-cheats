@@ -11,7 +11,7 @@
 }
 
 .note em {
-  background: linear-gradient(90deg, #a9d0f5, #8bb4dd 45%, #9a8dd0);
+  background: linear-gradient(90deg, #9fecff, #31d6ff 45%, #267dff);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -31,19 +31,6 @@
   --reveal-y: 42px; /* rises into view just like the product cards */
   position: relative;
   grid-column: span 2;
-}
-
-/* As on the product cards: half of the cap sits above the card, and it is slightly wider. */
-.snow {
-  position: absolute;
-  top: 0;
-  left: -1.1%;
-  width: 102.2%;
-  max-width: none;
-  height: auto;
-  transform: translateY(-50%);
-  pointer-events: none;
-  user-select: none;
 }
 
 .tile {
@@ -97,7 +84,7 @@
   inset: 0;
   background: radial-gradient(
     circle at calc(50% + var(--x) * 45%) calc(50% + var(--y) * 45%),
-    rgba(214, 226, 255, 0.5),
+    rgba(214, 242, 255, 0.5),
     transparent 46%
   );
   -webkit-mask: url("/images/deal/deal.webp") center / 100% 100% no-repeat;
@@ -220,7 +207,7 @@
 }
 
 .dmca a {
-  color: #a9c8ec;
+  color: #96e8ff;
   font-weight: 560;
   text-decoration: none;
   transition: color 0.2s ease;

@@ -31,7 +31,6 @@ import {
   Search,
   Settings,
   Snowflake,
-  Star,
   Sun,
   Moon,
   Trash2,
@@ -59,7 +58,6 @@ import { createPortal } from "react-dom";
 import { SkeletonBlock } from "./Skeleton";
 import { BannedUsersView, ThreatLogsView } from "./AdminThreatViews";
 import { ProtectionLogScreenshotThumb, formatScreenshotResolution } from "./ProtectionLogScreenshotThumb";
-import { CloudflareTurnstileWidget } from "./CloudflareTurnstileWidget";
 import { DISCORD_INVITE_URL } from "../../lib/discord";
 import { LOGIN_GUEST_FAQ_ITEMS } from "../../lib/login-faq";
 import { buildApplicationDownloadUrl, extractDiscordProfile } from "../../lib/loader-redeem";
@@ -88,7 +86,6 @@ import {
   writeBootstrapCache,
 } from "../../lib/panel-bootstrap-cache";
 import { NOTIFICATION_BADGE_COLORS, NOTIFICATION_BADGE_MAX, emptyNotificationBadgeDraft } from "../../lib/panel-notification-badges";
-import { runAccessChecks } from "../../lib/site-access";
 import {
   formatFeaturesAsText,
   getFeaturesByAppId,
@@ -282,7 +279,7 @@ function AdminFaqView({ onNavigate }) {
             <a href={DISCORD_INVITE_URL} target="_blank" rel="noopener noreferrer" className={styles.faqInlineLink}>
               Discord
             </a>{" "}
-            (<strong>discord.gg/phantom-cheats</strong>).
+            (<strong>discord.gg/peakcheats</strong>).
           </>
         ),
       },
@@ -1318,9 +1315,9 @@ function ResponseChart({ history, theme = "dark" }) {
           </text>
         </g>
       ))}
-      <path d={areaPath} fill="rgba(151,131,209,0.18)" />
-      <path d={linePath} fill="none" stroke="#9783d1" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" />
-      <circle cx={x(history.length - 1)} cy={y(last.ms)} r="3" fill={pointFill} stroke="#9783d1" strokeWidth="1.5" />
+      <path d={areaPath} fill="rgba(29,112,255,0.18)" />
+      <path d={linePath} fill="none" stroke="#1d70ff" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" />
+      <circle cx={x(history.length - 1)} cy={y(last.ms)} r="3" fill={pointFill} stroke="#1d70ff" strokeWidth="1.5" />
       <text x={width - pad.r} y={height - 6} textAnchor="end" fontSize="9" fill={labelFill}>
         now
       </text>
@@ -1465,9 +1462,7 @@ export default function AdminPage() {
   const [licenseFormatLoaded, setLicenseFormatLoaded] = useState(false);
   const [loginTermsAccepted, setLoginTermsAccepted] = useState(false);
   const [loginRememberMe, setLoginRememberMe] = useState(true);
-  const [loginCfStatus, setLoginCfStatus] = useState("idle");
   const [loginFaqOpenIndex, setLoginFaqOpenIndex] = useState(0);
-  const loginCfTimeoutRef = useRef(null);
   const [protectionFlags, setProtectionFlags] = useState(() => defaultProtectionFlags());
   const [protectionBusy, setProtectionBusy] = useState(false);
   const [protectionLoaded, setProtectionLoaded] = useState(false);
@@ -2121,7 +2116,7 @@ export default function AdminPage() {
       const { uploadUrl, objectName, uploadedAt } = signed.result;
 
       // Step 2: PUT the file bytes directly to Supabase Storage. The browser
-      // talks to Supabase's hostname, not phantom-cheats.com, so the Vercel
+      // talks to Supabase's hostname, not peak-cheats.com, so the Vercel
       // / CDN body-size cap (~4.5 MB on serverless, which 413'd the previous
       // multipart path) never enters the request path.
       const put = await fetch(uploadUrl, {
@@ -6035,10 +6030,6 @@ export default function AdminPage() {
       setAuthMessage({ text: "Please accept the Terms of Service to continue.", type: "error" });
       return;
     }
-    if (loginCfStatus !== "success") {
-      setAuthMessage({ text: "Please complete the Cloudflare verification.", type: "error" });
-      return;
-    }
 
     try {
       window.localStorage.setItem("phantom-cheat.admin-panel.rememberMe", loginRememberMe ? "1" : "0");
@@ -6065,21 +6056,6 @@ export default function AdminPage() {
       setAuthBusy("");
       setAuthMessage({ text: error.message || String(error), type: "error" });
     }
-  }
-
-  function startAdminLoginCloudflareVerify() {
-    if (loginCfStatus !== "idle" || authBusy) return;
-    setAuthMessage({ text: "", type: "" });
-    setLoginCfStatus("verifying");
-    if (loginCfTimeoutRef.current) window.clearTimeout(loginCfTimeoutRef.current);
-    loginCfTimeoutRef.current = window.setTimeout(() => {
-      if (!runAccessChecks()) {
-        setLoginCfStatus("idle");
-        setAuthMessage({ text: "Verification failed. Please try again.", type: "error" });
-        return;
-      }
-      setLoginCfStatus("success");
-    }, 1800);
   }
 
   async function handleCreateApplication(event) {
@@ -6572,7 +6548,7 @@ export default function AdminPage() {
       ) : !signedIn ? (
         <div className={styles.loginGate}>
           <header className={styles.loginGateHero}>
-            <img className={styles.loginGateLogo} src="/images/phantom-cheats-header.png" alt="phantom-cheats.com" />
+            <img className={styles.loginGateLogo} src="/images/peak-cheats-header.png" alt="peak-cheats.com" />
             <h1 className={styles.loginGateBrand}>Admin Panel</h1>
             <p className={styles.loginGateDesc}>
               Management panel for applications, licenses, and delivery packages.
@@ -6663,14 +6639,8 @@ export default function AdminPage() {
                           <button
                             className="redeem-button redeem-button-primary"
                             type="button"
-                            disabled={Boolean(authBusy) || !loginTermsAccepted || loginCfStatus !== "success"}
-                            title={
-                              !loginTermsAccepted
-                                ? "Accept Terms of Service to continue"
-                                : loginCfStatus !== "success"
-                                  ? "Complete Cloudflare verification to continue"
-                                  : undefined
-                            }
+                            disabled={Boolean(authBusy) || !loginTermsAccepted}
+                            title={loginTermsAccepted ? undefined : "Accept Terms of Service to continue"}
                             onClick={() => void handleDiscordLogin()}
                           >
                             {authBusy ? (
@@ -6685,12 +6655,6 @@ export default function AdminPage() {
                         </div>
 
                         <div className={styles.loginAuthOptions}>
-                          <CloudflareTurnstileWidget
-                            status={loginCfStatus}
-                            onStart={startAdminLoginCloudflareVerify}
-                            disabled={Boolean(authBusy)}
-                            className="checkout-turnstile"
-                          />
 
                           <label
                             className={`checkout-terms${loginTermsAccepted ? " is-checked" : ""} ${styles.loginAuthCheck}`}
@@ -6778,7 +6742,7 @@ export default function AdminPage() {
               {mobileNavOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
             <a href="/" className={styles.adminTopbarBrand}>
-              <img src="/images/phantom-cheats-header.png" alt="phantom-cheats.com" />
+              <img src="/images/peak-cheats-header.png" alt="peak-cheats.com" />
             </a>
             <div
               ref={adminSearchWrapRef}
@@ -7028,7 +6992,7 @@ export default function AdminPage() {
               )}
             </div>
             <nav className={styles.adminTopbarNav}>
-              <a href="https://phantom-cheats.com" target="_blank" rel="noopener noreferrer" className={styles.adminTopbarLink}>
+              <a href="https://peak-cheats.com" target="_blank" rel="noopener noreferrer" className={styles.adminTopbarLink}>
                 <Globe size={13} /> <span className={styles.adminTopbarLinkLabel}>Website</span>
               </a>
               <a href={DISCORD_INVITE_URL} target="_blank" rel="noopener noreferrer" className={styles.adminTopbarLink}>
@@ -7312,7 +7276,7 @@ export default function AdminPage() {
               {adminView === "welcome" ? (
                 <section className={styles.welcomeHub}>
                   <div className={styles.welcomeHero}>
-                    <img className={styles.welcomeLogo} src="/images/phantom-cheats-header.png" alt="phantom-cheats.com" />
+                    <img className={styles.welcomeLogo} src="/images/peak-cheats-header.png" alt="peak-cheats.com" />
                     <p className={styles.welcomeSubtitle}>
                       Management panel for applications, licenses, and delivery packages.
                     </p>
@@ -7436,16 +7400,6 @@ export default function AdminPage() {
                         <span className={styles.welcomeQuickCopy}>
                           <strong>Loader</strong>
                           <span>Customer loader dashboard</span>
-                        </span>
-                        <ArrowRight size={16} className={styles.welcomeQuickArrow} />
-                      </Link>
-                      <Link href="/reviews" className={styles.welcomeQuickCard}>
-                        <span className={styles.welcomeQuickIcon}>
-                          <Star size={18} />
-                        </span>
-                        <span className={styles.welcomeQuickCopy}>
-                          <strong>Reviews</strong>
-                          <span>Public reviews page</span>
                         </span>
                         <ArrowRight size={16} className={styles.welcomeQuickArrow} />
                       </Link>

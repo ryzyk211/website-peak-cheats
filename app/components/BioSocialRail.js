@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { BookOpen, FileText, Star } from "lucide-react";
+import { BookOpen, FileText } from "lucide-react";
 import { bioSocialLinks } from "../../lib/bio-data";
 import styles from "./BioSocialRail.module.css";
 
@@ -19,7 +19,6 @@ export function DiscordIcon({ size = 16 }) {
 
 const socialIcons = {
   discord: DiscordIcon,
-  reviews: Star,
   guide: BookOpen,
   terms: FileText,
 };
@@ -45,7 +44,7 @@ export default function BioSocialRail() {
               rel={link.external ? "noreferrer" : undefined}
             >
               <span className={styles.railIcon}>
-                <Icon size={link.id === "reviews" ? 18 : 16} strokeWidth={2.2} />
+                <Icon size={16} strokeWidth={2.2} />
               </span>
               {link.label}
             </Link>

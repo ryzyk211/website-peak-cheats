@@ -1,14 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-
-export const PURCHASE_COUNT = "1542";
-
-const heroStatsBase = [
-  { value: PURCHASE_COUNT, label: "Purchases", icon: SolidCartIcon },
-  { key: "reviews", label: "Reviews", icon: SolidReviewIcon },
-  { key: "rating", label: "Our Rating", icon: SolidStarIcon, iconSize: 40 },
-  { value: "384", label: "Online Users", icon: SolidUsersIcon },
+/** Set by hand, shown on the home page and on /bio. Keep them up to date. */
+export const SHOP_NUMBERS = [
+  { value: "471", label: "purchases", icon: SolidCartIcon },
+  { value: "98.9%", label: "satisfied clients", icon: SolidUsersIcon },
 ];
 
 function SolidCartIcon({ size = 34 }) {
@@ -22,38 +17,6 @@ function SolidCartIcon({ size = 34 }) {
       <path
         fill="currentColor"
         d="M9.18 21a1.75 1.75 0 1 0 0-3.5 1.75 1.75 0 0 0 0 3.5Zm7.95 0a1.75 1.75 0 1 0 0-3.5 1.75 1.75 0 0 0 0 3.5Z"
-      />
-    </svg>
-  );
-}
-
-function SolidReviewIcon({ size = 34 }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        fill="currentColor"
-        d="M12 2.7 20.2 5.6v5.84c0 4.84-3.28 8.63-8.2 9.86-4.92-1.23-8.2-5.02-8.2-9.86V5.6L12 2.7Z"
-      />
-      <path
-        fill="#fff"
-        d="m10.92 14.72 5.02-5.02a1.08 1.08 0 0 0-1.53-1.53l-3.72 3.72-1.28-1.28a1.08 1.08 0 0 0-1.53 1.53l2.04 2.04c.3.3.7.48 1 .54Z"
-        opacity=".88"
-      />
-    </svg>
-  );
-}
-
-function SolidStarIcon({ size = 34 }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        fill="currentColor"
-        d="M12 2.35 14.76 8.1l6.34.92-4.58 4.47 1.08 6.31L12 16.78l-5.6 2.94 1.08-6.31L2.9 9.02l6.34-.92L12 2.35Z"
-      />
-      <path
-        fill="#fff"
-        d="m9.35 14.95 4.65-2.44-1.01-5.9L12 8.62l-.99-2.01-1.01 5.9 4.65 2.44-3.65.53-.65 3.47-.65-3.47-3.65-.53Z"
-        opacity=".18"
       />
     </svg>
   );
@@ -78,88 +41,21 @@ function SolidUsersIcon({ size = 34 }) {
   );
 }
 
-function getRevealDelayMs(node) {
-  const cssDelay = getComputedStyle(node).getPropertyValue("--reveal-delay").trim();
-  if (cssDelay.endsWith("ms")) {
-    return Number.parseFloat(cssDelay);
-  }
-
-  if (cssDelay.endsWith("s")) {
-    return Number.parseFloat(cssDelay) * 1000;
-  }
-
-  const group = node.closest("[data-reveal-group]");
-  return Number(group?.getAttribute("data-reveal-base") || 0);
-}
-
-function HeroStatItem({ stat, value, animateTrigger = true }) {
-  const itemRef = useRef(null);
-  const decimals = stat.key === "rating" ? 2 : 0;
-  const target = useMemo(() => {
-    const parsed = Number.parseFloat(String(value).replace(",", "."));
-    return Number.isFinite(parsed) ? parsed : 0;
-  }, [value]);
-  const display = decimals > 0 ? target.toFixed(decimals) : String(Math.round(target));
-  const Icon = stat.icon;
-
-  const inner = (
-    <>
-      <div className="hero-stat-icon">
-        <Icon size={stat.iconSize || 34} />
-      </div>
-      <div>
-        <strong className="hero-stat-value">{display}</strong>
-        <span>{stat.label}</span>
-      </div>
-      {stat.key === "reviews" && (
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="hero-stat-external-icon"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-      )}
-    </>
-  );
-
-  if (stat.key === "reviews") {
-    return (
-      <a className="hero-stat-item hero-stat-item--link" href="/reviews" target="_blank" rel="noopener noreferrer" ref={itemRef}>
-        {inner}
-      </a>
-    );
-  }
-
+export default function HeroStats({ className = "" }) {
   return (
-    <div className="hero-stat-item" ref={itemRef}>
-      {inner}
-    </div>
-  );
-}
-
-export default function HeroStats({
-  reviewCount = 0,
-  averageRating = null,
-  className = "",
-  animateTrigger = true,
-}) {
-  const heroStats = useMemo(
-    () =>
-      heroStatsBase.map((stat) => {
-        if (stat.key === "reviews") {
-          return { ...stat, value: reviewCount > 0 ? String(reviewCount) : "0" };
-        }
-
-        if (stat.key === "rating") {
-          return { ...stat, value: averageRating || "0.00" };
-        }
-
-        return stat;
-      }),
-    [reviewCount, averageRating]
-  );
-
-  return (
-    <section className={`hero-stats-section ${className}`.trim()} aria-label="phantom-cheats.com stats">
+    <section className={`hero-stats-section ${className}`.trim()} aria-label="peak-cheats.com stats">
       <div className={className ? undefined : "container"}>
         <div className="hero-stats-panel" data-reveal-group data-reveal-base="70">
-          {heroStats.map((stat) => (
-            <HeroStatItem key={stat.label} stat={stat} value={stat.value} animateTrigger={animateTrigger} />
+          {SHOP_NUMBERS.map(({ value, label, icon: Icon }) => (
+            <div className="hero-stat-item" key={label}>
+              <div className="hero-stat-icon">
+                <Icon />
+              </div>
+              <div>
+                <strong className="hero-stat-value">{value}</strong>
+                <span>{label}</span>
+              </div>
+            </div>
           ))}
         </div>
       </div>

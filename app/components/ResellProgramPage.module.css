@@ -16,7 +16,7 @@
   content: "";
   position: absolute;
   inset: -8%;
-  background-image: radial-gradient(circle, rgba(145, 157, 218, 0.34) 1px, transparent 1.15px);
+  background-image: radial-gradient(circle, rgba(52, 175, 255, 0.34) 1px, transparent 1.15px);
   background-size: 22px 22px;
   background-position: center;
   mask-image: radial-gradient(ellipse 72% 68% at 50% 46%, #000 8%, rgba(0, 0, 0, 0.55) 42%, transparent 74%);
@@ -27,7 +27,7 @@
   content: "";
   position: absolute;
   inset: 12% 8%;
-  background: radial-gradient(ellipse 60% 50% at 50% 40%, rgba(145, 157, 218, 0.1), transparent 72%);
+  background: radial-gradient(ellipse 60% 50% at 50% 40%, rgba(52, 175, 255, 0.1), transparent 72%);
 }
 
 .dotFieldWide::before {
@@ -56,7 +56,7 @@
 
 .hero .dotField::after {
   inset: 32% 28%;
-  background: radial-gradient(ellipse 48% 40% at 50% 42%, rgba(145, 157, 218, 0.055), transparent 68%);
+  background: radial-gradient(ellipse 48% 40% at 50% 42%, rgba(52, 175, 255, 0.055), transparent 68%);
 }
 
 .hero :global(.container),
@@ -195,27 +195,27 @@
 }
 
 .statFree {
-  --stat-accent: #7eb4e4;
-  --stat-accent-rgb: 126, 180, 228;
-  --stat-accent-soft: rgba(126, 180, 228, 0.16);
+  --stat-accent: #2bd5ff;
+  --stat-accent-rgb: 43, 213, 255;
+  --stat-accent-soft: rgba(43, 213, 255, 0.16);
 }
 
 .statDiscount {
-  --stat-accent: #919dda;
-  --stat-accent-rgb: 145, 157, 218;
-  --stat-accent-soft: rgba(145, 157, 218, 0.18);
+  --stat-accent: #34afff;
+  --stat-accent-rgb: 52, 175, 255;
+  --stat-accent-soft: rgba(52, 175, 255, 0.18);
 }
 
 .statVip {
-  --stat-accent: #a894d8;
-  --stat-accent-rgb: 168, 148, 216;
-  --stat-accent-soft: rgba(168, 148, 216, 0.16);
+  --stat-accent: #357fff;
+  --stat-accent-rgb: 53, 127, 255;
+  --stat-accent-soft: rgba(53, 127, 255, 0.16);
 }
 
 .statLive {
-  --stat-accent: #8aa8e6;
-  --stat-accent-rgb: 138, 168, 230;
-  --stat-accent-soft: rgba(138, 168, 230, 0.16);
+  --stat-accent: #39c3ff;
+  --stat-accent-rgb: 57, 195, 255;
+  --stat-accent-soft: rgba(57, 195, 255, 0.16);
 }
 
 .statIcon {

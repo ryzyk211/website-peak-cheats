@@ -4,8 +4,8 @@ export default function BrandGradientDefs() {
     <svg width="0" height="0" aria-hidden="true" focusable="false" style={{ position: "absolute" }}>
       <defs>
         <linearGradient id="brand-gradient" gradientUnits="userSpaceOnUse" x1="2" y1="0" x2="22" y2="0">
-          <stop offset="0" stopColor="#7c6fb2" />
-          <stop offset="1" stopColor="#8bb4dd" />
+          <stop offset="0" stopColor="#227aff" />
+          <stop offset="1" stopColor="#31d6ff" />
         </linearGradient>
       </defs>
     </svg>

@@ -36,8 +36,8 @@ function createSmokeSprites() {
       const y = size / 2 + Math.sin(angle) * distance;
       const radius = rand(size * 0.14, size * 0.26);
       const blob = ctx.createRadialGradient(x, y, 0, x, y, radius);
-      blob.addColorStop(0, "rgba(206, 211, 240, 0.12)");
-      blob.addColorStop(1, "rgba(206, 211, 240, 0)");
+      blob.addColorStop(0, "rgba(191, 229, 255, 0.12)");
+      blob.addColorStop(1, "rgba(191, 229, 255, 0)");
       ctx.fillStyle = blob;
       ctx.fillRect(0, 0, size, size);
     }
@@ -207,8 +207,8 @@ function drawFlash(ctx, shot, time) {
     for (const [scale, alpha] of [[1.7, 0.28], [1, 0.75], [0.45, 1]]) {
       const flame = ctx.createLinearGradient(0, 0, reach, 0);
       flame.addColorStop(0, `rgba(255, 255, 255, ${alpha * power})`);
-      flame.addColorStop(0.35, `rgba(196, 204, 255, ${alpha * 0.8 * power})`);
-      flame.addColorStop(1, "rgba(145, 157, 218, 0)");
+      flame.addColorStop(0.35, `rgba(196, 231, 255, ${alpha * 0.8 * power})`);
+      flame.addColorStop(1, "rgba(52, 175, 255, 0)");
       ctx.fillStyle = flame;
       ctx.beginPath();
       ctx.moveTo(-4, 0);
@@ -229,7 +229,7 @@ function drawSparks(ctx, shot, time) {
       const travel = (1 - Math.exp(-3.4 * at)) / 3.4;
       return [MUZZLE.x + spark.vx * travel, MUZZLE.y + spark.vy * travel + 420 * at * at];
     };
-    ctx.strokeStyle = `rgba(226, 230, 255, ${(1 - time / spark.life) * 0.9})`;
+    ctx.strokeStyle = `rgba(226, 243, 255, ${(1 - time / spark.life) * 0.9})`;
     ctx.lineWidth = spark.width;
     ctx.beginPath();
     ctx.moveTo(...position(Math.max(0, time - 0.022)));
@@ -269,8 +269,8 @@ function drawBullet(ctx, shot, time) {
 
   // Disturbed air: a thin wake and two faint shock lines, no glow.
   const wake = ctx.createLinearGradient(-WAKE_LENGTH, 0, -length, 0);
-  wake.addColorStop(0, "rgba(214, 217, 232, 0)");
-  wake.addColorStop(1, "rgba(226, 228, 240, 0.34)");
+  wake.addColorStop(0, "rgba(191, 230, 255, 0)");
+  wake.addColorStop(1, "rgba(215, 236, 251, 0.34)");
   ctx.fillStyle = wake;
   ctx.beginPath();
   ctx.moveTo(-WAKE_LENGTH, 0);
@@ -279,8 +279,8 @@ function drawBullet(ctx, shot, time) {
   ctx.fill();
   for (const side of [-1, 1]) {
     const shock = ctx.createLinearGradient(0, 0, -96, 0);
-    shock.addColorStop(0, "rgba(235, 237, 248, 0.42)");
-    shock.addColorStop(1, "rgba(235, 237, 248, 0)");
+    shock.addColorStop(0, "rgba(231, 244, 252, 0.42)");
+    shock.addColorStop(1, "rgba(231, 244, 252, 0)");
     ctx.strokeStyle = shock;
     ctx.lineWidth = 1.6;
     ctx.beginPath();

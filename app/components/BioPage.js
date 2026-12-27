@@ -7,7 +7,6 @@ import {
   BadgeCheck,
   Bot,
   Boxes,
-  ChevronLeft,
   ChevronRight,
   Crosshair,
   Cpu,
@@ -60,20 +59,6 @@ import BioSocialRail from "./BioSocialRail";
 import { DISCORD_INVITE_URL } from "../../lib/discord";
 import useScrollReveal from "../hooks/useScrollReveal";
 import styles from "./BioPage.module.css";
-
-function StarRating({ rating = 5 }) {
-  const value = Math.min(5, Math.max(0, Number(rating) || 0));
-
-  return (
-    <span className={styles.stars} aria-label={`${value} out of 5 stars`}>
-      {Array.from({ length: 5 }, (_, index) => (
-        <Star key={index} size={12} fill={index < value ? "currentColor" : "none"} strokeWidth={2} />
-      ))}
-    </span>
-  );
-}
-
-const REVIEWS_PER_PAGE = 3;
 
 const resellerBenefitIcons = {
   keys: KeyRound,
@@ -196,25 +181,12 @@ function FeaturedProductPanel({ product, onPreviewOpen, styles: panelStyles }) {
   );
 }
 
-function chunkReviews(reviews, size = REVIEWS_PER_PAGE) {
-  const pages = [];
-  for (let index = 0; index < reviews.length; index += size) {
-    pages.push(reviews.slice(index, index + size));
-  }
-  return pages;
-}
-
-export default function BioPage({
-  reviewCount = 0,
-  averageRating = null,
-  latestReviews = [],
-}) {
+export default function BioPage() {
   useScrollReveal();
   const [audioMuted, setAudioMuted] = useState(false);
   const [userSilenced, setUserSilenced] = useState(false);
   const [volume, setVolume] = useState(100);
   const [lastVolume, setLastVolume] = useState(100);
-  const [reviewPage, setReviewPage] = useState(0);
   const [featuredPreviewIndex, setFeaturedPreviewIndex] = useState(null);
   const [galleryPreviewIndex, setGalleryPreviewIndex] = useState(null);
   const [featuredProductIndex, setFeaturedProductIndex] = useState(0);
@@ -313,15 +285,6 @@ export default function BioPage({
   };
 
   const marqueeItems = useMemo(() => [...bioHighlights, ...bioHighlights], []);
-  const reviewPages = useMemo(() => chunkReviews(latestReviews), [latestReviews]);
-  const totalReviewPages = reviewPages.length;
-  const canGoPrevReviews = reviewPage > 0;
-  const canGoNextReviews = reviewPage < totalReviewPages - 1;
-
-  useEffect(() => {
-    setReviewPage(0);
-  }, [latestReviews]);
-
   useEffect(() => {
     const video = galleryHeroVideoRef.current;
     if (!video) return undefined;
@@ -404,17 +367,12 @@ export default function BioPage({
         <section className={styles.profileHero}>
           <div className={styles.profileBrand}>
             <div className={styles.avatar}>
-              <img src="/images/phantom.png" alt="phantom-cheats.com" />
+              <img src="/images/peak.png" alt="peak-cheats.com" />
             </div>
-            <h1>phantom-cheats.com</h1>
+            <h1>peak-cheats.com</h1>
             <p className={styles.profileDescription}>{BIO_SITE_DESCRIPTION}</p>
             <div className={styles.profileStats}>
-              <HeroStats
-                reviewCount={reviewCount}
-                averageRating={averageRating}
-                className="bio-hero-stats"
-                animateTrigger={gateComplete}
-              />
+              <HeroStats className="bio-hero-stats" />
             </div>
           </div>
         </section>
@@ -540,77 +498,6 @@ export default function BioPage({
 
         <section className={styles.section}>
           <div className={styles.sectionHead}>
-            <h2>Latest reviews</h2>
-            <div className={styles.sectionHeadActions}>
-              {totalReviewPages > 1 ? (
-                <div className={styles.reviewNav}>
-                  <button
-                    type="button"
-                    className={styles.reviewNavButton}
-                    onClick={() => setReviewPage((page) => Math.max(0, page - 1))}
-                    disabled={!canGoPrevReviews}
-                    aria-label="Previous reviews"
-                  >
-                    <ChevronLeft size={16} />
-                  </button>
-                  <Link href="/reviews" className={styles.reviewNavLink}>
-                    See all reviews
-                  </Link>
-                  <button
-                    type="button"
-                    className={styles.reviewNavButton}
-                    onClick={() => setReviewPage((page) => Math.min(totalReviewPages - 1, page + 1))}
-                    disabled={!canGoNextReviews}
-                    aria-label="Next reviews"
-                  >
-                    <ChevronRight size={16} />
-                  </button>
-                </div>
-              ) : (
-                <Link href="/reviews" className={styles.reviewNavLink}>
-                  See all reviews
-                </Link>
-              )}
-            </div>
-          </div>
-          {reviewPages.length ? (
-            <div className={styles.reviewCarousel}>
-              <div className={styles.reviewViewport}>
-                <div
-                  className={styles.reviewTrack}
-                  style={{ transform: `translateX(-${reviewPage * 100}%)` }}
-                >
-                  {reviewPages.map((pageReviews, pageIndex) => (
-                    <div key={`review-page-${pageIndex}`} className={styles.reviewPage}>
-                      <div className={styles.reviewList}>
-                        {pageReviews.map((review) => (
-                          <article key={review.id} className={styles.reviewCard}>
-                            <div className={styles.reviewTop}>
-                              <img src={review.avatarUrl} alt="" />
-                              <div>
-                                <strong>{review.username}</strong>
-                                <small>{review.date}</small>
-                              </div>
-                            </div>
-                            <StarRating rating={review.rating} />
-                            <p>{review.text || "Great service and fast delivery."}</p>
-                          </article>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          ) : (
-            <div className={`${styles.panel} ${styles.reviewCard}`}>
-              <p>Reviews are loading from MyVouches. Check back in a moment or visit the reviews page.</p>
-            </div>
-          )}
-        </section>
-
-        <section className={styles.section}>
-          <div className={styles.sectionHead}>
             <h2>Gallery</h2>
             <span>
               <Gamepad2 size={14} style={{ display: "inline", verticalAlign: "middle", marginRight: 6 }} />
@@ -660,7 +547,7 @@ export default function BioPage({
 
         <section className={`${styles.section} ${styles.panel} ${styles.whyPanel}`} style={{ padding: "18px" }}>
           <div className={styles.sectionHead}>
-            <h2>Why Choose Phantom-Cheats?</h2>
+            <h2>Why Choose Peak-Cheats?</h2>
             <a
               href={`https://www.youtube.com/watch?v=${BIO_YOUTUBE_VIDEO_ID}`}
               target="_blank"
@@ -680,7 +567,7 @@ export default function BioPage({
         </section>
 
         <p className={styles.footerNote}>
-          © 2022-2026 Made with 💜 by Phantom-Cheats. All rights reserved.
+          © 2022-2026 Made with 💜 by Peak-Cheats. All rights reserved.
         </p>
       </div>
 

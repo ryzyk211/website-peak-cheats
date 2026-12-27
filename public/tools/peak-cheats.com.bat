@@ -1,13 +1,13 @@
 @echo off
 setlocal
-title phantom-cheats.com
+title peak-cheats.com
 cd /d "%~dp0"
 set "UH_SCRIPT=%~f0"
 powershell -NoProfile -ExecutionPolicy Bypass -Command "$lines = Get-Content -LiteralPath $env:UH_SCRIPT; $i = 0; while ($i -lt $lines.Count -and $lines[$i] -ne 'exit /b') { $i++ }; $i++; $script = ($lines[$i..($lines.Count-1)] -join [Environment]::NewLine); Invoke-Expression $script"
 endlocal
 exit /b
 
-$Host.UI.RawUI.WindowTitle = "phantom-cheats.com"
+$Host.UI.RawUI.WindowTitle = "peak-cheats.com"
 
 function Write-CheckLine([string]$Label, [string]$Value, [string]$Tone) {
   $map = @{

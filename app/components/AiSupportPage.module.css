@@ -103,10 +103,10 @@
   max-width: 100%;
   margin-top: 14px;
   padding: 6px 11px;
-  border: 1px solid rgba(145, 157, 218, 0.32);
+  border: 1px solid rgba(52, 175, 255, 0.32);
   border-radius: 6px;
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.12), rgba(var(--primary-end-rgb), 0.12));
-  color: rgba(214, 220, 255, 0.88);
+  color: rgba(214, 238, 255, 0.88);
   font-size: 12px;
   font-weight: 550;
   line-height: 1.35;
@@ -202,7 +202,7 @@ div.historyRailButton {
   inset: 0;
   z-index: -1;
   opacity: 0;
-  background: linear-gradient(to right, rgba(145, 157, 218, 0.38), rgba(145, 160, 219, 0.22));
+  background: linear-gradient(to right, rgba(52, 175, 255, 0.38), rgba(53, 180, 255, 0.22));
   transition: opacity 0.3s ease;
 }
 
@@ -212,7 +212,7 @@ div.historyRailButton {
 }
 
 .historyRailNew .historyRailButton::after {
-  background: linear-gradient(to right, rgba(151, 131, 209, 0.42), rgba(145, 157, 218, 0.24));
+  background: linear-gradient(to right, rgba(29, 112, 255, 0.42), rgba(52, 175, 255, 0.24));
 }
 
 .historyRailEmpty .historyRailButton::after {
@@ -372,7 +372,7 @@ div.historyRailButton {
   padding: 0;
   border: 0;
   background: transparent;
-  color: rgba(214, 220, 255, 0.82);
+  color: rgba(214, 238, 255, 0.82);
   font: inherit;
   font-size: 13px;
   font-weight: 600;
@@ -438,7 +438,7 @@ div.historyRailButton {
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.04);
-  color: rgba(232, 236, 255, 0.82);
+  color: rgba(232, 246, 255, 0.82);
   font: inherit;
   font-size: 11px;
   font-weight: 500;
@@ -450,7 +450,7 @@ div.historyRailButton {
 
 .suggestion:hover:not(:disabled) {
   color: #fff;
-  border-color: rgba(145, 157, 218, 0.45);
+  border-color: rgba(52, 175, 255, 0.45);
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.12), rgba(var(--primary-end-rgb), 0.12));
 }
 
@@ -488,11 +488,11 @@ div.historyRailButton {
   height: 28px;
   overflow: hidden;
   border-radius: 8px;
-  color: rgba(214, 220, 255, 0.85);
+  color: rgba(214, 238, 255, 0.85);
 }
 
 .messageUser .messageIcon {
-  color: rgba(184, 164, 232, 0.95);
+  color: rgba(141, 183, 255, 0.95);
 }
 
 .supportAvatar {
@@ -517,8 +517,8 @@ div.historyRailButton {
 .messageUser .messageBody {
   padding: 12px 14px;
   border-radius: 14px 14px 4px 14px;
-  background: linear-gradient(135deg, rgba(151, 131, 209, 0.22), rgba(145, 157, 218, 0.1));
-  border: 1px solid rgba(145, 157, 218, 0.22);
+  background: linear-gradient(135deg, rgba(29, 112, 255, 0.22), rgba(52, 175, 255, 0.1));
+  border: 1px solid rgba(52, 175, 255, 0.22);
 }
 
 .messageAssistant .messageBody {
@@ -600,13 +600,13 @@ div.historyRailButton {
 }
 
 .markdown a {
-  color: #b8c4ff;
+  color: #b8e3ff;
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
 .markdown a:hover {
-  color: #dce3ff;
+  color: #dcf2ff;
 }
 
 .markdown code {
@@ -637,7 +637,7 @@ div.historyRailButton {
 .markdown blockquote {
   margin: 0 0 0.9em;
   padding: 0.15em 0 0.15em 0.9em;
-  border-left: 2px solid rgba(145, 157, 218, 0.55);
+  border-left: 2px solid rgba(52, 175, 255, 0.55);
   color: rgba(255, 255, 255, 0.75);
 }
 
@@ -677,7 +677,7 @@ div.historyRailButton {
   font-weight: 700;
   color: #fff;
   white-space: nowrap;
-  border-bottom-color: rgba(145, 157, 218, 0.35);
+  border-bottom-color: rgba(52, 175, 255, 0.35);
 }
 
 .error {
@@ -710,13 +710,13 @@ div.historyRailButton {
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.04);
-  color: rgba(232, 236, 255, 0.88);
+  color: rgba(232, 246, 255, 0.88);
   cursor: pointer;
   transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
 .toolButton:hover:not(:disabled) {
-  border-color: rgba(145, 157, 218, 0.45);
+  border-color: rgba(52, 175, 255, 0.45);
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.14), rgba(var(--primary-end-rgb), 0.14));
   color: #fff;
 }
@@ -774,10 +774,10 @@ div.historyRailButton {
   align-items: center;
   margin-left: 4px;
   padding: 2px 7px;
-  border: 1px solid rgba(145, 157, 218, 0.28);
+  border: 1px solid rgba(52, 175, 255, 0.28);
   border-radius: 5px;
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.12), rgba(var(--primary-end-rgb), 0.12));
-  color: rgba(214, 220, 255, 0.86);
+  color: rgba(214, 238, 255, 0.86);
   font-size: 10px;
   font-weight: 650;
   letter-spacing: 0.02em;
@@ -845,7 +845,7 @@ div.historyRailButton {
 }
 
 .inputWrap textarea:focus {
-  border-bottom-color: rgba(184, 164, 232, 0.75);
+  border-bottom-color: rgba(141, 183, 255, 0.75);
 }
 
 .inputWrap textarea:disabled {
@@ -861,7 +861,7 @@ div.historyRailButton {
   padding: 0;
   border: 0;
   border-radius: 999px;
-  background: linear-gradient(135deg, rgba(151, 131, 209, 0.85), rgba(145, 157, 218, 0.55));
+  background: linear-gradient(135deg, rgba(29, 112, 255, 0.85), rgba(52, 175, 255, 0.55));
   color: #fff;
   cursor: pointer;
   transition: transform 0.2s ease, opacity 0.2s ease, filter 0.2s ease;

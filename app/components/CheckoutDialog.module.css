@@ -1,4 +1,4 @@
-/* Above the navbar and the snow, below the verification window Komerza may open. */
+/* Above the navbar, below the verification window Komerza may open. */
 .overlay {
   position: fixed;
   inset: 0;
@@ -13,7 +13,7 @@
 }
 
 /*
- * The window keeps its height: there is room for the discount line, the note on the code sits next to its label
+ * The window keeps its height: the note on the code sits next to its label
  * and errors appear in the empty strip under the button.
  */
 .dialog {
@@ -123,11 +123,6 @@
 
 .sums dt {
   color: #a5a8b4;
-}
-
-.sums .discount dt,
-.sums .discount dd {
-  color: rgb(var(--green));
 }
 
 .sums .total {
@@ -294,7 +289,6 @@
   color: #ffffff;
 }
 
-.methodName b,
 .coupon b {
   padding: 2px 7px;
   border-radius: 999px;

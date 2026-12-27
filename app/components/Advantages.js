@@ -1,17 +1,8 @@
 "use client";
 
-import { ArrowRight, Award } from "lucide-react";
-import { showHolidayCalendar, showPackDrop } from "../../lib/pack-events";
-import { usePackState, werePacksOff } from "../../lib/pack-state";
-import { getCalendarSeason, PACK_PRIZES } from "../../lib/packs-config";
-import { useIsClient } from "../../lib/use-auth-user";
+import { Award } from "lucide-react";
 import styles from "./Advantages.module.css";
-import { PURCHASE_COUNT } from "./HeroStats";
-
-// Set by hand, unlike the review numbers, which come from MyVouches.
-const SATISFIED_CLIENTS = "98.9%";
-
-const MAX_DISCOUNT = Math.max(...PACK_PRIZES.map((prize) => prize.percent || 0));
+import { SHOP_NUMBERS } from "./HeroStats";
 
 // Sound bars on both sides of the headphones: [distance from the middle, half height].
 const SOUND_BARS = [
@@ -23,21 +14,14 @@ const SOUND_BARS = [
   [123, 5],
 ];
 
-// The left wing, outer feather first; the right one is its mirror image.
-const FEATHERS = [
-  "M-168 -66L-96 -40Q-90 -38 -87 -32L-72 -2L-134 -31Q-139 -33 -142 -38Z",
-  "M-140 -18L-76 8Q-70 10 -67 16L-54 40L-110 14Q-115 12 -118 7Z",
-  "M-110 24L-60 45Q-55 47 -52 52L-42 70L-84 51Q-89 49 -92 45Z",
-];
-
 /** Light at the top, brand violet at the bottom. Every drawing gets its own copy, sized to it. */
 function Paint({ id, height }) {
   return (
     <defs>
       <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="0" y1={-height} x2="0" y2={height}>
-        <stop offset="0" stopColor="#a9d0f5" />
-        <stop offset="0.45" stopColor="#8bb4dd" />
-        <stop offset="1" stopColor="#7c6fb2" />
+        <stop offset="0" stopColor="#9fecff" />
+        <stop offset="0.45" stopColor="#31d6ff" />
+        <stop offset="1" stopColor="#227aff" />
       </linearGradient>
     </defs>
   );
@@ -159,68 +143,7 @@ const DETAILS = [
   },
 ];
 
-/** The big banner: the daily packs with their best discount. Gone while the packs are switched off. */
-function DailyGifts() {
-  const isClient = useIsClient();
-  const packs = usePackState();
-  if (packs ? !packs.enabled : isClient && werePacksOff()) return null;
-
-  const example = (10 * (1 - MAX_DISCOUNT / 100)).toFixed(2);
-  return (
-    <div className={styles.gifts} data-reveal>
-      <div className={styles.giftsText}>
-        <h2>
-          Daily <span>gifts</span>
-        </h2>
-        <p>Open one pack every day and win a discount or a random license. Everything you win waits on your dashboard.</p>
-        <p>
-          With {MAX_DISCOUNT}% off, you pay <strong>${example}</strong> for a $10.00 order.
-        </p>
-        <button type="button" onClick={() => (getCalendarSeason() ? showHolidayCalendar() : showPackDrop())}>
-          Open today&apos;s pack
-          <ArrowRight size={17} strokeWidth={2.4} aria-hidden="true" />
-        </button>
-      </div>
-
-      <div className={styles.prize}>
-        <svg viewBox="-260 -170 520 340" aria-hidden="true">
-          <Paint id="advantage-wings" height={74} />
-          <Rings radii={[112, 142, 174, 206, 240]} />
-          {[1, -1].map((side) => (
-            <g key={side} transform={`scale(${side} 1) translate(-40 4)`} fill="url(#advantage-wings)">
-              <g className={styles.wing}>
-                {FEATHERS.map((path) => (
-                  <path key={path} d={path} />
-                ))}
-              </g>
-            </g>
-          ))}
-          <g transform="translate(0 -14) scale(1.15)">
-            <g className={styles.crown}>
-              <path fill="#a9d0f5" d="M-15 -52Q-17 -66 -14 -73L-6 -66L0 -80L6 -66L14 -73Q17 -66 15 -52Q14 -47 9 -47H-9Q-14 -47 -15 -52Z" />
-              <path fill="#22283b" d="M0 -65L2.2 -60.5 7 -59.8 3.5 -56.5 4.3 -51.7 0 -54 -4.3 -51.7 -3.5 -56.5 -7 -59.8 -2.2 -60.5Z" />
-            </g>
-          </g>
-        </svg>
-        <p>
-          <strong>{MAX_DISCOUNT}%</strong>
-          Maximum discount
-          <span>or random License key</span>
-        </p>
-      </div>
-    </div>
-  );
-}
-
-export default function Advantages({ reviewCount, averageRating }) {
-  // Numbers from the reviews are left out when they could not be loaded.
-  const numbers = [
-    [PURCHASE_COUNT, "purchases"],
-    [reviewCount, "reviews"],
-    [averageRating, "average rating"],
-    [SATISFIED_CLIENTS, "satisfied clients"],
-  ].filter(([value]) => value);
-
+export default function Advantages() {
   return (
     <section className={`section ${styles.section}`} data-reveal-group data-reveal-base="70">
       <div className="container">
@@ -232,7 +155,7 @@ export default function Advantages({ reviewCount, averageRating }) {
             </span>
           </h2>
           <dl>
-            {numbers.map(([value, label]) => (
+            {SHOP_NUMBERS.map(({ value, label }) => (
               <div key={label}>
                 <dt>{label}</dt>
                 <dd>{value}</dd>
@@ -263,8 +186,6 @@ export default function Advantages({ reviewCount, averageRating }) {
             </article>
           ))}
         </div>
-
-        <DailyGifts />
       </div>
     </section>
   );

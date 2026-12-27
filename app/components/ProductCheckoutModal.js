@@ -3,10 +3,7 @@
 import Link from "next/link";
 import { Bitcoin, Check, Copy, Download, Loader2, Wallet, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { runAccessChecks } from "../../lib/site-access";
-import { CloudflareTurnstileWidget } from "./CloudflareTurnstileWidget";
 
-const CHECKOUT_VERIFY_MS = 1800;
 
 /** Checkout of the reseller panel. Customers get CheckoutDialog. */
 export function ProductCheckoutModal({
@@ -25,12 +22,10 @@ export function ProductCheckoutModal({
   const [paymentMethod, setPaymentMethod] = useState(
     initialPaymentMethod === "balance" ? "balance" : "crypto"
   );
-  const [cfStatus, setCfStatus] = useState("idle");
   const [isCheckingOut, setIsCheckingOut] = useState(false);
   const [message, setMessage] = useState({ text: "", tone: "" });
   const [deliveryCode, setDeliveryCode] = useState("");
   const [copiedDelivery, setCopiedDelivery] = useState(false);
-  const verifyTimeoutRef = useRef(null);
   const copiedTimeoutRef = useRef(null);
   const isCheckingOutRef = useRef(false);
   const onOpenChangeRef = useRef(onOpenChange);
@@ -58,11 +53,6 @@ export function ProductCheckoutModal({
       setPaymentMethod("crypto");
       setDeliveryCode("");
       setCopiedDelivery(false);
-      setCfStatus("idle");
-      if (verifyTimeoutRef.current) {
-        window.clearTimeout(verifyTimeoutRef.current);
-        verifyTimeoutRef.current = null;
-      }
       if (copiedTimeoutRef.current) {
         window.clearTimeout(copiedTimeoutRef.current);
         copiedTimeoutRef.current = null;
@@ -76,7 +66,6 @@ export function ProductCheckoutModal({
     setPaymentMethod("crypto");
     setDeliveryCode("");
     setCopiedDelivery(false);
-    setCfStatus("idle");
     setMessage({ text: "", tone: "" });
     setIsCheckingOut(false);
     document.body.classList.add("menu-open");
@@ -91,40 +80,14 @@ export function ProductCheckoutModal({
     return () => {
       window.removeEventListener("keydown", onKeyDown);
       document.body.classList.remove("menu-open");
-      if (verifyTimeoutRef.current) {
-        window.clearTimeout(verifyTimeoutRef.current);
-        verifyTimeoutRef.current = null;
-      }
     };
   }, [open]);
-
-  function startCloudflareVerify() {
-    if (cfStatus !== "idle" || isCheckingOut) return;
-
-    setMessage({ text: "", tone: "" });
-    setCfStatus("verifying");
-
-    verifyTimeoutRef.current = window.setTimeout(() => {
-      if (!runAccessChecks()) {
-        setCfStatus("idle");
-        setMessage({ text: "Verification failed. Please try again.", tone: "error" });
-        return;
-      }
-
-      setCfStatus("success");
-    }, CHECKOUT_VERIFY_MS);
-  }
 
   async function handleCheckout() {
     setMessage({ text: "", tone: "" });
 
     if (!termsAccepted) {
       setMessage({ text: "Please accept the Terms of Service to continue.", tone: "error" });
-      return;
-    }
-
-    if (cfStatus !== "success") {
-      setMessage({ text: "Please complete the Cloudflare verification.", tone: "error" });
       return;
     }
 
@@ -212,7 +175,7 @@ export function ProductCheckoutModal({
       : isCheckingOut
         ? "Processing..."
         : "Continue to payment";
-  const canCheckout = termsAccepted && cfStatus === "success" && !isCheckingOut && !deliveryCode;
+  const canCheckout = termsAccepted && !isCheckingOut && !deliveryCode;
   const productImage = String(product.image || "").trim();
 
   const orderSummary = (
@@ -382,12 +345,6 @@ export function ProductCheckoutModal({
             </button>
           </div>
 
-          <CloudflareTurnstileWidget
-            status={cfStatus}
-            onStart={startCloudflareVerify}
-            disabled={isCheckingOut}
-            className="checkout-turnstile"
-          />
 
           <div className={`redeem-message${message.tone ? ` is-${message.tone}` : ""}`}>{message.text}</div>
         </div>

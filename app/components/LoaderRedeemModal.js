@@ -4,9 +4,7 @@ import { ChevronLeft, Info, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { lockBodyScroll } from "../../lib/body-scroll-lock";
-import { runAccessChecks } from "../../lib/site-access";
 import { supabase } from "../../lib/supabase";
-import { CloudflareTurnstileWidget } from "./CloudflareTurnstileWidget";
 import {
   REDEEM_STEP_LABELS,
   REDEEM_STEP_SCALES,
@@ -29,17 +27,16 @@ import {
   validateLicense,
 } from "../../lib/loader-redeem";
 
-const REDEEM_VERIFY_MS = 1800;
 function RedeemThankyouStage({ playing }) {
   return (
     <div className={`redeem-thankyou-stage${playing ? " is-playing" : ""}`} aria-hidden={!playing}>
       <svg className="redeem-thankyou-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
         <defs>
           <linearGradient id="redeemOutroGrad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#7568a8" />
-            <stop offset="28%" stopColor="#9783d1" />
-            <stop offset="62%" stopColor="#8db4e2" />
-            <stop offset="100%" stopColor="#7568a8" />
+            <stop offset="0%" stopColor="#116fff" />
+            <stop offset="28%" stopColor="#1d70ff" />
+            <stop offset="62%" stopColor="#38d2ff" />
+            <stop offset="100%" stopColor="#116fff" />
           </linearGradient>
         </defs>
         <rect className="redeem-outro-bar" x="122" y="376" width="556" height="10" rx="5" fill="url(#redeemOutroGrad)" />
@@ -54,23 +51,23 @@ function RedeemThankyouStage({ playing }) {
           </text>
         </g>
         <g className="redeem-outro-confetti">
-          <rect x="180" y="178" width="12" height="8" fill="#9783d1" />
+          <rect x="180" y="178" width="12" height="8" fill="#1d70ff" />
           <rect x="220" y="152" width="11" height="7" fill="#fbda4f" />
-          <rect x="272" y="190" width="10" height="8" fill="#ab63df" />
+          <rect x="272" y="190" width="10" height="8" fill="#0b64ff" />
           <rect x="318" y="150" width="13" height="8" fill="#5fc581" />
-          <rect x="372" y="170" width="12" height="8" fill="#9783d1" />
+          <rect x="372" y="170" width="12" height="8" fill="#1d70ff" />
           <rect x="422" y="146" width="11" height="7" fill="#fbda4f" />
-          <rect x="468" y="186" width="10" height="8" fill="#ab63df" />
+          <rect x="468" y="186" width="10" height="8" fill="#0b64ff" />
           <rect x="520" y="156" width="13" height="8" fill="#5fc581" />
-          <rect x="575" y="182" width="12" height="8" fill="#9783d1" />
+          <rect x="575" y="182" width="12" height="8" fill="#1d70ff" />
           <rect x="626" y="160" width="11" height="7" fill="#fbda4f" />
-          <rect x="668" y="196" width="10" height="8" fill="#ab63df" />
+          <rect x="668" y="196" width="10" height="8" fill="#0b64ff" />
           <rect x="210" y="214" width="12" height="8" fill="#5fc581" />
-          <rect x="260" y="228" width="10" height="7" fill="#9783d1" />
+          <rect x="260" y="228" width="10" height="7" fill="#1d70ff" />
           <rect x="308" y="210" width="13" height="8" fill="#fbda4f" />
-          <rect x="360" y="224" width="12" height="8" fill="#ab63df" />
+          <rect x="360" y="224" width="12" height="8" fill="#0b64ff" />
           <rect x="414" y="212" width="11" height="7" fill="#5fc581" />
-          <rect x="462" y="232" width="10" height="8" fill="#9783d1" />
+          <rect x="462" y="232" width="10" height="8" fill="#1d70ff" />
           <rect x="518" y="216" width="13" height="8" fill="#fbda4f" />
         </g>
       </svg>
@@ -97,7 +94,6 @@ export function LoaderRedeemModal({
   const [message, setMessage] = useState({ text: "", tone: "" });
   const [discordMessage, setDiscordMessage] = useState({ text: "", tone: "" });
   const [finishMessage, setFinishMessage] = useState({ text: "", tone: "" });
-  const [cfStatus, setCfStatus] = useState("idle");
   const [connectedProfile, setConnectedProfile] = useState(null);
   const [finishedLicenseKey, setFinishedLicenseKey] = useState("");
   const [downloadUrl, setDownloadUrl] = useState("");
@@ -107,7 +103,6 @@ export function LoaderRedeemModal({
   const outroTimerRef = useRef(null);
   const downloadUrlRef = useRef("");
   const licenseInputRef = useRef(null);
-  const cfVerifyTimeoutRef = useRef(null);
   const closeRequestRef = useRef(() => {});
   const playingOutroRef = useRef(false);
   const onCompletedRef = useRef(onCompleted);
@@ -148,11 +143,6 @@ export function LoaderRedeemModal({
     setVerifyBusy(false);
     setDiscordBusy(false);
     setPlayingOutro(false);
-    setCfStatus("idle");
-    if (cfVerifyTimeoutRef.current) {
-      window.clearTimeout(cfVerifyTimeoutRef.current);
-      cfVerifyTimeoutRef.current = null;
-    }
     setMessageState(setMessage, "");
     setMessageState(setDiscordMessage, "");
     setMessageState(setFinishMessage, "");
@@ -361,23 +351,6 @@ export function LoaderRedeemModal({
     [],
   );
 
-  function startCloudflareVerify() {
-    if (cfStatus !== "idle" || verifyBusy) return;
-
-    setMessageState(setMessage, "");
-    setCfStatus("verifying");
-
-    cfVerifyTimeoutRef.current = window.setTimeout(() => {
-      if (!runAccessChecks()) {
-        setCfStatus("idle");
-        setMessageState(setMessage, "Verification failed. Please try again.", "error");
-        return;
-      }
-
-      setCfStatus("success");
-    }, REDEEM_VERIFY_MS);
-  }
-
   async function handleVerifyLicense() {
     const licenseKey = licenseInput.trim();
     setMessageState(setMessage, "");
@@ -386,10 +359,6 @@ export function LoaderRedeemModal({
 
     if (!licenseKey) {
       setMessageState(setMessage, "Enter your license key first.", "error");
-      return;
-    }
-    if (cfStatus !== "success") {
-      setMessageState(setMessage, "Please complete the Cloudflare verification.", "error");
       return;
     }
     if (!appId) {
@@ -541,17 +510,11 @@ export function LoaderRedeemModal({
                   </button>
                 </div>
               </div>
-              <CloudflareTurnstileWidget
-                status={cfStatus}
-                onStart={startCloudflareVerify}
-                disabled={verifyBusy}
-                className="checkout-turnstile redeem-turnstile"
-              />
               <div className="redeem-actions">
                 <button
                   className="redeem-button redeem-button-primary"
                   type="button"
-                  disabled={verifyBusy || cfStatus !== "success"}
+                  disabled={verifyBusy}
                   onClick={() => void handleVerifyLicense()}
                 >
                   {verifyBusy ? "Verifying…" : "Verify License"}

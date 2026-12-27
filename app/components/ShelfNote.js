@@ -4,7 +4,6 @@ import Link from "next/link";
 import { Ban, ShieldCheck } from "lucide-react";
 import { useCursorDepth } from "../../lib/use-cursor-depth";
 import styles from "./ShelfNote.module.css";
-import SnowCap from "./SnowCap";
 
 // The spinning coins next to the bag: middle and size in percent of the picture, tilt, seconds per half turn,
 // and how far the coin follows the cursor in pixels.
@@ -18,8 +17,7 @@ const COINS = [
  * "Everything is our own work": the card with the bag of money at the end of the product shelf.
  * The bag, the coins and the background move at different depths under the cursor.
  */
-export default function ShelfNote({ narrowCap = null }) {
-  const isNarrow = narrowCap !== null;
+export default function ShelfNote({ isNarrow = false }) {
   const tileRef = useCursorDepth();
   return (
     <div className={`${styles.frame} ${isNarrow ? styles.narrow : ""}`} data-reveal>
@@ -57,7 +55,6 @@ export default function ShelfNote({ narrowCap = null }) {
           </span>
         </p>
       </div>
-      <SnowCap className={styles.snow} variant={isNarrow ? narrowCap : "wide"} />
     </div>
   );
 }

@@ -9,7 +9,7 @@
   background: #121212;
   padding: 24px 20px 40px;
   scrollbar-width: thin;
-  scrollbar-color: rgba(151, 131, 209, 0.55) rgba(255, 255, 255, 0.04);
+  scrollbar-color: rgba(29, 112, 255, 0.55) rgba(255, 255, 255, 0.04);
 }
 
 .page *,
@@ -21,7 +21,7 @@
 .page *,
 .page {
   scrollbar-width: thin;
-  scrollbar-color: rgba(151, 131, 209, 0.55) rgba(255, 255, 255, 0.04);
+  scrollbar-color: rgba(29, 112, 255, 0.55) rgba(255, 255, 255, 0.04);
 }
 
 .page *::-webkit-scrollbar,
@@ -38,7 +38,7 @@
 
 .page *::-webkit-scrollbar-thumb,
 .page::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, rgba(151, 131, 209, 0.72), rgba(117, 104, 168, 0.78));
+  background: linear-gradient(180deg, rgba(29, 112, 255, 0.72), rgba(17, 111, 255, 0.78));
   border-radius: 999px;
   border: 2px solid transparent;
   background-clip: padding-box;
@@ -46,7 +46,7 @@
 
 .page *::-webkit-scrollbar-thumb:hover,
 .page::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, rgba(165, 184, 232, 0.9), rgba(151, 131, 209, 0.95));
+  background: linear-gradient(180deg, rgba(142, 218, 255, 0.9), rgba(29, 112, 255, 0.95));
   background-clip: padding-box;
   border: 2px solid transparent;
 }
@@ -119,11 +119,11 @@
     180deg,
     transparent 0%,
     rgba(255, 255, 255, 0.04) 14%,
-    rgba(151, 131, 209, 0.42) 50%,
+    rgba(29, 112, 255, 0.42) 50%,
     rgba(255, 255, 255, 0.04) 86%,
     transparent 100%
   );
-  box-shadow: 0 0 16px rgba(151, 131, 209, 0.16);
+  box-shadow: 0 0 16px rgba(29, 112, 255, 0.16);
 }
 
 .loginGateFaqCard,
@@ -171,7 +171,7 @@
 }
 
 .loginGateCardSlot :global(.checkout-terms-text) a {
-  color: #c5dbf5;
+  color: #bbf0ff;
 }
 
 .loginGateCardSlot :global(.redeem-button-primary) {
@@ -241,7 +241,7 @@
 
 .loginGateFaqItemOpen .loginGateFaqChevron {
   transform: rotate(180deg);
-  color: #a5b8e8;
+  color: #8edaff;
 }
 
 .loginGateFaqAnswerPanel {
@@ -331,7 +331,7 @@
 }
 
 .themeLight .loginGateCardSlot :global(.checkout-terms-text) a {
-  color: #9783d1;
+  color: #1d70ff;
 }
 
 .themeLight .loginGateCardSlot :global(.redeem-panel-header) {
@@ -346,7 +346,7 @@
 
 .themeLight :global(.checkout-terms.is-checked .checkout-terms-box),
 .themeLight :global(.checkout-terms:has(input:checked) .checkout-terms-box) {
-  border-color: #9783d1;
+  border-color: #1d70ff;
   background: var(--primary-gradient);
   color: #ffffff;
 }
@@ -365,7 +365,7 @@
       90deg,
       transparent 0%,
       rgba(255, 255, 255, 0.04) 14%,
-      rgba(151, 131, 209, 0.42) 50%,
+      rgba(29, 112, 255, 0.42) 50%,
       rgba(255, 255, 255, 0.04) 86%,
       transparent 100%
     );
@@ -398,49 +398,8 @@
   border-top: 0;
 }
 
-.loginAuthOptions :global(.checkout-turnstile),
-.loginAuthOptions :global(.cf-turnstile-widget) {
-  width: 100%;
-  margin-top: 2px;
-}
-
-/* Cloudflare Turnstile — light theme (login, deposit checkout, product checkout, etc.) */
-.themeLight :global(.checkout-turnstile),
-.themeLight :global(.cf-turnstile-widget) {
-  background: #eef0f3;
-  border: 1px solid rgba(15, 18, 22, 0.18);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.65);
-  color: #15191f;
-}
-
-.themeLight :global(.checkout-turnstile:hover:not(:disabled)),
-.themeLight :global(button.cf-turnstile-widget:hover:not(:disabled)) {
-  border-color: rgba(15, 18, 22, 0.28);
-  background: #e7eaee;
-}
-
-.themeLight :global(.cf-turnstile-status),
-.themeLight :global(.cf-turnstile-brand strong) {
-  color: #15191f;
-}
-
-.themeLight :global(.cf-turnstile-box) {
-  border: 2px solid rgba(15, 18, 22, 0.45);
-  background: #ffffff;
-  box-shadow: inset 0 0 0 1px rgba(15, 18, 22, 0.06);
-}
-
-.themeLight :global(.cf-turnstile-links),
-.themeLight :global(.cf-turnstile-links a) {
-  color: #2f62d4;
-}
-
-.themeLight :global(.cf-turnstile-links a:hover) {
-  color: #1d4ed8;
-}
-
 .themeLight :global(.checkout-terms-text) a {
-  color: #9783d1;
+  color: #1d70ff;
 }
 
 .adminAuthStage {
@@ -626,8 +585,8 @@
   place-items: center;
   border-radius: 14px;
   color: #fff;
-  background: linear-gradient(135deg, rgba(151, 131, 209, 0.95), rgba(117, 104, 168, 0.9));
-  box-shadow: 0 16px 30px rgba(151, 131, 209, 0.28);
+  background: linear-gradient(135deg, rgba(29, 112, 255, 0.95), rgba(17, 111, 255, 0.9));
+  box-shadow: 0 16px 30px rgba(29, 112, 255, 0.28);
 }
 
 .mutedText {
@@ -713,7 +672,7 @@
 .messageerror {
   background: rgba(255, 80, 80, 0.12);
   border: 1px solid rgba(255, 80, 80, 0.24);
-  color: #b5cef0;
+  color: #a6e9ff;
 }
 
 .form,
@@ -764,7 +723,7 @@
 .group select:focus,
 .group textarea:hover,
 .group textarea:focus {
-  border-color: rgba(151, 131, 209, 0.7);
+  border-color: rgba(29, 112, 255, 0.7);
   background: rgba(255, 255, 255, 0.06);
 }
 
@@ -878,7 +837,7 @@
   border-radius: 8px;
   border: 1px solid rgba(229, 72, 77, 0.45);
   background: rgba(229, 72, 77, 0.14);
-  color: #a8c4ed;
+  color: #96e4ff;
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
@@ -959,7 +918,7 @@
   height: 44px;
   border-radius: 9px;
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.12), rgba(var(--primary-end-rgb), 0.12));
-  color: #a5b8e8;
+  color: #8edaff;
   flex: 0 0 auto;
 }
 
@@ -1093,8 +1052,8 @@
   display: grid;
   place-items: center;
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.14), rgba(var(--primary-end-rgb), 0.14));
-  color: #a5b8e8;
-  border: 1px solid rgba(151, 131, 209, 0.2);
+  color: #8edaff;
+  border: 1px solid rgba(29, 112, 255, 0.2);
 }
 
 .appNameCell .tableTitle {
@@ -1190,7 +1149,7 @@
 
 .licenseStaffGenButton:hover,
 .licenseStaffGenButtonOpen {
-  color: #a5b8e8;
+  color: #8edaff;
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.12), rgba(var(--primary-end-rgb), 0.12));
 }
 
@@ -1248,7 +1207,7 @@
   display: grid;
   place-items: center;
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.16), rgba(var(--primary-end-rgb), 0.16));
-  color: #a5b8e8;
+  color: #8edaff;
 }
 
 .licenseStaffGenMeta {
@@ -1350,18 +1309,18 @@
   min-height: 22px;
   padding: 0 8px;
   border-radius: var(--panel-radius);
-  border: 1px solid rgba(151, 131, 209, 0.35);
+  border: 1px solid rgba(29, 112, 255, 0.35);
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.1), rgba(var(--primary-end-rgb), 0.1));
-  color: #a5b8e8;
+  color: #8edaff;
   font-size: 11.5px;
   font-weight: 650;
   letter-spacing: 0.02em;
 }
 
 .themeLight .appAccessDeniedLabel {
-  border-color: rgba(151, 131, 209, 0.28);
+  border-color: rgba(29, 112, 255, 0.28);
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.08), rgba(var(--primary-end-rgb), 0.08));
-  color: #9783d1;
+  color: #1d70ff;
 }
 
 .tableRowLocked {
@@ -1425,7 +1384,7 @@
 
 .licenseSearchInput:hover:not(:disabled),
 .licenseSearchInput:focus:not(:disabled) {
-  border-color: rgba(151, 131, 209, 0.7);
+  border-color: rgba(29, 112, 255, 0.7);
   background: rgba(255, 255, 255, 0.06);
 }
 
@@ -1525,7 +1484,7 @@
   align-self: stretch;
   border-radius: 10px;
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.16), rgba(var(--primary-end-rgb), 0.16));
-  color: #a5b8e8;
+  color: #8edaff;
   flex: 0 0 auto;
 }
 
@@ -1620,7 +1579,7 @@
 
 .customSelectTrigger:hover,
 .customSelectTriggerOpen {
-  border-color: rgba(151, 131, 209, 0.7);
+  border-color: rgba(29, 112, 255, 0.7);
   background: rgba(255, 255, 255, 0.06);
 }
 
@@ -1640,7 +1599,7 @@
 
 .customSelectTriggerOpen .customSelectChevron {
   transform: rotate(180deg);
-  color: #a5b8e8;
+  color: #8edaff;
 }
 
 .customSelectMenu {
@@ -1657,7 +1616,7 @@
   background: #161616;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
   scrollbar-width: thin;
-  scrollbar-color: rgba(151, 131, 209, 0.55) rgba(255, 255, 255, 0.04);
+  scrollbar-color: rgba(29, 112, 255, 0.55) rgba(255, 255, 255, 0.04);
 }
 
 .customSelectMenu::-webkit-scrollbar {
@@ -1670,7 +1629,7 @@
 }
 
 .customSelectMenu::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, rgba(151, 131, 209, 0.72), rgba(117, 104, 168, 0.78));
+  background: linear-gradient(180deg, rgba(29, 112, 255, 0.72), rgba(17, 111, 255, 0.78));
   border-radius: 999px;
   border: 2px solid transparent;
   background-clip: padding-box;
@@ -1948,7 +1907,7 @@
 }
 
 .transactionAmountNegative {
-  color: #c5dbf5;
+  color: #bbf0ff;
   font-weight: 700;
 }
 
@@ -1974,7 +1933,7 @@
 }
 
 .themeLight .transactionAmountNegative {
-  color: #9783d1;
+  color: #1d70ff;
 }
 
 .licenseDiscordUser {
@@ -2040,13 +1999,13 @@
   background: rgba(0, 0, 0, 0.55);
   padding: 16px;
   scrollbar-width: thin;
-  scrollbar-color: rgba(151, 131, 209, 0.55) rgba(255, 255, 255, 0.04);
+  scrollbar-color: rgba(29, 112, 255, 0.55) rgba(255, 255, 255, 0.04);
 }
 
 .adminModal *,
 .adminModal {
   scrollbar-width: thin;
-  scrollbar-color: rgba(151, 131, 209, 0.55) rgba(255, 255, 255, 0.04);
+  scrollbar-color: rgba(29, 112, 255, 0.55) rgba(255, 255, 255, 0.04);
 }
 
 .adminModal *::-webkit-scrollbar,
@@ -2063,7 +2022,7 @@
 
 .adminModal *::-webkit-scrollbar-thumb,
 .adminModal::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, rgba(151, 131, 209, 0.72), rgba(117, 104, 168, 0.78));
+  background: linear-gradient(180deg, rgba(29, 112, 255, 0.72), rgba(17, 111, 255, 0.78));
   border-radius: 999px;
   border: 2px solid transparent;
   background-clip: padding-box;
@@ -2107,7 +2066,7 @@
   transition: transform 260ms ease;
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: rgba(151, 131, 209, 0.55) rgba(255, 255, 255, 0.04);
+  scrollbar-color: rgba(29, 112, 255, 0.55) rgba(255, 255, 255, 0.04);
 }
 
 .sideDrawerPanel::-webkit-scrollbar {
@@ -2121,14 +2080,14 @@
 }
 
 .sideDrawerPanel::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, rgba(151, 131, 209, 0.72), rgba(117, 104, 168, 0.78));
+  background: linear-gradient(180deg, rgba(29, 112, 255, 0.72), rgba(17, 111, 255, 0.78));
   border-radius: 999px;
   border: 2px solid transparent;
   background-clip: padding-box;
 }
 
 .sideDrawerPanel::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, rgba(165, 184, 232, 0.9), rgba(151, 131, 209, 0.95));
+  background: linear-gradient(180deg, rgba(142, 218, 255, 0.9), rgba(29, 112, 255, 0.95));
   background-clip: padding-box;
   border: 2px solid transparent;
 }
@@ -2162,7 +2121,7 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  scrollbar-color: rgba(151, 131, 209, 0.55) rgba(255, 255, 255, 0.04);
+  scrollbar-color: rgba(29, 112, 255, 0.55) rgba(255, 255, 255, 0.04);
 }
 
 .teamMemberDrawerForm {
@@ -2184,15 +2143,15 @@
   gap: 12px;
   padding: 14px 14px;
   border-radius: var(--panel-radius);
-  border: 1px solid rgba(151, 131, 209, 0.45);
+  border: 1px solid rgba(29, 112, 255, 0.45);
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.12), rgba(var(--primary-end-rgb), 0.12));
-  color: #d4e4f7;
+  color: #d1f1fa;
 }
 
 .teamMemberLiabilityAlert svg {
   flex-shrink: 0;
   margin-top: 2px;
-  color: #a5b8e8;
+  color: #8edaff;
 }
 
 .teamMemberLiabilityAlert strong {
@@ -2233,7 +2192,7 @@
 .themeLight .teamMemberLiabilityAlert {
   color: #5c2a30;
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.08), rgba(var(--primary-end-rgb), 0.08));
-  border-color: rgba(151, 131, 209, 0.28);
+  border-color: rgba(29, 112, 255, 0.28);
 }
 
 .themeLight .teamMemberLiabilityAlert strong {
@@ -2281,7 +2240,7 @@
   background: #191919;
   border: 1px solid rgba(255, 255, 255, 0.16);
   color: #f5f5f5;
-  box-shadow: 0 0 0 3px rgba(120, 180, 255, 0.12);
+  box-shadow: 0 0 0 3px rgba(64, 211, 255, 0.12);
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
@@ -2555,7 +2514,7 @@
 .themeLight .searchInlineInputRow {
   background: #ffffff;
   border-color: rgba(0, 0, 0, 0.18);
-  box-shadow: 0 0 0 3px rgba(56, 132, 255, 0.12);
+  box-shadow: 0 0 0 3px rgba(0, 187, 255, 0.12);
 }
 
 .themeLight .searchInlineInput {
@@ -2779,7 +2738,7 @@
   border: 0;
   padding: 0;
   background: transparent;
-  color: #a8c4ed;
+  color: #96e4ff;
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
@@ -2816,7 +2775,7 @@
 
 .packageToastError {
   border-color: rgba(255, 80, 80, 0.28);
-  color: #b5cef0;
+  color: #a6e9ff;
 }
 
 .packageToastSuccess {
@@ -2847,7 +2806,7 @@
   border: 0;
   padding: 0;
   background: transparent;
-  color: #dce8f8;
+  color: #d9f3fb;
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
@@ -2944,7 +2903,7 @@
   transition: transform 260ms ease;
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: rgba(151, 131, 209, 0.55) rgba(255, 255, 255, 0.04);
+  scrollbar-color: rgba(29, 112, 255, 0.55) rgba(255, 255, 255, 0.04);
 }
 
 .licenseDrawerPanel::-webkit-scrollbar {
@@ -2958,14 +2917,14 @@
 }
 
 .licenseDrawerPanel::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, rgba(151, 131, 209, 0.72), rgba(117, 104, 168, 0.78));
+  background: linear-gradient(180deg, rgba(29, 112, 255, 0.72), rgba(17, 111, 255, 0.78));
   border-radius: 999px;
   border: 2px solid transparent;
   background-clip: padding-box;
 }
 
 .licenseDrawerPanel::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, rgba(165, 184, 232, 0.9), rgba(151, 131, 209, 0.95));
+  background: linear-gradient(180deg, rgba(142, 218, 255, 0.9), rgba(29, 112, 255, 0.95));
   background-clip: padding-box;
   border: 2px solid transparent;
 }
@@ -3286,7 +3245,7 @@
 .resellingTabActive,
 .resellingTabActive:hover {
   color: #f3f4f6;
-  border-color: rgba(151, 131, 209, 0.35);
+  border-color: rgba(29, 112, 255, 0.35);
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.14), rgba(var(--primary-end-rgb), 0.14));
 }
 
@@ -3358,7 +3317,7 @@
 .themeLight .resellingTabActive,
 .themeLight .resellingTabActive:hover {
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.12), rgba(var(--primary-end-rgb), 0.12));
-  border-color: rgba(151, 131, 209, 0.28);
+  border-color: rgba(29, 112, 255, 0.28);
   color: #121417;
 }
 
@@ -3431,7 +3390,7 @@
 .resellerAppCheckItem input {
   width: 16px;
   height: 16px;
-  accent-color: #9783d1;
+  accent-color: #1d70ff;
 }
 
 .resellerBalanceComposer {
@@ -3732,7 +3691,7 @@
   color: #ffffff;
   font-weight: 500;
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.16), rgba(var(--primary-end-rgb), 0.16));
-  border-left: 2px solid #919dda;
+  border-left: 2px solid #34afff;
 }
 
 .adminNavItemActive:hover {
@@ -3741,7 +3700,7 @@
 }
 
 .adminNavItemActive svg {
-  color: #919dda;
+  color: #34afff;
   --icon-paint: var(--brand-paint);
 }
 
@@ -3776,12 +3735,12 @@
 
 .guideNavParent.adminNavItemActive {
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.16), rgba(var(--primary-end-rgb), 0.16));
-  border-left-color: #919dda;
+  border-left-color: #34afff;
   color: #ffffff;
 }
 
 .guideNavParent.adminNavItemActive .guideNavChevron {
-  color: #919dda;
+  color: #34afff;
 }
 
 .guideNavChevron {
@@ -3865,7 +3824,7 @@
 }
 
 .themeLight .guideNavParent.adminNavItemActive .guideNavChevron {
-  color: #919dda;
+  color: #34afff;
 }
 
 .themeLight .guideNavChildren {
@@ -3886,9 +3845,9 @@
   margin: 0 0 2px;
   padding: 8px 10px;
   border-radius: var(--panel-radius);
-  border: 1px solid rgba(151, 131, 209, 0.45);
+  border: 1px solid rgba(29, 112, 255, 0.45);
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.16), rgba(var(--primary-end-rgb), 0.16));
-  color: #a8c4ed;
+  color: #96e4ff;
   font-size: 11.5px;
   font-weight: 600;
   line-height: 1.35;
@@ -4006,13 +3965,13 @@
 }
 
 .teamPermItemOn {
-  border-color: rgba(151, 131, 209, 0.55);
+  border-color: rgba(29, 112, 255, 0.55);
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.1), rgba(var(--primary-end-rgb), 0.1));
 }
 
 .teamPermItem:hover,
 .teamPermItemOn:hover {
-  border-color: rgba(151, 131, 209, 0.55);
+  border-color: rgba(29, 112, 255, 0.55);
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.1), rgba(var(--primary-end-rgb), 0.1));
 }
 
@@ -4030,7 +3989,7 @@
 }
 
 .teamPermItemOn .teamPermCheck {
-  border-color: #9783d1;
+  border-color: #1d70ff;
   background: var(--primary-gradient);
 }
 
@@ -4083,9 +4042,9 @@
 
 .teamFaqBlock .faqItemOpen,
 .teamFaqBlock .faqItemOpen:hover {
-  border-color: rgba(165, 184, 232, 0.38);
+  border-color: rgba(142, 218, 255, 0.38);
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.1), rgba(var(--primary-end-rgb), 0.1));
-  box-shadow: 0 0 0 1px rgba(151, 131, 209, 0.12);
+  box-shadow: 0 0 0 1px rgba(29, 112, 255, 0.12);
 }
 
 .themeLight .teamFaqBlock .faqItem {
@@ -4100,7 +4059,7 @@
 
 .themeLight .teamFaqBlock .faqItemOpen,
 .themeLight .teamFaqBlock .faqItemOpen:hover {
-  border-color: rgba(151, 131, 209, 0.25);
+  border-color: rgba(29, 112, 255, 0.25);
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.06), rgba(var(--primary-end-rgb), 0.06));
 }
 
@@ -4160,7 +4119,7 @@
   display: grid;
   place-items: center;
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.16), rgba(var(--primary-end-rgb), 0.16));
-  color: #a5b8e8;
+  color: #8edaff;
 }
 
 .teamInfoProfileMeta {
@@ -4243,7 +4202,7 @@
   height: 32px;
   border-radius: 50%;
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.16), rgba(var(--primary-end-rgb), 0.16));
-  color: #a5b8e8;
+  color: #8edaff;
   flex-shrink: 0;
 }
 
@@ -4330,7 +4289,7 @@
 
 .teamMetaChip svg {
   flex-shrink: 0;
-  color: #a5b8e8;
+  color: #8edaff;
 }
 
 .teamMetaChipLabel {
@@ -4357,13 +4316,13 @@
 }
 
 .teamMetaChipWarn {
-  border-color: rgba(151, 131, 209, 0.35);
+  border-color: rgba(29, 112, 255, 0.35);
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.12), rgba(var(--primary-end-rgb), 0.12));
 }
 
 .teamMetaChipWarn svg,
 .teamMetaChipWarn .teamMetaChipLabel {
-  color: #c5dbf5;
+  color: #bbf0ff;
 }
 
 .teamMetaChipOwner {
@@ -4385,11 +4344,11 @@
 }
 
 .teamMetaChipStaff svg {
-  color: #9eb0d4;
+  color: #3bc5ff;
 }
 
 .teamMetaChipStaff .teamMetaChipLabel {
-  color: #c8d2e6;
+  color: #afe7ff;
 }
 
 .teamMetaChipSecurity {
@@ -4398,11 +4357,11 @@
 }
 
 .teamMetaChipSecurity svg {
-  color: #6ea8ef;
+  color: #26cdff;
 }
 
 .teamMetaChipSecurity .teamMetaChipLabel {
-  color: #c5dbf7;
+  color: #bdf0ff;
 }
 
 .teamMetaControls {
@@ -4492,7 +4451,7 @@
 }
 
 .themeLight .permissionDeniedToast {
-  color: #9783d1;
+  color: #1d70ff;
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.1), rgba(var(--primary-end-rgb), 0.1));
 }
 
@@ -4564,7 +4523,7 @@
 }
 
 .themeLight .teamMetaChipWarn {
-  border-color: rgba(151, 131, 209, 0.22);
+  border-color: rgba(29, 112, 255, 0.22);
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.08), rgba(var(--primary-end-rgb), 0.08));
 }
 
@@ -4658,9 +4617,9 @@
   min-height: 22px;
   padding: 3px 8px;
   border-radius: var(--panel-radius);
-  border: 1px solid rgba(151, 131, 209, 0.45);
+  border: 1px solid rgba(29, 112, 255, 0.45);
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.16), rgba(var(--primary-end-rgb), 0.16));
-  color: #a5b8e8;
+  color: #8edaff;
   font-size: 9.5px;
   font-weight: 800;
   letter-spacing: 0.05em;
@@ -4683,7 +4642,7 @@
   display: grid;
   place-items: center;
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.18), rgba(var(--primary-end-rgb), 0.18));
-  color: #a5b8e8;
+  color: #8edaff;
 }
 
 .sidebarUserMeta {
@@ -4739,9 +4698,9 @@
 }
 
 .themeLight .sidebarStaffRibbon {
-  border-color: rgba(151, 131, 209, 0.35);
+  border-color: rgba(29, 112, 255, 0.35);
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.12), rgba(var(--primary-end-rgb), 0.12));
-  color: #9783d1;
+  color: #1d70ff;
 }
 
 .themeLight .sidebarUserName {
@@ -4763,7 +4722,7 @@
 
 .themeLight .sidebarUserAvatarFallback {
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.12), rgba(var(--primary-end-rgb), 0.12));
-  color: #919dda;
+  color: #34afff;
 }
 
 .adminSidebarCtaReview,
@@ -4840,8 +4799,8 @@
 
 .adminMobileNavBtn[aria-expanded="true"] {
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.18), rgba(var(--primary-end-rgb), 0.18));
-  border-color: rgba(151, 131, 209, 0.45);
-  color: #9bb5e8;
+  border-color: rgba(29, 112, 255, 0.45);
+  color: #4ccaff;
 }
 
 .adminNavBackdrop {
@@ -4868,7 +4827,7 @@
 .themeLight .adminTopbarBrand img,
 .themeLight .loginGateLogo,
 .themeLight .welcomeLogo {
-  content: url("/images/phantom-cheats-header-light.png");
+  content: url("/images/peak-cheats-header-light.png");
 }
 
 .adminTopbarSearchWrap {
@@ -5326,7 +5285,7 @@
 
 .adminTopbarSignOut:hover {
   background: rgba(255, 80, 80, 0.12);
-  color: #b5cef0;
+  color: #a6e9ff;
 }
 
 .adminContent {
@@ -5499,7 +5458,7 @@
   height: 36px;
   border-radius: 9px;
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.14), rgba(var(--primary-end-rgb), 0.14));
-  color: #a5b8e8;
+  color: #8edaff;
   flex: 0 0 auto;
 }
 
@@ -5738,7 +5697,7 @@
 }
 
 @media (max-width: 640px) {
-  .adminTopbarLink[href="https://phantom-cheats.com"] {
+  .adminTopbarLink[href="https://peak-cheats.com"] {
     display: none;
   }
 
@@ -5956,8 +5915,8 @@
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  border: 2.5px solid rgba(151, 131, 209, 0.22);
-  border-top-color: #a5b8e8;
+  border: 2.5px solid rgba(29, 112, 255, 0.22);
+  border-top-color: #8edaff;
   animation: panelLoadingSpin 0.8s linear infinite;
 }
 
@@ -5973,8 +5932,8 @@
 }
 
 .themeLight .panelLoadingSpinner {
-  border-color: rgba(151, 131, 209, 0.18);
-  border-top-color: #9783d1;
+  border-color: rgba(29, 112, 255, 0.18);
+  border-top-color: #1d70ff;
 }
 
 @keyframes panelLoadingSpin {
@@ -6103,7 +6062,7 @@
 .licenseFormatHint svg {
   flex-shrink: 0;
   margin-top: 1px;
-  color: #9783d1;
+  color: #1d70ff;
   --icon-paint: var(--brand-paint);
 }
 
@@ -6194,12 +6153,12 @@
 
 .licenseFormatInputShell:hover,
 .licenseFormatInputShell:focus-within {
-  border-color: rgba(151, 131, 209, 0.7);
+  border-color: rgba(29, 112, 255, 0.7);
   background: rgba(255, 255, 255, 0.05);
 }
 
 .licenseFormatInputShell:focus-within svg {
-  color: #a5b8e8;
+  color: #8edaff;
 }
 
 .licenseFormatInputShell input {
@@ -6256,7 +6215,7 @@
 
 .licenseFormatOptionCard:hover,
 .licenseFormatOptionCardOn {
-  border-color: rgba(151, 131, 209, 0.55);
+  border-color: rgba(29, 112, 255, 0.55);
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.1), rgba(var(--primary-end-rgb), 0.1));
 }
 
@@ -6281,7 +6240,7 @@
 }
 
 .licenseFormatOptionCardOn .licenseFormatOptionCheck {
-  border-color: rgba(151, 131, 209, 0.8);
+  border-color: rgba(29, 112, 255, 0.8);
   background: var(--primary-gradient);
 }
 
@@ -6389,7 +6348,7 @@
 
 .themeLight .licenseFormatOptionCard:hover,
 .themeLight .licenseFormatOptionCardOn {
-  border-color: rgba(151, 131, 209, 0.45);
+  border-color: rgba(29, 112, 255, 0.45);
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.08), rgba(var(--primary-end-rgb), 0.08));
 }
 
@@ -6400,7 +6359,7 @@
 }
 
 .themeLight .licenseFormatOptionCardOn .licenseFormatOptionCheck {
-  border-color: #9783d1;
+  border-color: #1d70ff;
   background: var(--primary-gradient);
 }
 
@@ -6514,7 +6473,7 @@
 
 .loaderBenefitBadge svg {
   flex-shrink: 0;
-  color: #a5b8e8;
+  color: #8edaff;
 }
 
 .themeLight .loaderBenefitBadge {
@@ -6524,7 +6483,7 @@
 }
 
 .themeLight .loaderBenefitBadge svg {
-  color: #9783d1;
+  color: #1d70ff;
 }
 
 .loaderCustomizer {
@@ -6676,7 +6635,7 @@
 }
 
 .loaderColorSwatch {
-  --loader-swatch: #9783d1;
+  --loader-swatch: #1d70ff;
   position: relative;
   width: 36px;
   height: 36px;
@@ -6829,7 +6788,7 @@
 }
 
 .loaderFieldRequired {
-  color: #a5b8e8;
+  color: #8edaff;
   font-weight: 700;
 }
 
@@ -6970,9 +6929,9 @@
   display: inline-flex;
   padding: 4px 10px;
   border-radius: var(--panel-radius);
-  border: 1px solid rgba(151, 131, 209, 0.45);
+  border: 1px solid rgba(29, 112, 255, 0.45);
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.16), rgba(var(--primary-end-rgb), 0.16));
-  color: #c5dbf5;
+  color: #bbf0ff;
   font-size: 12px;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
@@ -7212,14 +7171,14 @@
   padding: 0;
   border: 0;
   background: none;
-  color: #8db4e2;
+  color: #38d2ff;
   font-size: 12px;
   font-weight: 550;
   cursor: pointer;
 }
 
 .loaderLogoRemoveLink:hover {
-  color: #c5dbf5;
+  color: #bbf0ff;
 }
 
 .loaderFormSectionGenerate {
@@ -7249,7 +7208,7 @@
   border-radius: var(--panel-radius);
   background: rgba(248, 113, 113, 0.1);
   border: 1px dashed rgba(248, 113, 113, 0.45);
-  color: #c5dbf5;
+  color: #bbf0ff;
   padding: 18px;
   margin: 0 0 18px;
   line-height: 1.6;
@@ -7278,7 +7237,7 @@
 .loaderBrandBlockedAnnounceBody p {
   margin: 0;
   line-height: 1.6;
-  color: #c5dbf5;
+  color: #bbf0ff;
 }
 
 .themeLight .loaderBrandBlockedAnnounce {
@@ -7705,7 +7664,7 @@
   background: transparent;
 }
 .themeLight .loaderLogoRemoveLink {
-  color: #9783d1;
+  color: #1d70ff;
 }
 .themeLight .loaderPreviewStage {
   border-color: rgba(0, 0, 0, 0.1);
@@ -7852,7 +7811,7 @@
 
 .protectionLogIgnoreInput:hover,
 .protectionLogIgnoreInput:focus {
-  border-color: rgba(151, 131, 209, 0.7);
+  border-color: rgba(29, 112, 255, 0.7);
   background: rgba(255, 255, 255, 0.06);
 }
 
@@ -7883,7 +7842,7 @@
 }
 
 .protectionLogDeleteBtn:hover:not(:disabled) {
-  color: #c5dbf5;
+  color: #bbf0ff;
   border-color: rgba(196, 68, 78, 0.45);
   background: rgba(168, 52, 62, 0.16);
 }
@@ -7930,7 +7889,7 @@
 }
 
 .protectionLogsPageBtn:hover:not(:disabled) {
-  border-color: rgba(151, 131, 209, 0.7);
+  border-color: rgba(29, 112, 255, 0.7);
   background: rgba(255, 255, 255, 0.06);
 }
 
@@ -8223,7 +8182,7 @@
 }
 
 .protectionLogBadgeFail {
-  color: #c5dbf5;
+  color: #bbf0ff;
   background: rgba(168, 52, 62, 0.16);
   border-color: rgba(196, 68, 78, 0.3);
 }
@@ -8275,7 +8234,7 @@
   gap: 5px;
   font-size: 12px;
   font-weight: 500;
-  color: #e6ebf1;
+  color: #dcf4fb;
   word-break: break-word;
   line-height: 1.3;
 }
@@ -8477,8 +8436,8 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  border: 2px solid rgba(151, 131, 209, 0.22);
-  border-top-color: #a5b8e8;
+  border: 2px solid rgba(29, 112, 255, 0.22);
+  border-top-color: #8edaff;
   animation: panelLoadingSpin 0.8s linear infinite;
 }
 
@@ -8761,8 +8720,8 @@
 }
 
 .themeLight .protectionLogScreenshotSpinner {
-  border-color: rgba(151, 131, 209, 0.18);
-  border-top-color: #9783d1;
+  border-color: rgba(29, 112, 255, 0.18);
+  border-top-color: #1d70ff;
 }
 
 .themeLight .protectionLogsPageBtn {
@@ -8773,7 +8732,7 @@
 
 .themeLight .protectionLogsPageBtn:hover:not(:disabled) {
   background: #ffffff;
-  border-color: rgba(151, 131, 209, 0.55);
+  border-color: rgba(29, 112, 255, 0.55);
 }
 
 .themeLight .protectionLogsPageLabel {
@@ -8802,7 +8761,7 @@
 .themeLight .protectionLogIgnoreInput:hover,
 .themeLight .protectionLogIgnoreInput:focus {
   background: #ffffff;
-  border-color: rgba(151, 131, 209, 0.55);
+  border-color: rgba(29, 112, 255, 0.55);
 }
 
 .themeLight .protectionLogIgnoreItem {
@@ -8864,7 +8823,7 @@
 
 .settingsHelpTip:hover,
 .settingsHelpTip:focus-visible {
-  color: #a5b8e8;
+  color: #8edaff;
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.12), rgba(var(--primary-end-rgb), 0.12));
 }
 
@@ -9024,8 +8983,8 @@
 
 .themeLight .adminMobileNavBtn[aria-expanded="true"] {
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.12), rgba(var(--primary-end-rgb), 0.12));
-  border-color: rgba(151, 131, 209, 0.4);
-  color: #9783d1;
+  border-color: rgba(29, 112, 255, 0.4);
+  color: #1d70ff;
 }
 
 .themeLight .adminNavBackdrop {
@@ -9061,7 +9020,7 @@
 
 .themeLight .licenseStaffGenButton:hover,
 .themeLight .licenseStaffGenButtonOpen {
-  color: #9783d1;
+  color: #1d70ff;
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.1), rgba(var(--primary-end-rgb), 0.1));
 }
 
@@ -9142,7 +9101,7 @@
 }
 
 .themeLight .adminNavItemActive svg {
-  color: #919dda;
+  color: #34afff;
 }
 
 .themeLight .adminNavUnreadDot {
@@ -9166,7 +9125,7 @@
   color: #121417;
   border-left: 1px solid rgba(15, 18, 22, 0.12);
   box-shadow: -18px 0 48px rgba(15, 18, 22, 0.14);
-  scrollbar-color: rgba(151, 131, 209, 0.4) rgba(15, 18, 22, 0.06);
+  scrollbar-color: rgba(29, 112, 255, 0.4) rgba(15, 18, 22, 0.06);
 }
 
 .themeLight .sideDrawerPanel .tableHeader {
@@ -9259,7 +9218,7 @@
 
 .themeLight .settingsHelpTip:hover,
 .themeLight .settingsHelpTip:focus-visible {
-  color: #9783d1;
+  color: #1d70ff;
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.1), rgba(var(--primary-end-rgb), 0.1));
 }
 
@@ -9392,7 +9351,7 @@
 .themeLight .licenseSearchInput:hover:not(:disabled),
 .themeLight .licenseSearchInput:focus:not(:disabled) {
   background: #ffffff;
-  border-color: rgba(151, 131, 209, 0.55);
+  border-color: rgba(29, 112, 255, 0.55);
 }
 
 .themeLight .customSelectMenu {
@@ -9583,8 +9542,8 @@
 }
 
 .redeemCouponInput:focus {
-  border-color: rgba(151, 131, 209, 0.55);
-  box-shadow: 0 0 0 3px rgba(151, 131, 209, 0.16);
+  border-color: rgba(29, 112, 255, 0.55);
+  box-shadow: 0 0 0 3px rgba(29, 112, 255, 0.16);
 }
 
 .redeemCouponInput:disabled {
@@ -9650,7 +9609,7 @@
   grid-column: span 2;
   justify-content: center;
   border-style: dashed;
-  border-color: rgba(151, 131, 209, 0.4);
+  border-color: rgba(29, 112, 255, 0.4);
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.06), rgba(var(--primary-end-rgb), 0.06));
 }
 
@@ -9661,7 +9620,7 @@
   height: 40px;
   border-radius: 10px;
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.16), rgba(var(--primary-end-rgb), 0.16));
-  color: #a8c4ed;
+  color: #96e4ff;
 }
 
 .depositCardInfoText {
@@ -9706,7 +9665,7 @@
 }
 
 .depositCardPopular {
-  border-color: rgba(151, 131, 209, 0.45);
+  border-color: rgba(29, 112, 255, 0.45);
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.08), rgba(var(--primary-end-rgb), 0.08));
 }
 
@@ -9777,7 +9736,7 @@
 }
 
 .themeLight .depositCardPopular {
-  border-color: rgba(151, 131, 209, 0.35);
+  border-color: rgba(29, 112, 255, 0.35);
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.05), rgba(var(--primary-end-rgb), 0.05));
 }
 
@@ -9797,7 +9756,7 @@
 }
 
 .themeLight .depositCardInfo {
-  border-color: rgba(151, 131, 209, 0.3);
+  border-color: rgba(29, 112, 255, 0.3);
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.04), rgba(var(--primary-end-rgb), 0.04));
 }
 
@@ -9811,7 +9770,7 @@
 
 .themeLight .depositCardInfoIcon {
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.1), rgba(var(--primary-end-rgb), 0.1));
-  color: #9783d1;
+  color: #1d70ff;
 }
 
 .depositRedeemBlock {
@@ -9880,7 +9839,7 @@
 }
 
 .depositDiscountConnectorOn {
-  background: linear-gradient(90deg, rgba(125, 222, 168, 0.55), rgba(151, 131, 209, 0.55));
+  background: linear-gradient(90deg, rgba(125, 222, 168, 0.55), rgba(29, 112, 255, 0.55));
 }
 
 .depositDiscountTier {
@@ -10089,7 +10048,7 @@
 .transactionsAnnounce {
   border-radius: var(--panel-radius);
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.1), rgba(var(--primary-end-rgb), 0.1));
-  border: 1px dashed rgba(151, 131, 209, 0.45);
+  border: 1px dashed rgba(29, 112, 255, 0.45);
   color: var(--primary);
   padding: 18px;
   margin: 0;
@@ -10106,7 +10065,7 @@
 
 .themeLight .transactionsAnnounce {
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.08), rgba(var(--primary-end-rgb), 0.08));
-  border-color: rgba(151, 131, 209, 0.35);
+  border-color: rgba(29, 112, 255, 0.35);
   color: var(--primary);
 }
 
@@ -10129,7 +10088,7 @@
 }
 
 .themeLight .announceInlineLink {
-  color: #9783d1;
+  color: #1d70ff;
 }
 
 .themeLight .announceInlineLink:hover {
@@ -10210,7 +10169,7 @@
   border-radius: var(--panel-radius);
   border: 1px solid rgba(255, 255, 255, 0.08);
   background:
-    radial-gradient(120% 90% at 0% 0%, rgba(151, 131, 209, 0.18), transparent 55%),
+    radial-gradient(120% 90% at 0% 0%, rgba(29, 112, 255, 0.18), transparent 55%),
     linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(0, 0, 0, 0.18));
 }
 
@@ -10220,9 +10179,9 @@
   gap: 7px;
   padding: 5px 10px;
   border-radius: 999px;
-  border: 1px solid rgba(165, 184, 232, 0.35);
+  border: 1px solid rgba(142, 218, 255, 0.35);
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.16), rgba(var(--primary-end-rgb), 0.16));
-  color: #c5dbf5;
+  color: #bbf0ff;
   font-size: 11px;
   font-weight: 650;
   letter-spacing: 0.04em;
@@ -10266,9 +10225,9 @@
 
 .faqItemOpen,
 .faqItemOpen:hover {
-  border-color: rgba(165, 184, 232, 0.4);
+  border-color: rgba(142, 218, 255, 0.4);
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.08), rgba(var(--primary-end-rgb), 0.08));
-  box-shadow: 0 0 0 1px rgba(151, 131, 209, 0.12);
+  box-shadow: 0 0 0 1px rgba(29, 112, 255, 0.12);
 }
 
 .faqQuestion {
@@ -10301,13 +10260,13 @@
   height: 36px;
   border-radius: 10px;
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.14), rgba(var(--primary-end-rgb), 0.14));
-  color: #a5b8e8;
+  color: #8edaff;
   flex: 0 0 auto;
 }
 
 .faqItemOpen .faqIconWrap {
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.24), rgba(var(--primary-end-rgb), 0.24));
-  color: #c5dbf5;
+  color: #bbf0ff;
 }
 
 .faqQuestionCopy {
@@ -10326,7 +10285,7 @@
 }
 
 .faqItemOpen .faqTag {
-  color: #a5b8e8;
+  color: #8edaff;
 }
 
 .faqQuestionText {
@@ -10353,7 +10312,7 @@
 
 .faqItemOpen .faqChevron {
   transform: rotate(180deg);
-  color: #a5b8e8;
+  color: #8edaff;
 }
 
 .faqAnswerPanel {
@@ -10390,7 +10349,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: #c5dbf5;
+  color: #bbf0ff;
   font: inherit;
   font-weight: 700;
   text-decoration: underline;
@@ -10409,9 +10368,9 @@
   gap: 16px;
   padding: 16px 18px;
   border-radius: var(--panel-radius);
-  border: 1px solid rgba(165, 184, 232, 0.28);
+  border: 1px solid rgba(142, 218, 255, 0.28);
   background:
-    linear-gradient(135deg, rgba(151, 131, 209, 0.16), rgba(0, 0, 0, 0.2));
+    linear-gradient(135deg, rgba(29, 112, 255, 0.16), rgba(0, 0, 0, 0.2));
 }
 
 .faqSupportCopy {
@@ -10440,7 +10399,7 @@
   flex: 0 0 auto;
   padding: 10px 14px;
   border-radius: 10px;
-  border: 1px solid rgba(165, 184, 232, 0.45);
+  border: 1px solid rgba(142, 218, 255, 0.45);
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.85), rgba(var(--primary-end-rgb), 0.85));
   color: #fff;
   font-size: 13px;
@@ -10458,7 +10417,7 @@
 .themeLight .faqHero {
   border-color: rgba(15, 18, 22, 0.1);
   background:
-    radial-gradient(120% 90% at 0% 0%, rgba(151, 131, 209, 0.1), transparent 55%),
+    radial-gradient(120% 90% at 0% 0%, rgba(29, 112, 255, 0.1), transparent 55%),
     linear-gradient(180deg, #ffffff, #f7f8fa);
 }
 
@@ -10485,7 +10444,7 @@
 .themeLight .faqItemOpen,
 .themeLight .faqItemOpen:hover {
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.05), rgba(var(--primary-end-rgb), 0.05));
-  border-color: rgba(151, 131, 209, 0.28);
+  border-color: rgba(29, 112, 255, 0.28);
   box-shadow: none;
 }
 
@@ -10499,7 +10458,7 @@
 }
 
 .themeLight .faqInlineLink {
-  color: #9783d1;
+  color: #1d70ff;
 }
 
 .themeLight .faqInlineLink:hover {
@@ -10511,8 +10470,8 @@
 }
 
 .themeLight .faqSupportCard {
-  background: linear-gradient(135deg, rgba(151, 131, 209, 0.08), #ffffff);
-  border-color: rgba(151, 131, 209, 0.22);
+  background: linear-gradient(135deg, rgba(29, 112, 255, 0.08), #ffffff);
+  border-color: rgba(29, 112, 255, 0.22);
 }
 
 @media (max-width: 720px) {
@@ -10778,7 +10737,7 @@
 
 .notificationWebhookCardOpen .notificationWebhookCardChevron {
   transform: rotate(180deg);
-  color: #a5b8e8;
+  color: #8edaff;
 }
 
 .notificationWebhookCardPanel {
@@ -10822,7 +10781,7 @@
 }
 
 .themeLight .notificationWebhookCardOpen .notificationWebhookCardChevron {
-  color: #a5b8e8;
+  color: #8edaff;
 }
 
 .notificationWebhookCardLocked {
@@ -11466,7 +11425,7 @@
   background: rgba(88, 101, 242, 0.3);
   border-radius: 3px;
   padding: 0 2px;
-  color: #c9cdfb;
+  color: #c9e5fb;
 }
 
 .dmdEmoji {
@@ -12000,7 +11959,7 @@
 
 .notificationBadgeSwatchActive {
   border-color: #ffffff;
-  box-shadow: 0 0 0 2px rgba(151, 131, 209, 0.55);
+  box-shadow: 0 0 0 2px rgba(29, 112, 255, 0.55);
 }
 
 .notificationCardTop {
@@ -12150,7 +12109,7 @@
 
 .themeLight .notificationBadgeSwatchActive {
   border-color: #15191f;
-  box-shadow: 0 0 0 2px rgba(151, 131, 209, 0.35);
+  box-shadow: 0 0 0 2px rgba(29, 112, 255, 0.35);
 }
 
 @media (max-width: 720px) {
@@ -12221,7 +12180,7 @@
 
 /* Reuse product-page feature card markup; recolor checks for dashboard. */
 .featuresPanel :global(.product-feature-card li svg) {
-  color: #9783d1;
+  color: #1d70ff;
 }
 
 .themeLight .featuresPanel :global(.product-feature-card) {
@@ -12301,7 +12260,7 @@
   width: 2px;
   background: repeating-linear-gradient(
     to bottom,
-    rgba(145, 157, 218, 0.34) 0 5px,
+    rgba(52, 175, 255, 0.34) 0 5px,
     transparent 5px 9px
   );
   pointer-events: none;
@@ -12321,7 +12280,7 @@
 .guideTimelineTrackFade {
   background: repeating-linear-gradient(
     to bottom,
-    rgba(145, 157, 218, 0.42) 0 5px,
+    rgba(52, 175, 255, 0.42) 0 5px,
     transparent 5px 9px
   );
   -webkit-mask-image: linear-gradient(
@@ -12384,24 +12343,24 @@
 }
 
 .guideStepActive .guideStepIndex {
-  border: 1.5px solid #919dda;
-  background: linear-gradient(160deg, rgba(145, 157, 218, 0.22), rgba(20, 20, 20, 0.95));
-  color: #919dda;
-  box-shadow: 0 0 0 4px rgba(145, 157, 218, 0.12);
+  border: 1.5px solid #34afff;
+  background: linear-gradient(160deg, rgba(52, 175, 255, 0.22), rgba(20, 20, 20, 0.95));
+  color: #34afff;
+  box-shadow: 0 0 0 4px rgba(52, 175, 255, 0.12);
 }
 
 .guideStepDone .guideStepIndex {
-  border: 1.5px solid #919dda;
-  background: linear-gradient(160deg, rgba(145, 157, 218, 0.22), rgba(20, 20, 20, 0.95));
-  color: #919dda;
-  box-shadow: 0 0 0 4px rgba(145, 157, 218, 0.12);
+  border: 1.5px solid #34afff;
+  background: linear-gradient(160deg, rgba(52, 175, 255, 0.22), rgba(20, 20, 20, 0.95));
+  color: #34afff;
+  box-shadow: 0 0 0 4px rgba(52, 175, 255, 0.12);
 }
 
 .guideStepDone.guideStepActive .guideStepIndex {
-  border: 1.5px solid #919dda;
-  background: linear-gradient(160deg, rgba(145, 157, 218, 0.22), rgba(20, 20, 20, 0.95));
-  color: #919dda;
-  box-shadow: 0 0 0 4px rgba(145, 157, 218, 0.12);
+  border: 1.5px solid #34afff;
+  background: linear-gradient(160deg, rgba(52, 175, 255, 0.22), rgba(20, 20, 20, 0.95));
+  color: #34afff;
+  box-shadow: 0 0 0 4px rgba(52, 175, 255, 0.12);
 }
 
 .guideStepBody {
@@ -12469,7 +12428,7 @@
   place-items: center;
   border-radius: 7px;
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.18), rgba(var(--primary-end-rgb), 0.18));
-  color: #a8c4ed;
+  color: #96e4ff;
   font-size: 12px;
   font-weight: 700;
 }
@@ -12516,7 +12475,7 @@
   gap: 8px;
   padding: 12px 14px;
   border-radius: 10px;
-  border: 1px solid rgba(145, 157, 218, 0.22);
+  border: 1px solid rgba(52, 175, 255, 0.22);
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.08), rgba(var(--primary-end-rgb), 0.08));
   color: rgba(255, 255, 255, 0.82);
   font-size: 13px;
@@ -12526,7 +12485,7 @@
 
 .guideToggleChip svg {
   flex-shrink: 0;
-  color: #919dda;
+  color: #34afff;
   --icon-paint: var(--brand-paint);
 }
 
@@ -12543,7 +12502,7 @@
   border-radius: 14px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   background:
-    radial-gradient(ellipse at 30% 0%, rgba(145, 157, 218, 0.18), transparent 55%),
+    radial-gradient(ellipse at 30% 0%, rgba(52, 175, 255, 0.18), transparent 55%),
     #0d0d0d;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
   aspect-ratio: 16 / 9;
@@ -12609,7 +12568,7 @@
   margin: 10px 0 0;
   padding: 8px 12px;
   border-radius: 8px;
-  border: 1px solid rgba(145, 157, 218, 0.22);
+  border: 1px solid rgba(52, 175, 255, 0.22);
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.06), rgba(var(--primary-end-rgb), 0.06));
   color: rgba(255, 255, 255, 0.58);
   font-size: 12.5px;
@@ -12625,7 +12584,7 @@
 
 .themeLight .guideTipNote {
   color: rgba(15, 18, 22, 0.62);
-  border-color: rgba(145, 157, 218, 0.2);
+  border-color: rgba(52, 175, 255, 0.2);
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.05), rgba(var(--primary-end-rgb), 0.05));
 }
 
@@ -12652,7 +12611,7 @@
 .guideTipCard svg {
   flex-shrink: 0;
   margin-top: 2px;
-  color: #919dda;
+  color: #34afff;
   --icon-paint: var(--brand-paint);
 }
 
@@ -12719,7 +12678,7 @@
   margin: 2px 0 0;
   padding: 14px 16px;
   border-radius: 10px;
-  border: 1px solid rgba(145, 157, 218, 0.22);
+  border: 1px solid rgba(52, 175, 255, 0.22);
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.06), rgba(var(--primary-end-rgb), 0.06));
   color: rgba(255, 255, 255, 0.58);
   font-size: 13.5px;
@@ -12729,7 +12688,7 @@
 .guideNoteLabel {
   display: inline;
   margin-right: 6px;
-  color: #919dda;
+  color: #34afff;
   background-image: var(--primary-gradient);
   -webkit-background-clip: text;
   background-clip: text;
@@ -12775,7 +12734,7 @@
 .themeLight .guideTipCard span,
 .themeLight .guideStepNote {
   color: rgba(15, 18, 22, 0.62);
-  border-color: rgba(145, 157, 218, 0.2);
+  border-color: rgba(52, 175, 255, 0.2);
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.05), rgba(var(--primary-end-rgb), 0.05));
 }
 
@@ -12791,7 +12750,7 @@
 }
 
 .themeLight .guideNoteLabel {
-  color: #919dda;
+  color: #34afff;
 }
 
 .themeLight .guideStepIndex {
@@ -12810,9 +12769,9 @@
 .themeLight .guideStepDone .guideStepIndex,
 .themeLight .guideStepDone.guideStepActive .guideStepIndex {
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.1), rgba(var(--primary-end-rgb), 0.1));
-  border-color: #919dda;
-  color: #919dda;
-  box-shadow: 0 0 0 4px rgba(145, 157, 218, 0.1);
+  border-color: #34afff;
+  color: #34afff;
+  box-shadow: 0 0 0 4px rgba(52, 175, 255, 0.1);
 }
 
 .themeLight .guideStepList li,
@@ -12823,7 +12782,7 @@
 
 .themeLight .guideToggleChip {
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.06), rgba(var(--primary-end-rgb), 0.06));
-  border-color: rgba(145, 157, 218, 0.18);
+  border-color: rgba(52, 175, 255, 0.18);
   color: #121417;
 }
 
@@ -12849,7 +12808,7 @@
 .themeLight .guideTimelineTrack {
   background: repeating-linear-gradient(
     to bottom,
-    rgba(145, 157, 218, 0.28) 0 5px,
+    rgba(52, 175, 255, 0.28) 0 5px,
     transparent 5px 9px
   );
 }
@@ -12857,7 +12816,7 @@
 .themeLight .guideTimelineTrackFade {
   background: repeating-linear-gradient(
     to bottom,
-    rgba(145, 157, 218, 0.34) 0 5px,
+    rgba(52, 175, 255, 0.34) 0 5px,
     transparent 5px 9px
   );
 }
@@ -12882,7 +12841,7 @@
   width: min(480px, 80%);
   height: 120px;
   transform: translate(-50%, -50%);
-  background: radial-gradient(ellipse at center, rgba(145, 157, 218, 0.28), transparent 70%);
+  background: radial-gradient(ellipse at center, rgba(52, 175, 255, 0.28), transparent 70%);
   filter: blur(8px);
   pointer-events: none;
   animation: guideReadyPulse 3.2s ease-in-out infinite;
@@ -12924,7 +12883,7 @@
     105deg,
     #ffffff 0%,
     #ffffff 38%,
-    #a8c4ed 48%,
+    #96e4ff 48%,
     #ffffff 58%,
     #ffffff 100%
   );
@@ -12934,7 +12893,7 @@
   color: transparent;
   -webkit-text-fill-color: transparent;
   animation: guideReadyShimmer 3.8s ease-in-out infinite;
-  filter: drop-shadow(0 0 18px rgba(145, 157, 218, 0.35));
+  filter: drop-shadow(0 0 18px rgba(52, 175, 255, 0.35));
 }
 
 .guideReadySub {
@@ -12983,7 +12942,7 @@
 }
 
 .themeLight .guideReadyEyebrow {
-  color: #919dda;
+  color: #34afff;
 }
 
 .themeLight .guideReadyTitle {
@@ -12995,14 +12954,14 @@
     105deg,
     #121417 0%,
     #121417 38%,
-    #919dda 48%,
+    #34afff 48%,
     #121417 58%,
     #121417 100%
   );
   background-size: 220% 100%;
   -webkit-background-clip: text;
   background-clip: text;
-  filter: drop-shadow(0 0 12px rgba(145, 157, 218, 0.2));
+  filter: drop-shadow(0 0 12px rgba(52, 175, 255, 0.2));
 }
 
 .themeLight .guideReadySub {
@@ -13010,7 +12969,7 @@
 }
 
 .themeLight .guideReadyGlow {
-  background: radial-gradient(ellipse at center, rgba(145, 157, 218, 0.18), transparent 70%);
+  background: radial-gradient(ellipse at center, rgba(52, 175, 255, 0.18), transparent 70%);
 }
 
 .guideContinue {
@@ -13030,7 +12989,7 @@
   height: 1px;
   background: linear-gradient(
     90deg,
-    rgba(145, 157, 218, 0.45),
+    rgba(52, 175, 255, 0.45),
     rgba(255, 255, 255, 0.1) 40%,
     transparent 100%
   );
@@ -13100,7 +13059,7 @@
 
 .guideProductPickBtn svg {
   flex-shrink: 0;
-  color: #919dda;
+  color: #34afff;
   --icon-paint: var(--brand-paint);
 }
 
@@ -13111,14 +13070,14 @@
 
 .guideProductPickBtn:hover {
   transform: translateY(-1px);
-  border-color: rgba(145, 157, 218, 0.4);
+  border-color: rgba(52, 175, 255, 0.4);
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.1), rgba(var(--primary-end-rgb), 0.1));
 }
 
 .themeLight .guideContinueRule {
   background: linear-gradient(
     90deg,
-    rgba(145, 157, 218, 0.4),
+    rgba(52, 175, 255, 0.4),
     rgba(15, 18, 22, 0.1) 40%,
     transparent 100%
   );
@@ -13140,7 +13099,7 @@
 }
 
 .themeLight .guideProductPickBtn:hover {
-  border-color: rgba(145, 157, 218, 0.35);
+  border-color: rgba(52, 175, 255, 0.35);
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.06), rgba(var(--primary-end-rgb), 0.06));
 }
 
@@ -13162,7 +13121,7 @@
 }
 
 .guideTipCardButton:hover {
-  border-color: rgba(145, 157, 218, 0.4);
+  border-color: rgba(52, 175, 255, 0.4);
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.1), rgba(var(--primary-end-rgb), 0.1));
 }
 
@@ -13224,7 +13183,7 @@
   margin-left: auto;
   padding: 7px 11px;
   border-radius: 8px;
-  border: 1px solid rgba(145, 157, 218, 0.5);
+  border: 1px solid rgba(52, 175, 255, 0.5);
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.2), rgba(var(--primary-end-rgb), 0.2));
   color: #fff;
   font: inherit;
@@ -13237,14 +13196,14 @@
 
 .guideErrorHelpBtn:hover,
 .guideErrorHelpBtnPrimary:hover {
-  border-color: rgba(145, 157, 218, 0.7);
+  border-color: rgba(52, 175, 255, 0.7);
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.32), rgba(var(--primary-end-rgb), 0.32));
   color: #fff;
 }
 
 .guideErrorHelpBtnPrimary {
   color: #fff;
-  border-color: rgba(145, 157, 218, 0.5);
+  border-color: rgba(52, 175, 255, 0.5);
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.2), rgba(var(--primary-end-rgb), 0.2));
 }
 
@@ -13298,7 +13257,7 @@
 
 .guideErrorFilterActive {
   color: #fff;
-  border-color: rgba(145, 157, 218, 0.45);
+  border-color: rgba(52, 175, 255, 0.45);
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.16), rgba(var(--primary-end-rgb), 0.16));
 }
 
@@ -13365,7 +13324,7 @@
   padding: 10px 12px 10px 14px;
   border: 0;
   border-radius: 0 8px 8px 0;
-  border-left: 2px solid #919dda;
+  border-left: 2px solid #34afff;
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.16), rgba(var(--primary-end-rgb), 0.16));
 }
 
@@ -13531,15 +13490,15 @@
 
 .themeLight .guideErrorHelpBtn,
 .themeLight .guideErrorHelpBtnPrimary {
-  color: #919dda;
-  border-color: rgba(145, 157, 218, 0.35);
+  color: #34afff;
+  border-color: rgba(52, 175, 255, 0.35);
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.08), rgba(var(--primary-end-rgb), 0.08));
 }
 
 .themeLight .guideErrorHelpBtn:hover,
 .themeLight .guideErrorHelpBtnPrimary:hover {
   color: #8a2531;
-  border-color: rgba(145, 157, 218, 0.5);
+  border-color: rgba(52, 175, 255, 0.5);
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.14), rgba(var(--primary-end-rgb), 0.14));
 }
 
@@ -13564,8 +13523,8 @@
 }
 
 .themeLight .guideErrorFilterActive {
-  color: #919dda;
-  border-color: rgba(145, 157, 218, 0.35);
+  color: #34afff;
+  border-color: rgba(52, 175, 255, 0.35);
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.08), rgba(var(--primary-end-rgb), 0.08));
 }
 
@@ -13665,7 +13624,7 @@
 
 .guideExpandCardSummary svg:first-child {
   flex-shrink: 0;
-  color: #919dda;
+  color: #34afff;
   --icon-paint: var(--brand-paint);
 }
 
@@ -13791,7 +13750,7 @@
 .guideProductNavCardActive {
   color: #ffffff;
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.16), rgba(var(--primary-end-rgb), 0.16));
-  border-left: 2px solid #919dda;
+  border-left: 2px solid #34afff;
 }
 
 .guideProductNavCardActive svg {
@@ -13834,7 +13793,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: #a8c4ed;
+  color: #96e4ff;
   font: inherit;
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -13842,7 +13801,7 @@
 }
 
 .guideInlineLink:hover {
-  color: #c5dbf5;
+  color: #bbf0ff;
 }
 
 .guideKbd {
@@ -13865,7 +13824,7 @@
 }
 
 .themeLight .guideInlineLink {
-  color: #919dda;
+  color: #34afff;
 }
 
 .themeLight .guideKbd {
@@ -13891,11 +13850,11 @@
 .themeLight .guideProductNavCardActive:hover {
   color: #121417;
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.12), rgba(var(--primary-end-rgb), 0.12));
-  border-left-color: #919dda;
+  border-left-color: #34afff;
 }
 
 .themeLight .guideProductNavCardActive svg {
-  color: #919dda;
+  color: #34afff;
 }
 
 .guideProductMiniCard {
@@ -13904,24 +13863,24 @@
 
 .guideStepList a,
 .guideStepText a {
-  color: #a8c4ed;
+  color: #96e4ff;
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
 .guideStepList a:hover,
 .guideStepText a:hover {
-  color: #c5dbf5;
+  color: #bbf0ff;
 }
 
 .themeLight .guideTipCardButton:hover {
-  border-color: rgba(145, 157, 218, 0.35);
+  border-color: rgba(52, 175, 255, 0.35);
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.06), rgba(var(--primary-end-rgb), 0.06));
 }
 
 .themeLight .guideStepList a,
 .themeLight .guideStepText a {
-  color: #919dda;
+  color: #34afff;
 }
 
 .guideInlineCode {
@@ -13942,9 +13901,9 @@
   width: fit-content;
   padding: 11px 14px;
   border-radius: 10px;
-  border: 1px solid rgba(145, 157, 218, 0.35);
-  background: linear-gradient(160deg, rgba(145, 157, 218, 0.22), rgba(145, 157, 218, 0.08));
-  color: #a8c4ed;
+  border: 1px solid rgba(52, 175, 255, 0.35);
+  background: linear-gradient(160deg, rgba(52, 175, 255, 0.22), rgba(52, 175, 255, 0.08));
+  color: #96e4ff;
   font-size: 13.5px;
   font-weight: 600;
   text-decoration: none;
@@ -13953,8 +13912,8 @@
 
 .guideDownloadLink:hover {
   transform: translateY(-1px);
-  border-color: rgba(145, 157, 218, 0.55);
-  background: linear-gradient(160deg, rgba(145, 157, 218, 0.3), rgba(145, 157, 218, 0.12));
+  border-color: rgba(52, 175, 255, 0.55);
+  background: linear-gradient(160deg, rgba(52, 175, 255, 0.3), rgba(52, 175, 255, 0.12));
 }
 
 .guideSubheading {
@@ -14058,7 +14017,7 @@
   border: 1px solid rgba(255, 255, 255, 0.08);
   background:
     radial-gradient(ellipse at 0% 0%, rgba(255, 255, 255, 0.1), transparent 50%),
-    radial-gradient(ellipse at 100% 100%, rgba(145, 157, 218, 0.22), transparent 48%),
+    radial-gradient(ellipse at 100% 100%, rgba(52, 175, 255, 0.22), transparent 48%),
     linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
   overflow: hidden;
 }
@@ -14090,7 +14049,7 @@
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #919dda;
+  color: #34afff;
   background-image: var(--primary-gradient);
   -webkit-background-clip: text;
   background-clip: text;
@@ -14147,7 +14106,7 @@
 
 .guideBiosLegendRequired i {
   background: var(--primary-gradient);
-  box-shadow: 0 0 0 3px rgba(145, 157, 218, 0.2);
+  box-shadow: 0 0 0 3px rgba(52, 175, 255, 0.2);
 }
 
 .guideBiosSearchBar {
@@ -14179,8 +14138,8 @@
   padding: 3px 8px;
   border-radius: 6px;
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.16), rgba(var(--primary-end-rgb), 0.16));
-  border: 1px solid rgba(145, 157, 218, 0.28);
-  color: #a8c4ed;
+  border: 1px solid rgba(52, 175, 255, 0.28);
+  color: #96e4ff;
 }
 
 .guideBiosSearchHint {
@@ -14220,15 +14179,15 @@
 }
 
 .guideBiosRowRequired {
-  border-color: rgba(145, 157, 218, 0.35);
+  border-color: rgba(52, 175, 255, 0.35);
   background:
-    linear-gradient(135deg, rgba(145, 157, 218, 0.14), transparent 42%),
+    linear-gradient(135deg, rgba(52, 175, 255, 0.14), transparent 42%),
     rgba(12, 12, 12, 0.55);
-  box-shadow: inset 0 0 0 1px rgba(145, 157, 218, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(52, 175, 255, 0.1);
 }
 
 .guideBiosRowRequired:hover {
-  border-color: rgba(145, 157, 218, 0.5);
+  border-color: rgba(52, 175, 255, 0.5);
 }
 
 .guideBiosRowIcon {
@@ -14243,9 +14202,9 @@
 }
 
 .guideBiosRowRequired .guideBiosRowIcon {
-  border-color: rgba(145, 157, 218, 0.35);
+  border-color: rgba(52, 175, 255, 0.35);
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.14), rgba(var(--primary-end-rgb), 0.14));
-  color: #919dda;
+  color: #34afff;
   --icon-paint: var(--brand-paint);
 }
 
@@ -14331,9 +14290,9 @@
 }
 
 .guideBiosStateOff {
-  border-color: rgba(145, 157, 218, 0.4);
+  border-color: rgba(52, 175, 255, 0.4);
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.14), rgba(var(--primary-end-rgb), 0.14));
-  color: #919dda;
+  color: #34afff;
 }
 
 .guideBiosBadgeOptional,
@@ -14355,9 +14314,9 @@
 }
 
 .guideBiosBadgeRequired {
-  border: 1px solid rgba(145, 157, 218, 0.4);
+  border: 1px solid rgba(52, 175, 255, 0.4);
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.14), rgba(var(--primary-end-rgb), 0.14));
-  color: #919dda;
+  color: #34afff;
 }
 
 .guideCheckTool {
@@ -14370,7 +14329,7 @@
   border-radius: 14px;
   border: 1px solid rgba(255, 255, 255, 0.08);
   background:
-    linear-gradient(135deg, rgba(145, 157, 218, 0.12), transparent 40%),
+    linear-gradient(135deg, rgba(52, 175, 255, 0.12), transparent 40%),
     rgba(255, 255, 255, 0.025);
 }
 
@@ -14409,8 +14368,8 @@
 }
 
 .themeLight .guideDownloadLink {
-  color: #919dda;
-  border-color: rgba(145, 157, 218, 0.28);
+  color: #34afff;
+  border-color: rgba(52, 175, 255, 0.28);
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.08), rgba(var(--primary-end-rgb), 0.08));
 }
 
@@ -14431,7 +14390,7 @@
   border-color: rgba(15, 18, 22, 0.1);
   background:
     radial-gradient(ellipse at 0% 0%, rgba(255, 255, 255, 0.95), transparent 52%),
-    radial-gradient(ellipse at 100% 100%, rgba(145, 157, 218, 0.12), transparent 48%),
+    radial-gradient(ellipse at 100% 100%, rgba(52, 175, 255, 0.12), transparent 48%),
     linear-gradient(180deg, #fff, #f7f8fa);
 }
 
@@ -14457,22 +14416,22 @@
 
 .themeLight .guideBiosRowRequired {
   background:
-    linear-gradient(135deg, rgba(145, 157, 218, 0.1), transparent 42%),
+    linear-gradient(135deg, rgba(52, 175, 255, 0.1), transparent 42%),
     #fff;
-  border-color: rgba(145, 157, 218, 0.28);
+  border-color: rgba(52, 175, 255, 0.28);
 }
 
 .themeLight .guideBiosRowRequired .guideBiosRowIcon {
-  border-color: rgba(145, 157, 218, 0.28);
+  border-color: rgba(52, 175, 255, 0.28);
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.08), rgba(var(--primary-end-rgb), 0.08));
-  color: #919dda;
+  color: #34afff;
 }
 
 .themeLight .guideBiosBadgeRequired,
 .themeLight .guideBiosStateOff {
-  border-color: rgba(145, 157, 218, 0.3);
+  border-color: rgba(52, 175, 255, 0.3);
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.08), rgba(var(--primary-end-rgb), 0.08));
-  color: #919dda;
+  color: #34afff;
 }
 
 .themeLight .guideBiosRowIcon {
@@ -14492,7 +14451,7 @@
 .themeLight .guideCheckTool {
   border-color: rgba(15, 18, 22, 0.1);
   background:
-    linear-gradient(135deg, rgba(145, 157, 218, 0.08), transparent 40%),
+    linear-gradient(135deg, rgba(52, 175, 255, 0.08), transparent 40%),
     #fff;
 }
 
@@ -14626,9 +14585,9 @@
   padding: 10px 20px;
   border-radius: 0;
   border: 0;
-  border-bottom: 1px solid rgba(145, 157, 218, 0.35);
+  border-bottom: 1px solid rgba(52, 175, 255, 0.35);
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.12), rgba(var(--primary-end-rgb), 0.12));
-  color: #d7def7;
+  color: #d4ecfa;
   font-size: 12px;
   font-weight: 600;
 }
@@ -14666,7 +14625,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: #c9d3f4;
+  color: #bee8ff;
   font: inherit;
   font-size: 11px;
   font-weight: 600;
@@ -14710,9 +14669,9 @@
 }
 
 .threatTypeIcon[data-type="ntdll-hook"] {
-  color: #b7a4ee;
+  color: #93bbff;
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.16), rgba(var(--primary-end-rgb), 0.16));
-  border-color: rgba(151, 131, 209, 0.3);
+  border-color: rgba(29, 112, 255, 0.3);
 }
 
 .threatTypeIcon[data-type="integrity"] {
@@ -14722,10 +14681,10 @@
 }
 
 .threatTypeIcon[data-type="virtual-machine"] {
-  color: #8db4e2;
+  color: #38d2ff;
   --icon-paint: var(--brand-paint);
-  background: rgba(141, 180, 226, 0.14);
-  border-color: rgba(141, 180, 226, 0.26);
+  background: rgba(56, 210, 255, 0.14);
+  border-color: rgba(56, 210, 255, 0.26);
 }
 
 .threatCompactButton {
@@ -14812,7 +14771,7 @@
   border-radius: 4px;
   font-size: 12px;
   font-weight: 600;
-  color: #a5b8e8;
+  color: #8edaff;
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.16), rgba(var(--primary-end-rgb), 0.16));
 }
 
@@ -14860,7 +14819,7 @@
 
 .themeLight .threatTypeIcon[data-type="ntdll-hook"],
 .themeLight .bannedTagManual {
-  color: #6d57b3;
+  color: #0b66ff;
 }
 
 .themeLight .threatTypeIcon[data-type="integrity"] {
@@ -15052,7 +15011,7 @@
 
 .loaderUpDrop:hover,
 .loaderUpDropActive {
-  border-color: rgba(141, 180, 226, 0.5);
+  border-color: rgba(56, 210, 255, 0.5);
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.04), rgba(var(--primary-end-rgb), 0.04));
 }
 
@@ -15069,7 +15028,7 @@
   height: 34px;
   border-radius: 8px;
   background: linear-gradient(90deg, rgba(var(--primary-start-rgb), 0.12), rgba(var(--primary-end-rgb), 0.12));
-  color: #a5b8e8;
+  color: #8edaff;
   flex: 0 0 auto;
 }
 
@@ -15117,7 +15076,7 @@ button.loaderUpDropText:disabled {
 }
 
 .loaderUpDropText u {
-  color: #a8c4ed;
+  color: #96e4ff;
   text-underline-offset: 2px;
 }
 
@@ -15245,15 +15204,15 @@ button.loaderUpDropText:disabled {
 
 .themeLight .loaderUpDrop:hover,
 .themeLight .loaderUpDropActive {
-  border-color: rgba(117, 104, 168, 0.5);
+  border-color: rgba(17, 111, 255, 0.5);
 }
 
 .themeLight .loaderUpDropIcon {
-  color: #5b4fa0;
+  color: #0066ef;
 }
 
 .themeLight .loaderUpDropText u {
-  color: #5b4fa0;
+  color: #0066ef;
 }
 
 .themeLight .loaderUpLive,

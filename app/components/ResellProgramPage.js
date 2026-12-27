@@ -77,7 +77,7 @@ const DASHBOARD_TOOLS = [
   { icon: Layers3, title: "Applications", text: "Only the products assigned to you. Pick an app, then jump into its licenses." },
   { icon: KeyRound, title: "Licenses", text: "Generate, inspect, ban, or delete keys. Deleted keys do not refund balance." },
   { icon: ArrowLeftRight, title: "Transactions", text: "Live ledger for deposits, license buys, and store charges." },
-  { icon: Bell, title: "Notifications", text: "Team announcements and panel updates from Phantom." },
+  { icon: Bell, title: "Notifications", text: "Team announcements and panel updates from Peak Cheats." },
   { icon: Wallet, title: "Deposit", text: "Packages, checkout, and the redeem field for coupon codes." },
   { icon: Store, title: "Store", text: "White-label add-ons — loader rebrand, menus, bots, custom key format." },
   { icon: Ticket, title: "Redeem", text: "Paste deposit or store coupon codes to credit balance or unlock extras." },

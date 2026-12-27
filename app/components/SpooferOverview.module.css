@@ -110,7 +110,7 @@
 .part i {
   background: radial-gradient(
     circle at calc(50% + var(--x) * 55%) calc(50% + var(--y) * 55%),
-    rgba(190, 210, 255, 0.17),
+    rgba(190, 235, 255, 0.17),
     transparent 62%
   );
   mask-size: 100% 100%;

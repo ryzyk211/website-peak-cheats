@@ -11,7 +11,7 @@ export default function Page() {
       style={{
         position: "relative",
         minHeight: "100vh",
-        background: "linear-gradient(135deg, #9783D1 0%, #8DB4E2 100%)",
+        background: "linear-gradient(135deg, #1d70ff 0%, #38d2ff 100%)",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",

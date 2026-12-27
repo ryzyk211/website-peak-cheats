@@ -713,7 +713,7 @@ export default function GuidePage({ initialView }) {
             {mobileNavOpen ? <X size={18} /> : <Menu size={18} />}
           </button>
           <a href="/" className={styles.adminTopbarBrand}>
-            <img src="/images/phantom-cheats-header.png" alt="phantom-cheats.com" />
+            <img src="/images/peak-cheats-header.png" alt="peak-cheats.com" />
           </a>
           <div className={styles.adminTopbarSearchWrap}>
             <button type="button" className={styles.adminTopbarSearch} aria-label="Search">
@@ -723,7 +723,7 @@ export default function GuidePage({ initialView }) {
             </button>
           </div>
           <nav className={styles.adminTopbarNav}>
-            <a href="https://phantom-cheats.com" target="_blank" rel="noopener noreferrer" className={styles.adminTopbarLink}>
+            <a href="https://peak-cheats.com" target="_blank" rel="noopener noreferrer" className={styles.adminTopbarLink}>
               <Globe size={13} /> <span className={styles.adminTopbarLinkLabel}>Website</span>
             </a>
             <a href={DISCORD_INVITE_URL} target="_blank" rel="noopener noreferrer" className={styles.adminTopbarLink}>

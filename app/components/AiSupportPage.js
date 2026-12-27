@@ -328,10 +328,10 @@ function MessageRow({ message }) {
           {isUser ? (
             <User size={15} />
           ) : (
-            <img src="/images/phantom.png" alt="" className={styles.supportAvatar} />
+            <img src="/images/peak.png" alt="" className={styles.supportAvatar} />
           )}
         </span>
-        <span className={styles.roleLabel}>{isUser ? "You" : "Phantom Support"}</span>
+        <span className={styles.roleLabel}>{isUser ? "You" : "Peak Support"}</span>
         {message.voice ? <span className={styles.messageKindBadge}>Voice</span> : null}
       </div>
       <div className={styles.messageBody}>
@@ -752,7 +752,7 @@ export default function AiSupportPage() {
           <header className={styles.intro}>
             <div className={styles.introCopy}>
               <h1>Ask anything</h1>
-              <p>Public AI Support for phantom-cheats — customers & visitors.</p>
+              <p>Public AI Support for peak-cheats — customers & visitors.</p>
               <span className={styles.introBadge}>
                 Remind, it's alternative help only — ai may not always be right
               </span>

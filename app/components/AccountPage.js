@@ -1,27 +1,19 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronRight, Copy, Eye, EyeOff, KeyRound, Package, Trash2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, ChevronRight, Copy, Eye, EyeOff, KeyRound, Package, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, Fragment, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { DISCORD_INVITE_URL } from "../../lib/discord";
-import { showHolidayCalendar, showPackDrop } from "../../lib/pack-events";
-import { readMuted, saveMuted } from "../../lib/pack-sounds";
-import { rememberGifts } from "../../lib/pack-discount";
-import { requestPacks, usePackState } from "../../lib/pack-state";
-import { formatGiftEnd, getCalendarSeason, getPackPeriod } from "../../lib/packs-config";
 import { getPurchaseStatus } from "../../lib/purchase-status";
 import { requestJson } from "../../lib/request-json";
 import { useAuthUser, useIsClient, useSignOut } from "../../lib/use-auth-user";
 import { readProfile } from "../../lib/user-profile";
 import styles from "./AccountPage.module.css";
-import { formatTimeLeft } from "./PackDrop";
 import PurchaseDetails, { formatGateway, formatItem, formatMoney, ItemName } from "./PurchaseDetails";
 import { PageChrome } from "./Site";
 import UserAvatar from "./UserAvatar";
 
-const DAY_MS = 24 * 60 * 60 * 1000;
-const PACK_BAR_PARTS = 12;
 const PURCHASE_REFRESH_MS = 30 * 1000;
 const CATALOG_HREF = "/#home-products";
 
@@ -92,11 +84,10 @@ function formatRemaining(license, now, loadedAt) {
   return days > 0 ? `${days}d ${hours}h left` : `${hours}h ${minutes % 60}m left`;
 }
 
-/** Everything is `undefined` while loading and `null` when that failed. `packs` comes from the pack screen, `null` when off. */
+/** Everything is `undefined` while loading and `null` when that failed. */
 function useAccountData(userId) {
   const [keys, setKeys] = useState();
   const [purchases, setPurchases] = useState();
-  const packState = usePackState();
   const [now, setNow] = useState(() => Date.now());
 
   const loadKeys = useCallback(
@@ -143,29 +134,8 @@ function useAccountData(userId) {
     };
   }, [hasOpenOrder, loadPurchases]);
 
-  const packs = packState?.userId === userId ? (packState.enabled ? packState : null) : undefined;
-  const [gifts, setGifts] = useState();
-  const hasPacks = Boolean(packs);
-  const todaysCode = packs?.pack?.code;
-
-  // Asked again when today's pack is opened. If that fails, today's card is all there is to show.
-  useEffect(() => {
-    if (!hasPacks) return undefined;
-    let isCurrent = true;
-    requestPacks("GET", "/gifts")
-      .then((body) => {
-        if (!isCurrent) return;
-        rememberGifts(userId, body.gifts);
-        setGifts(body.gifts);
-      })
-      .catch(() => isCurrent && setGifts(null));
-    return () => {
-      isCurrent = false;
-    };
-  }, [userId, hasPacks, todaysCode]);
-
   const validKeys = keys && { ...keys, items: keys.items.filter((license) => !hasRunOut(license, now, keys.loadedAt)) };
-  return { keys: validKeys, purchases, packs, gifts, now, loadKeys, loadPurchases, removePurchase };
+  return { keys: validKeys, purchases, now, loadKeys, loadPurchases, removePurchase };
 }
 
 /** A grey shape in the place of something that is still loading. */
@@ -259,7 +229,7 @@ function GuestCard() {
   return (
     <div className={styles.guest}>
       <h1>Log in to see your account</h1>
-      <p>Your keys, purchases and discounts are linked to your Discord account.</p>
+      <p>Your keys and purchases are linked to your Discord account.</p>
       <Link className="button button-secondary" href="/login">
         Log in
         <ArrowRight size={16} strokeWidth={2.4} />
@@ -345,189 +315,6 @@ function LoadFailed({ what, onRetry }) {
         Try again
       </button>
     </div>
-  );
-}
-
-/** During the Christmas calendar the tile shows opened and missed days and leads there, otherwise it shows today's pack. */
-function PackTile() {
-  const { packs, now } = useContext(AccountContext);
-  if (packs === null) return null;
-  if (!packs) {
-    return (
-      <div className={styles.packTile} data-loading>
-        <img src="/images/packs/gift.webp" alt="" />
-        <span>
-          <strong>Daily pack</strong>
-          <small>
-            <Bone width="62%" />
-          </small>
-          <Bone className={styles.boneBar} />
-        </span>
-      </div>
-    );
-  }
-
-  const season = getCalendarSeason(now);
-  const { id: today, endsAt } = getPackPeriod(now);
-  const isOpened = packs.openedDays.includes(today);
-  const nextIn = formatTimeLeft(endsAt, now);
-
-  // Outside the calendar the bar fills up until the next pack.
-  const filled = isOpened ? Math.floor((1 - (new Date(endsAt).getTime() - now) / DAY_MS) * PACK_BAR_PARTS) : PACK_BAR_PARTS;
-  let bar = Array.from({ length: PACK_BAR_PARTS }, (_, index) => (index < filled ? "opened" : "locked"));
-  let text = isOpened ? `Opened · New packs in ${nextIn}` : "Ready to open";
-
-  if (season) {
-    bar = season.days.map((day) => {
-      if (packs.openedDays.includes(day)) return "opened";
-      if (day === today) return "today";
-      return day < today ? "missed" : "locked";
-    });
-    text = `${bar.filter((status) => status === "opened").length} of ${bar.length} opened`;
-    if (!isOpened) text += " · Ready to open";
-    else if (today !== season.days[season.days.length - 1]) text += ` · Next in ${nextIn}`;
-  }
-
-  return (
-    <button
-      type="button"
-      className={styles.packTile}
-      aria-haspopup="dialog"
-      onClick={() => (season ? showHolidayCalendar() : showPackDrop(packs.pack))}
-    >
-      <img src="/images/packs/gift.webp" alt="" />
-      <span>
-        <strong>Daily pack</strong>
-        <small>{text}</small>
-        <span className={styles.bar} aria-hidden="true">
-          {bar.map((status, index) => (
-            <i key={index} data-status={status} />
-          ))}
-        </span>
-      </span>
-      <ArrowRight size={17} aria-hidden="true" />
-    </button>
-  );
-}
-
-/** The code of a won discount. It is only used when the customer enters it at checkout. */
-function GiftCode({ code }) {
-  const [isCopied, setIsCopied] = useState(false);
-
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(code);
-      setIsCopied(true);
-      setTimeout(() => setIsCopied(false), 1600);
-    } catch {
-      // The code stays visible, so it can still be copied by hand.
-    }
-  }
-
-  return (
-    <button type="button" className={styles.giftCode} onClick={copy} aria-label={isCopied ? "Copied" : `Copy code ${code}`}>
-      <code>{code}</code>
-      <i data-copied={isCopied || undefined} aria-hidden="true">
-        {isCopied ? <Check size={16} strokeWidth={2.6} /> : <Copy size={16} />}
-      </i>
-    </button>
-  );
-}
-
-/** A won license is handed out on Discord, so there is a ticket to open where a discount has its code. */
-function GiftTicket() {
-  return (
-    <a className={styles.giftCode} href={DISCORD_INVITE_URL} target="_blank" rel="noreferrer">
-      <span>Create ticket on Discord!</span>
-      <i aria-hidden="true">
-        <ArrowUpRight size={17} />
-      </i>
-    </a>
-  );
-}
-
-function Gift({ gift }) {
-  const { license } = gift;
-  return (
-    <li className={styles.gift} data-rarity={gift.rarity}>
-      <button type="button" className={styles.giftOpen} onClick={() => showPackDrop(gift)}>
-        <span className={styles.giftCard}>
-          <img src={`/images/packs/${gift.prizeId}.webp`} alt="" />
-        </span>
-        <span>
-          <strong>{license ? `${license.product} · ${license.variant}` : `${gift.percent}% off your next order`}</strong>
-          <small>
-            {gift.test ? "Test card, not a real prize" : `Expires on ${formatGiftEnd(gift.expiresAt)}`}
-            {gift.claimId ? ` · ID ${gift.claimId}` : ""}
-          </small>
-        </span>
-      </button>
-      {gift.code ? <GiftCode code={gift.code} /> : null}
-      {license ? <GiftTicket /> : null}
-    </li>
-  );
-}
-
-/** Every discount from a pack that can still be used, and every license that was won. */
-function Gifts() {
-  const { packs, gifts, now } = useContext(AccountContext);
-  if (packs === null) return null;
-  if (!packs || gifts === undefined) {
-    return (
-      <Panel title="My gifts">
-        <div className={styles.gift} role="status" aria-label="Loading">
-          <div className={styles.giftOpen} data-loading>
-            <Bone className={styles.boneCard} />
-            <span>
-              <strong>
-                <Bone width="38%" />
-              </strong>
-              <small>
-                <Bone width="26%" />
-              </small>
-            </span>
-          </div>
-        </div>
-      </Panel>
-    );
-  }
-
-  const usable = (gifts || [packs.pack]).filter((gift) => gift && new Date(gift.expiresAt).getTime() > now);
-  const discounts = usable.filter((gift) => gift.code);
-  const isOpened = packs.openedDays.includes(getPackPeriod(now).id);
-  return (
-    <Panel title="My gifts">
-      {usable.length ? (
-        <ul className={styles.gifts}>
-          {usable.map((gift) => (
-            <Gift key={gift.day} gift={gift} />
-          ))}
-        </ul>
-      ) : (
-        <div className={styles.gift}>
-          <button type="button" className={styles.giftOpen} onClick={() => showPackDrop()}>
-            <span className={styles.giftCard}>
-              <img src="/images/packs/ghost.svg" alt="" />
-            </span>
-            <span>
-              <strong>No gifts yet</strong>
-              <small>
-                {isOpened ? `New packs in ${formatTimeLeft(getPackPeriod(now).endsAt, now)}` : "Open today's pack to get a discount"}
-              </small>
-            </span>
-            <ChevronRight size={17} aria-hidden="true" />
-          </button>
-        </div>
-      )}
-      {discounts.length ? (
-        <p className={styles.hint}>
-          Copy a code and enter it at checkout. Each code works once, all expire on {formatGiftEnd(discounts[0].expiresAt)}.
-        </p>
-      ) : null}
-      {usable.some((gift) => gift.claimId) ? (
-        <p className={styles.hint}>To get your license, create a ticket on Discord and give the ID of your gift.</p>
-      ) : null}
-    </Panel>
   );
 }
 
@@ -716,12 +503,8 @@ export function AccountDashboard() {
             <i aria-hidden="true">·</i>
             <strong>{active ?? unknown}</strong> active
           </p>
-          <PackTile />
         </div>
-        <img className={styles.winter} src="/images/account/winter.webp" alt="" />
       </section>
-
-      <Gifts />
 
       <div className={styles.columns}>
         <Panel title="Recent keys" action={<Link href="/account/keys">View all</Link>}>
@@ -877,13 +660,6 @@ export function AccountPurchase({ orderId }) {
 
 export function AccountSettings() {
   const { isLoading, profile } = useContext(AccountContext);
-  const [isSoundOn, setIsSoundOn] = useState(() => isLoading || !readMuted());
-
-  function toggleSound() {
-    saveMuted(isSoundOn);
-    setIsSoundOn(!isSoundOn);
-  }
-
   const details = [
     ["Discord name", profile?.name],
     ["Username", `@${profile?.handle}`],
@@ -905,15 +681,6 @@ export function AccountSettings() {
           ))}
         </dl>
         <p className={styles.hint}>Your name, picture and email come from Discord. Change them there and log in again.</p>
-      </Panel>
-      <Panel title="Preferences">
-        <label className={styles.switch}>
-          <span>
-            <strong>Pack sounds</strong>
-            <small>Play a sound when you open a daily pack</small>
-          </span>
-          <input type="checkbox" role="switch" checked={isSoundOn} onChange={toggleSound} />
-        </label>
       </Panel>
     </>
   );

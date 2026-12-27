@@ -7,20 +7,19 @@ import {
   KOMERZA_COUPON_MAX_LENGTH,
   persistCheckoutCoupon,
   persistCheckoutEmail,
+  readCheckoutCoupon,
   readCheckoutEmail,
   startKomerzaCheckout,
 } from "../../lib/komerza";
-import { findGift, readDefaultCoupon } from "../../lib/pack-discount";
 import { useAuthUser } from "../../lib/use-auth-user";
 import { useDialog } from "../../lib/use-dialog";
 import { artwork } from "./BestSellersShowcase";
 import styles from "./CheckoutDialog.module.css";
 
-const PAYPAL_PERCENT = 10;
 // Every method is paid on the hosted checkout of Komerza, which asks for the method itself: it cannot be passed on.
 const METHODS = [
   { id: "card", label: "Credit/Debit Card", icons: ["visa", "mastercard", "googlepay", "applepay"] },
-  { id: "paypal", label: "PayPal", icons: ["paypal"], badge: `-${PAYPAL_PERCENT}%` },
+  { id: "paypal", label: "PayPal", icons: ["paypal"] },
   { id: "crypto", label: "Crypto", icons: ["usdc"] },
 ];
 
@@ -29,7 +28,6 @@ const BENEFITS = ["Instant delivery", "24/7 support", "Easy setup guide", "Secur
 const NO_ERROR = { field: "", text: "" };
 
 const isEmail = (value) => /^\S+@\S+\.\S+$/.test(value);
-const percentOf = (amount, percent) => Math.round(amount * percent) / 100;
 
 /** "4.99 USD" → a number and a function that writes amounts the same way. */
 function readPrice(price) {
@@ -43,7 +41,7 @@ export default function CheckoutDialog({ product, variant, onClose }) {
   const { user } = useAuthUser();
   const [method, setMethod] = useState("card");
   const [typedEmail, setTypedEmail] = useState(null);
-  const [coupon, setCoupon] = useState(readDefaultCoupon);
+  const [coupon, setCoupon] = useState(readCheckoutCoupon);
   const [hasAccepted, setHasAccepted] = useState(false);
   const [isPaying, setIsPaying] = useState(false);
   const [error, setError] = useState(NO_ERROR);
@@ -53,12 +51,6 @@ export default function CheckoutDialog({ product, variant, onClose }) {
   const code = coupon.trim();
 
   const price = readPrice(variant.price);
-  const gift = findGift(code);
-  const giftAmount = gift ? percentOf(price.value, gift.percent) : 0;
-  const payPalAmount = method === "paypal" ? percentOf(price.value, PAYPAL_PERCENT) : 0;
-  const discount = Math.max(giftAmount, payPalAmount);
-  const discountName = giftAmount >= payPalAmount ? `Gift -${gift?.percent}%` : `PayPal -${PAYPAL_PERCENT}%`;
-
 
   // Coming back from the payment page can restore this one exactly as it was left.
   useEffect(() => {
@@ -127,15 +119,9 @@ export default function CheckoutDialog({ product, variant, onClose }) {
                 <dt>Price</dt>
                 <dd>{price.format(price.value)}</dd>
               </div>
-              {discount > 0 ? (
-                <div className={styles.discount}>
-                  <dt>{discountName}</dt>
-                  <dd>-{price.format(discount)}</dd>
-                </div>
-              ) : null}
               <div className={styles.total}>
                 <dt>Total</dt>
-                <dd>{price.format(Math.max(0, price.value - discount))}</dd>
+                <dd>{price.format(price.value)}</dd>
               </div>
             </dl>
           </div>
@@ -152,7 +138,7 @@ export default function CheckoutDialog({ product, variant, onClose }) {
           <fieldset className={styles.methods} disabled={isPaying}>
             <legend>Payment method</legend>
             <div>
-              {METHODS.map(({ id, label, icons, badge }) => (
+              {METHODS.map(({ id, label, icons }) => (
                 <label key={id} className={styles.method}>
                   <input
                     type="radio"
@@ -162,10 +148,7 @@ export default function CheckoutDialog({ product, variant, onClose }) {
                     onChange={() => setMethod(id)}
                   />
                   <i className={styles.radio} aria-hidden="true" />
-                  <span className={styles.methodName}>
-                    {label}
-                    {badge ? <b>{badge}</b> : null}
-                  </span>
+                  <span className={styles.methodName}>{label}</span>
                   <span className={styles.icons} aria-hidden="true">
                     {icons.map((icon) => (
                       <img key={icon} data-icon={icon} src={`/images/payment-methods/${icon}.svg`} alt="" />
@@ -193,7 +176,7 @@ export default function CheckoutDialog({ product, variant, onClose }) {
           </div>
 
           <div className={styles.field}>
-            {code && !gift ? <p className={styles.hint}>Your code is checked when you continue.</p> : null}
+            {code ? <p className={styles.hint}>Your code is checked when you continue.</p> : null}
             <label htmlFor="checkout-coupon">
               Discount code <small>(optional)</small>
             </label>
@@ -210,7 +193,6 @@ export default function CheckoutDialog({ product, variant, onClose }) {
                 disabled={isPaying}
                 onChange={(event) => setCoupon(event.target.value)}
               />
-              {gift ? <b>-{gift.percent}%</b> : null}
             </span>
           </div>
 

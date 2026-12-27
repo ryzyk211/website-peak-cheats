@@ -1,26 +1,11 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  /* The rows need room for the snow that sticks out above each card. */
-  gap: 46px 22px;
-  padding-top: 14px;
+  gap: 22px;
 }
 
 .frame {
   position: relative;
-}
-
-/* Half of the cap (24 of 48 units) sits above the card; it is slightly wider than the card. */
-.snow {
-  position: absolute;
-  top: 0;
-  left: -2.3%;
-  width: 104.6%;
-  max-width: none;
-  height: auto;
-  transform: translateY(-50%);
-  pointer-events: none;
-  user-select: none;
 }
 
 .card {
@@ -253,7 +238,7 @@
 
 @media (max-width: 1199px) {
   .grid {
-    gap: 38px 14px;
+    gap: 14px;
   }
 
   .card {

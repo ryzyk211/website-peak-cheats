@@ -203,7 +203,7 @@ export function ContourBackground() {
           zIndex: 1,
           pointerEvents: "none",
           background:
-            "radial-gradient(900px 480px at 18% -8%, rgba(151,131,209,0.18), transparent 60%), radial-gradient(800px 420px at 92% 108%, rgba(141,180,226,0.12), transparent 55%)",
+            "radial-gradient(900px 480px at 18% -8%, rgba(29,112,255,0.18), transparent 60%), radial-gradient(800px 420px at 92% 108%, rgba(56,210,255,0.12), transparent 55%)",
         }}
       />
     </>

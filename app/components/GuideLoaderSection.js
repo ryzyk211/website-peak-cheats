@@ -2,12 +2,9 @@
 
 import { ArrowRight, Camera, Download, ExternalLink, Monitor, Rocket, ShieldOff } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { loaderGuideChapters } from "../../lib/loader-guide-chapters";
+import { loaderGuideChapters, loaderGuideVideo } from "../../lib/loader-guide-chapters";
 import ProductShowcaseVideo from "./ProductShowcaseVideo";
 import styles from "./AdminPage.module.css";
-
-const LOADER_VIDEO_SRC = "/images/video/guide.mp4";
-const LOADER_VIDEO_POSTER = "/images/video/thumbnail.png";
 
 const NEXT_PRODUCTS = [
   { id: "fortnite-private", label: "Fortnite Private", image: "/images/guide-icons/fortnite.png" },
@@ -37,9 +34,10 @@ export default function GuideLoaderSection({
   onLineProgress,
   onNavigate,
   onSelectProduct,
-  mode = "video",
+  mode: chosenMode = "video",
   onModeChange,
 }) {
+  const mode = loaderGuideVideo.src ? chosenMode : "instruction";
   const timelineRef = useRef(null);
   const continueRef = useRef(null);
   const stepRefs = useRef([]);
@@ -264,6 +262,7 @@ export default function GuideLoaderSection({
         </p>
       </header>
 
+      {loaderGuideVideo.src ? (
       <div
         className={`loader-guide-mode-switch${mode === "instruction" ? " is-instruction" : ""}`}
         role="tablist"
@@ -289,6 +288,7 @@ export default function GuideLoaderSection({
           Instruction
         </button>
       </div>
+      ) : null}
 
       <div className={styles.guideTimeline} ref={timelineRef}>
         {trackSegments.map((seg, index) => (
@@ -333,8 +333,8 @@ export default function GuideLoaderSection({
                   <ProductShowcaseVideo
                     id="loader-guide-video"
                     className="loader-guide-video-in-frame"
-                    src={LOADER_VIDEO_SRC}
-                    poster={LOADER_VIDEO_POSTER}
+                    src={loaderGuideVideo.src}
+                    poster={loaderGuideVideo.poster}
                     chapters={loaderGuideChapters}
                   />
                 </div>
@@ -359,17 +359,18 @@ export default function GuideLoaderSection({
           >
             1
           </button>
-          <div className={styles.guideStepBody}>
+          <div className={`${styles.guideStepBody}${loaderGuideVideo.src ? "" : ` ${styles.guideStepBodySingle}`}`}>
             <div className={styles.guideStepCopy}>
               {step1Copy}
             </div>
 
+            {loaderGuideVideo.src ? (
             <div className={styles.guideStepMedia}>
               <div className={styles.guideVideoFrame}>
                 <video
                   className={styles.guideVideo}
-                  src={LOADER_VIDEO_SRC}
-                  poster={LOADER_VIDEO_POSTER}
+                  src={loaderGuideVideo.src}
+                  poster={loaderGuideVideo.poster}
                   controls
                   playsInline
                   preload="metadata"
@@ -379,6 +380,7 @@ export default function GuideLoaderSection({
                 Same walkthrough as on <em>/loader</em> — watch before redeeming and launching.
               </p>
             </div>
+            ) : null}
           </div>
         </section>
 
@@ -412,7 +414,7 @@ export default function GuideLoaderSection({
                   <span>
                     Go to{" "}
                     <a href="/loader" target="_blank" rel="noopener noreferrer">
-                      phantom-cheats.com/loader
+                      peak-cheats.com/loader
                     </a>
                     .
                   </span>

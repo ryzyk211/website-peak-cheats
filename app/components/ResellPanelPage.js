@@ -82,9 +82,7 @@ import { useAuthUser, useIsClient } from "../../lib/use-auth-user";
 import { getProductGuideHref } from "../../lib/guide-links";
 import styles from "./AdminPage.module.css";
 import { ProductCheckoutModal } from "./ProductCheckoutModal";
-import { CloudflareTurnstileWidget } from "./CloudflareTurnstileWidget";
 import { DiscordNotificationWebhookPanel } from "./DiscordNotificationWebhookPanel";
-import { runAccessChecks } from "../../lib/site-access";
 import {
   readBootstrapCache,
   resellBootstrapCacheKey,
@@ -113,7 +111,6 @@ import {
   getTransactionStaffGenerator,
 } from "./PanelTeamUI";
 
-const LOGIN_CF_VERIFY_MS = 1800;
 
 function PanelLoadingSpinner({ className = "" }) {
   return <div className={`${styles.panelLoadingSpinner}${className ? ` ${className}` : ""}`} aria-hidden="true" />;
@@ -330,7 +327,7 @@ function writeCachedCount(key, count) {
 }
 
 const LOADER_BRAND_DEFAULT = {
-  color: "#9783d1",
+  color: "#1d70ff",
   brandName: "",
   logo: "",
   discordLink: "",
@@ -895,9 +892,9 @@ function ResponseChart({ history, theme = "dark" }) {
           </text>
         </g>
       ))}
-      <path d={areaPath} fill="rgba(151,131,209,0.18)" />
-      <path d={linePath} fill="none" stroke="#9783d1" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" />
-      <circle cx={x(history.length - 1)} cy={y(last.ms)} r="3" fill={pointFill} stroke="#9783d1" strokeWidth="1.5" />
+      <path d={areaPath} fill="rgba(29,112,255,0.18)" />
+      <path d={linePath} fill="none" stroke="#1d70ff" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" />
+      <circle cx={x(history.length - 1)} cy={y(last.ms)} r="3" fill={pointFill} stroke="#1d70ff" strokeWidth="1.5" />
       <text x={width - pad.r} y={height - 6} textAnchor="end" fontSize="9" fill={labelFill}>
         now
       </text>
@@ -1420,7 +1417,7 @@ function ResellFaqView({ onNavigate }) {
             <a href={DISCORD_INVITE_URL} target="_blank" rel="noopener noreferrer" className={styles.faqInlineLink}>
               Support
             </a>{" "}
-            (<strong>discord.gg/phantom-cheats</strong>).
+            (<strong>discord.gg/peakcheats</strong>).
           </>
         ),
       },
@@ -1639,7 +1636,7 @@ function PanelLoginGate({
     <main className={`${styles.page}${theme === "light" ? ` ${styles.themeLight}` : ""}`}>
       <div className={styles.loginGate}>
         <header className={styles.loginGateHero}>
-          <img className={styles.loginGateLogo} src="/images/phantom-cheats-header.png" alt="phantom-cheats.com" />
+          <img className={styles.loginGateLogo} src="/images/peak-cheats-header.png" alt="peak-cheats.com" />
           <h1 className={styles.loginGateBrand}>{brand}</h1>
           <p className={styles.loginGateDesc}>{description}</p>
         </header>
@@ -1672,36 +1669,10 @@ function ResellLoginCard({
   theme = "dark",
   onThemeToggle,
 }) {
-  const [cfStatus, setCfStatus] = useState("idle");
-  const verifyTimeoutRef = useRef(null);
-
-  useEffect(() => {
-    return () => {
-      if (verifyTimeoutRef.current) {
-        window.clearTimeout(verifyTimeoutRef.current);
-        verifyTimeoutRef.current = null;
-      }
-    };
-  }, []);
-
-  function startCloudflareVerify() {
-    if (cfStatus !== "idle" || primaryBusy) return;
-    setCfStatus("verifying");
-    verifyTimeoutRef.current = window.setTimeout(() => {
-      if (!runAccessChecks()) {
-        setCfStatus("idle");
-        return;
-      }
-      setCfStatus("success");
-    }, LOGIN_CF_VERIFY_MS);
-  }
-
-  const loginDisabled =
-    primaryBusy || (showAuthOptions && (!termsAccepted || cfStatus !== "success"));
+  const loginDisabled = primaryBusy || (showAuthOptions && !termsAccepted);
 
   function handlePrimaryClick() {
     if (showAuthOptions && !termsAccepted) return;
-    if (showAuthOptions && cfStatus !== "success") return;
     onPrimary?.();
   }
 
@@ -1759,8 +1730,6 @@ function ResellLoginCard({
                 title={
                   showAuthOptions && !termsAccepted
                     ? "Accept Terms of Service to continue"
-                    : showAuthOptions && cfStatus !== "success"
-                      ? "Complete Cloudflare verification to continue"
                       : undefined
                 }
               >
@@ -1778,12 +1747,6 @@ function ResellLoginCard({
 
           {showAuthOptions ? (
             <div className={styles.loginAuthOptions}>
-              <CloudflareTurnstileWidget
-                status={cfStatus}
-                onStart={startCloudflareVerify}
-                disabled={primaryBusy}
-                className="checkout-turnstile"
-              />
 
               <label className={`checkout-terms${termsAccepted ? " is-checked" : ""} ${styles.loginAuthCheck}`}>
                 <input
@@ -4434,7 +4397,7 @@ function ResellDashboard({ reseller, onLogout, sandbox = false }) {
           {mobileNavOpen ? <X size={18} /> : <Menu size={18} />}
         </button>
         <a href="/" className={styles.adminTopbarBrand}>
-          <img src="/images/phantom-cheats-header.png" alt="phantom-cheats.com" />
+          <img src="/images/peak-cheats-header.png" alt="peak-cheats.com" />
         </a>
         <div
           ref={searchWrapRef}
@@ -4624,7 +4587,7 @@ function ResellDashboard({ reseller, onLogout, sandbox = false }) {
           )}
         </div>
         <nav className={styles.adminTopbarNav}>
-          <a href="https://phantom-cheats.com" target="_blank" rel="noopener noreferrer" className={styles.adminTopbarLink}>
+          <a href="https://peak-cheats.com" target="_blank" rel="noopener noreferrer" className={styles.adminTopbarLink}>
             <Globe size={13} /> <span className={styles.adminTopbarLinkLabel}>Website</span>
           </a>
           <a href={DISCORD_INVITE_URL} target="_blank" rel="noopener noreferrer" className={styles.adminTopbarLink}>
@@ -4995,7 +4958,7 @@ function ResellDashboard({ reseller, onLogout, sandbox = false }) {
               {view === "welcome" ? (
                 <section className={styles.welcomeHub}>
                   <div className={styles.welcomeHero}>
-                    <img className={styles.welcomeLogo} src="/images/phantom-cheats-header.png" alt="phantom-cheats.com" />
+                    <img className={styles.welcomeLogo} src="/images/peak-cheats-header.png" alt="peak-cheats.com" />
                     <h1 className={styles.welcomeTitle}>Reseller Panel</h1>
                     <p className={styles.welcomeSubtitle}>
                       Manage your assigned applications and generate licenses for your customers.
@@ -6472,7 +6435,7 @@ function ResellDashboard({ reseller, onLogout, sandbox = false }) {
                             <div
                               className={styles.loaderIdentityAccent}
                               style={{
-                                background: isValidHexColor(loaderBrand.color) ? loaderBrand.color : "#9783d1",
+                                background: isValidHexColor(loaderBrand.color) ? loaderBrand.color : "#1d70ff",
                               }}
                               aria-hidden="true"
                             />
@@ -6584,7 +6547,7 @@ function ResellDashboard({ reseller, onLogout, sandbox = false }) {
                                   style={{
                                     "--loader-swatch": isValidHexColor(loaderBrand.color)
                                       ? loaderBrand.color
-                                      : "#9783d1",
+                                      : "#1d70ff",
                                   }}
                                   title="Pick brand color"
                                 >
@@ -6592,7 +6555,7 @@ function ResellDashboard({ reseller, onLogout, sandbox = false }) {
                                   <input
                                     type="color"
                                     className={styles.loaderColorPicker}
-                                    value={isValidHexColor(loaderBrand.color) ? loaderBrand.color : "#9783d1"}
+                                    value={isValidHexColor(loaderBrand.color) ? loaderBrand.color : "#1d70ff"}
                                     onChange={(event) => handleLoaderColorChange(event.target.value)}
                                     aria-label="Pick brand color"
                                   />
@@ -6833,8 +6796,8 @@ function ResellDashboard({ reseller, onLogout, sandbox = false }) {
                             <div className="redeem-panel-body">
                               <p className={styles.loaderOptionHelpText}>
                                 {loaderOptionHelp === "faq"
-                                  ? "Hides the Actions button “How to launch loader” on your custom loader page. That button opens Loader FAQ / setup pages on phantom-cheats.com."
-                                  : "Hides the Actions button “Initialization guide” on your custom loader page. That button opens product Guides on phantom-cheats.com."}
+                                  ? "Hides the Actions button “How to launch loader” on your custom loader page. That button opens Loader FAQ / setup pages on peak-cheats.com."
+                                  : "Hides the Actions button “Initialization guide” on your custom loader page. That button opens product Guides on peak-cheats.com."}
                               </p>
                               <div className={styles.loaderOptionHelpImageWrap}>
                                 <img

@@ -79,7 +79,6 @@ import {
   X,
   Zap,
 } from "lucide-react";
-import { computeAverageRating } from "../../lib/myvouches";
 import { bioGalleryHeroVideo } from "../../lib/bio-data";
 import resellStyles from "./ResellProgramPage.module.css";
 import {
@@ -101,20 +100,15 @@ import { PurchaseCountryFlag } from "./PurchaseCountryFlag";
 import { SkeletonBlock, LoaderCardSkeleton } from "./Skeleton";
 import { LoaderDownloadModal } from "./LoaderDownloadModal";
 import { LoaderRedeemModal } from "./LoaderRedeemModal";
-import HeroStats from "./HeroStats";
 import ProductFeatures, { ProductFeaturesHeading } from "./ProductFeatures";
-import HeroLights from "./HeroLights";
 import HeroShot from "./HeroShot";
 import { PermanentSpooferOverview, TemporarySpooferOverview } from "./SpooferOverview";
 import BioSocialRail from "./BioSocialRail";
-import SnowCap from "./SnowCap";
-import Snowfall from "./Snowfall";
-import PackDrop from "./PackDrop";
 import TopBar from "./TopBar";
 import ProductMainImage from "./ProductMainImage";
 import ProductShelf from "./ProductShelf";
-import { CALL_OF_DUTY_SHOWCASE_ID, FORTNITE_SHOWCASE_URL } from "../../lib/showcase-videos";
 import MenuShowcase from "./MenuShowcase";
+import Snowfall from "./Snowfall";
 import { DmcaNote } from "./ShelfNote";
 import SiteFooter from "./SiteFooter";
 import useScrollReveal from "../hooks/useScrollReveal";
@@ -146,7 +140,7 @@ import {
 } from "../../lib/loader-subscription";
 import { supabase } from "../../lib/supabase";
 import { DISCORD_INVITE_URL } from "../../lib/discord";
-import { loaderGuideChapters } from "../../lib/loader-guide-chapters";
+import { loaderGuideChapters, loaderGuideVideo } from "../../lib/loader-guide-chapters";
 import { LOGIN_GUEST_FAQ_ITEMS, LOGIN_LOGGED_IN_FAQ_ITEMS } from "../../lib/login-faq";
 import {
   persistCheckoutEmail,
@@ -158,7 +152,7 @@ import {
   persistCheckoutCoupon,
   validateKomerzaCoupon,
 } from "../../lib/komerza";
-import { readDefaultCoupon } from "../../lib/pack-discount";
+import { readCheckoutCoupon as readSavedCoupon } from "../../lib/komerza";
 import { useAuthUser, useIsClient } from "../../lib/use-auth-user";
 
 const modeColors = ["#E5990D", "#0886EB", "#12AD81", "#252525"];
@@ -205,8 +199,8 @@ function money(value) {
   return Number(value || 0).toFixed(2);
 }
 
-const CART_STORAGE_KEY = "phantom-cheats.com-cart";
-const CART_EVENT = "phantom-cheats.com-cart-change";
+const CART_STORAGE_KEY = "peak-cheats.com-cart";
+const CART_EVENT = "peak-cheats.com-cart-change";
 
 function priceParts(price = "") {
   const parts = String(price).trim().split(/\s+/);
@@ -414,7 +408,7 @@ function CustomScrollbar() {
 
 function applyBrandName(text, brandName) {
   if (!brandName || !text) return text;
-  return String(text).replace(/phantom-cheats\.com/gi, brandName);
+  return String(text).replace(/peak-cheats\.com/gi, brandName);
 }
 
 function hexToRgbTuple(hex) {
@@ -483,7 +477,6 @@ export function PageChrome({ active, children, brand }) {
       {brand ? null : <SiteFooter />}
       {brand ? null : <BioSocialRail />}
       {brand ? null : <Snowfall />}
-      {brand ? null : <PackDrop />}
       <CustomScrollbar />
     </div>
   );
@@ -527,10 +520,10 @@ function Brand({ brand }) {
           {brand.logo ? (
             <img src={brand.logo} alt={brand.brandName || "Brand"} />
           ) : (
-            <img src="/images/phantom.png" alt={brand.brandName || "Brand"} />
+            <img src="/images/peak.png" alt={brand.brandName || "Brand"} />
           )}
         </span>
-        <span className="brand-name">{brand.brandName || "phantom-cheats.com"}</span>
+        <span className="brand-name">{brand.brandName || "peak-cheats.com"}</span>
       </span>
     );
   }
@@ -538,8 +531,8 @@ function Brand({ brand }) {
     <Link className="brand-link" href="/">
       <img
         className="brand-banner"
-        src="/images/phantom-cheats-header.png"
-        alt="phantom-cheats.com"
+        src="/images/peak-cheats-header.png"
+        alt="peak-cheats.com"
         width={1440}
         height={198}
       />
@@ -769,7 +762,7 @@ function HeaderStatus() {
 
   async function copyIp() {
     try {
-      await navigator.clipboard.writeText("phantom-cheats.com");
+      await navigator.clipboard.writeText("peak-cheats.com");
       setCopied(true);
       setTimeout(() => setCopied(false), 1400);
     } catch {
@@ -786,7 +779,7 @@ function HeaderStatus() {
       <div className="status-content">
         <div className="status-row">
           <div className="status-name">
-            <strong>phantom-cheats.com</strong>
+            <strong>peak-cheats.com</strong>
             <button className="copy-ip" type="button" onClick={copyIp} aria-label="Copy address">
               {copied ? <Check size={18} /> : <Copy size={18} />}
             </button>
@@ -813,7 +806,7 @@ function HomeHero() {
           <div className="hero-banner" data-reveal data-reveal-group data-reveal-base="140">
             <HeroShot />
             <div data-reveal>
-              <h1>phantom-cheats.com</h1>
+              <h1>peak-cheats.com</h1>
               <h2>No resold bullsh*t</h2>
             </div>
             <p data-reveal>
@@ -832,10 +825,6 @@ function HomeHero() {
               </a>
             </div>
           </div>
-          <span className="hero-banner-snow" data-reveal>
-            <SnowCap variant="corner" />
-          </span>
-          <HeroLights />
         </div>
       </div>
     </header>
@@ -955,7 +944,7 @@ const bestSellerProducts = [
   },
 ];
 
-const RECENT_PURCHASES_STORAGE_KEY = "phantom-cheats.com-recent-purchases-v2";
+const RECENT_PURCHASES_STORAGE_KEY = "peak-cheats.com-recent-purchases-v2";
 const RECENT_PURCHASES_MAX = 4;
 const RECENT_PURCHASE_MIN_INTERVAL_MS = 30 * 60 * 1000;
 const RECENT_PURCHASE_MAX_INTERVAL_MS = 300 * 60 * 1000;
@@ -1439,7 +1428,7 @@ const checkoutProducts = [
     price: "9.99 USD",
     image: "/images/best-seller-product.png",
     description:
-      "A clean phantom-cheats.com build for Rainbow Six players who want a lightweight setup, instant delivery, and simple configuration.",
+      "A clean peak-cheats.com build for Rainbow Six players who want a lightweight setup, instant delivery, and simple configuration.",
     variants: [
       { label: "1 Day", price: "9.99 USD" },
       { label: "3 Days", price: "14.99 USD" },
@@ -1454,7 +1443,7 @@ const checkoutProducts = [
     price: "14.99 USD",
     image: "/images/best-seller-product.png",
     description:
-      "The balanced phantom-cheats.com package with more tools, stronger visuals, and premium configuration options for Rainbow Six.",
+      "The balanced peak-cheats.com package with more tools, stronger visuals, and premium configuration options for Rainbow Six.",
     variants: [
       { label: "1 Day", price: "14.99 USD" },
       { label: "3 Days", price: "24.99 USD" },
@@ -1535,7 +1524,7 @@ const checkoutProducts = [
     price: "4.99 USD",
     image: "/images/boxes-hd/cod.webp",
     description:
-      "A stable Call of Duty product with fast setup, instant access, and the phantom-cheats.com product panel.",
+      "A stable Call of Duty product with fast setup, instant access, and the peak-cheats.com product panel.",
     variants: [
       { label: "1 Day License", price: "4.99 USD" },
       { label: "7 Days License", price: "14.99 USD" },
@@ -1561,7 +1550,7 @@ const checkoutProducts = [
     price: "4.99 USD",
     image: "/images/boxes-hd/apex-legends.webp",
     description:
-      "A stable Apex Legends product with fast setup, instant access, and the phantom-cheats.com product panel.",
+      "A stable Apex Legends product with fast setup, instant access, and the peak-cheats.com product panel.",
     variants: [
       { label: "1 Day License", price: "4.99 USD" },
       { label: "7 Days License", price: "14.99 USD" },
@@ -1674,7 +1663,7 @@ const loaderProducts = [
     note: "Use the latest game build and disable overlays before launch for the cleanest session.",
     subscription: "Redeem your active license to unlock the current Fortnite Private loader build and sync access instantly.",
     steps: [
-      "Open the phantom-cheats.com launcher and sign in to your active license.",
+      "Open the peak-cheats.com launcher and sign in to your active license.",
       "Select Fortnite Private and let the loader sync the current build.",
       "Start the game in borderless or windowed mode and wait for the session check.",
       "Press Launch Loader and confirm the in-game ready status before playing.",
@@ -1693,7 +1682,7 @@ const loaderProducts = [
     note: "Launch Rob Run before starting the loader and stay in the lobby before injecting.",
     subscription: "Redeem your Rob Run key to unlock loader access and sync the latest build.",
     steps: [
-      "Open the phantom-cheats.com loader and select Rob Run.",
+      "Open the peak-cheats.com loader and select Rob Run.",
       "Let the loader verify your license and sync the current build.",
       "Start Rob Run, stay in the lobby, then return to the loader.",
       "Press Launch and wait for the in-game ready confirmation.",
@@ -1712,7 +1701,7 @@ const loaderProducts = [
     note: "Launch Apex in borderless or windowed mode and stay in the lobby before injecting.",
     subscription: "Redeem your Apex Legends key to unlock the loader subscription and sync the latest package.",
     steps: [
-      "Open the phantom-cheats.com panel and select the Apex Legends license.",
+      "Open the peak-cheats.com panel and select the Apex Legends license.",
       "Let the loader verify and sync the current build.",
       "Start Apex Legends, stay in the lobby, then return to the loader.",
       "Press Launch and wait for the in-game ready confirmation.",
@@ -1731,7 +1720,7 @@ const loaderProducts = [
     note: "Launch Arc Raiders in borderless or windowed mode and stay in the lobby before injecting.",
     subscription: "Redeem your Arc Raiders key to unlock loader access and sync the latest build.",
     steps: [
-      "Open the phantom-cheats.com loader and select Arc Raiders.",
+      "Open the peak-cheats.com loader and select Arc Raiders.",
       "Let the loader verify your license and sync the current build.",
       "Start Arc Raiders, stay in the lobby, then return to the loader.",
       "Press Launch and wait for the in-game ready confirmation.",
@@ -1750,7 +1739,7 @@ const loaderProducts = [
     note: "Close launchers and anti-cheat related processes before applying a new spoof profile.",
     subscription: "Redeem your spoofer license to enable subscription access, fresh profiles, and the latest supported build.",
     steps: [
-      "Open the phantom-cheats.com spoofer loader and choose your target profile.",
+      "Open the peak-cheats.com spoofer loader and choose your target profile.",
       "Run the environment scan and confirm that all required services are ready.",
       "Click Apply Spoof and wait until the hardware profile switch is complete.",
       "Restart the machine or selected services, then launch your game from a fresh session.",
@@ -1769,7 +1758,7 @@ const loaderProducts = [
     note: "Close anti-cheat related processes before applying a temporary spoof profile.",
     subscription: "Redeem your Temporary Spoofer key to unlock loader access and pull the latest supported build.",
     steps: [
-      "Open the phantom-cheats.com temporary spoofer loader and choose your profile.",
+      "Open the peak-cheats.com temporary spoofer loader and choose your profile.",
       "Run the environment scan and confirm all required services are ready.",
       "Click Apply Spoof and wait until the temporary profile is active.",
       "Launch your game from a fresh session for the current spoof window.",
@@ -1788,7 +1777,7 @@ const loaderProducts = [
     note: "Launch Call of Duty in borderless or windowed mode and stay in the lobby before injecting.",
     subscription: "Redeem your Call of Duty key to unlock the loader subscription and sync the latest package.",
     steps: [
-      "Open the phantom-cheats.com panel and select the Call of Duty license.",
+      "Open the peak-cheats.com panel and select the Call of Duty license.",
       "Let the loader verify and sync the current build.",
       "Start Call of Duty, stay in the lobby, then return to the loader.",
       "Press Launch and wait for the in-game ready confirmation.",
@@ -2806,14 +2795,8 @@ const kbmAimAssistShowcaseChapters = [
 ];
 
 
+// A film per product: `src` (a file or link) or `youtubeId`. Products without one have no "Watch Showcase" button.
 const productShowcaseBySlug = {
-  "call-of-duty": {
-    youtubeId: CALL_OF_DUTY_SHOWCASE_ID,
-  },
-  "fortnite-private": {
-    src: FORTNITE_SHOWCASE_URL,
-    chapters: [],
-  },
   "kbm-aim-assist": {
     src: bioGalleryHeroVideo.src,
     chapters: kbmAimAssistShowcaseChapters,
@@ -3481,22 +3464,19 @@ function ProductCheckout({ slug }) {
                   onClose={() => setPreviewIndex(null)}
                 />
               ) : null}
+              {showcaseConfig ? (
               <button
                 className="product-showcase-button"
                 type="button"
                 onClick={() => {
-                  const target = document.getElementById("showcase");
-                  if (target) {
-                    history.replaceState(null, "", "#showcase");
-                    target.scrollIntoView({ behavior: "smooth", block: "start" });
-                    return;
-                  }
-                  showNotice("Showcase preview will be available soon.");
+                  history.replaceState(null, "", "#showcase");
+                  document.getElementById("showcase")?.scrollIntoView({ behavior: "smooth", block: "start" });
                 }}
               >
                 <Monitor size={17} />
                 Watch Showcase
               </button>
+              ) : null}
             </div>
 
             <aside className="product-purchase-panel" data-reveal data-reveal-group data-reveal-base="130">
@@ -3658,7 +3638,7 @@ function CartContent() {
 
   useEffect(() => {
     setCheckoutEmail(readCheckoutEmail());
-    const savedCode = readDefaultCoupon();
+    const savedCode = readSavedCoupon();
     setPromoCode(savedCode);
     setIsPromoApplied(Boolean(savedCode));
   }, []);
@@ -3977,7 +3957,7 @@ function VoucherForm() {
     >
       <div className="voucher-row">
         <div className="mc-head">
-          <img src="/images/phantom.png" alt="" />
+          <img src="/images/peak.png" alt="" />
         </div>
         <FloatingInput label="EMAIL" value={email} onChange={setEmail} type="email" />
       </div>
@@ -4029,286 +4009,6 @@ function Faq({ items }) {
         </div>
       ))}
     </div>
-  );
-}
-
-const REVIEWS_ROWS = 7;
-
-function getReviewColumns(width) {
-  if (width <= 767) return 1;
-  if (width <= 1120) return 2;
-  return 4;
-}
-
-function getPaginationItems(page, totalPages) {
-  if (totalPages <= 5) {
-    return Array.from({ length: totalPages }, (_, index) => index + 1);
-  }
-
-  const pages = new Set([1, totalPages, page - 1, page, page + 1]);
-
-  if (page <= 3) {
-    pages.add(1);
-    pages.add(2);
-    pages.add(3);
-  }
-
-  if (page >= totalPages - 2) {
-    pages.add(totalPages - 2);
-    pages.add(totalPages - 1);
-    pages.add(totalPages);
-  }
-
-  const sorted = Array.from(pages)
-    .filter((pageNumber) => pageNumber >= 1 && pageNumber <= totalPages)
-    .sort((a, b) => a - b);
-
-  const items = [];
-
-  sorted.forEach((pageNumber, index) => {
-    const previous = sorted[index - 1];
-
-    if (previous && pageNumber - previous === 2) {
-      items.push(previous + 1);
-    } else if (previous && pageNumber - previous > 2) {
-      items.push("ellipsis");
-    }
-
-    items.push(pageNumber);
-  });
-
-  return items;
-}
-
-function ReviewsPagination({ page, totalPages, onPageChange }) {
-  if (totalPages <= 1) {
-    return null;
-  }
-
-  const items = getPaginationItems(page, totalPages);
-
-  return (
-    <nav className="reviews-pagination" data-reveal-group data-reveal-base="40" data-reveal-step="30" aria-label="Reviews pagination">
-      <button
-        type="button"
-        className="reviews-pagination-arrow"
-        disabled={page === 1}
-        onClick={() => onPageChange(page - 1)}
-        aria-label="Previous page"
-      >
-        <ChevronLeft size={18} strokeWidth={2.4} />
-      </button>
-      {items.map((item, index) =>
-        item === "ellipsis" ? (
-          <span key={`ellipsis-${index}`} className="reviews-pagination-ellipsis" aria-hidden="true">
-            ...
-          </span>
-        ) : (
-          <button
-            key={item}
-            type="button"
-            className={`reviews-pagination-page${item === page ? " active" : ""}`}
-            onClick={() => onPageChange(item)}
-            aria-current={item === page ? "page" : undefined}
-          >
-            {item}
-          </button>
-        )
-      )}
-      <button
-        type="button"
-        className="reviews-pagination-arrow"
-        disabled={page === totalPages}
-        onClick={() => onPageChange(page + 1)}
-        aria-label="Next page"
-      >
-        <ChevronRight size={18} strokeWidth={2.4} />
-      </button>
-    </nav>
-  );
-}
-
-function ReviewCard({ review }) {
-  return (
-    <article className="review-card review-card-reveal">
-      <div className="review-card-head">
-        <div className="review-card-user">
-          <img className="review-card-avatar" src={review.avatarUrl} alt="" loading="lazy" />
-          <div className="review-card-meta">
-            <strong>{review.username}</strong>
-            <time dateTime={review.date}>{review.date}</time>
-          </div>
-        </div>
-        <div className="review-card-stars" aria-label={`${review.rating} out of 5 stars`}>
-          {Array.from({ length: 5 }, (_, index) => (
-            <Star
-              key={index}
-              size={14}
-              strokeWidth={2}
-              className={index < review.rating ? "is-filled" : ""}
-              fill={index < review.rating ? "currentColor" : "none"}
-            />
-          ))}
-        </div>
-      </div>
-      <p className="review-card-text">{review.text}</p>
-    </article>
-  );
-}
-
-function ReviewsContent({ reviews: initialReviews = [], onReviewsMetaChange }) {
-  const [reviews, setReviews] = useState(initialReviews);
-  const [loading, setLoading] = useState(!initialReviews.length);
-  const [page, setPage] = useState(1);
-  const [columns, setColumns] = useState(4);
-  const reviewsSectionRef = useRef(null);
-
-  useEffect(() => {
-    onReviewsMetaChange?.({
-      totalVouches: reviews.length,
-      averageRating: computeAverageRating(reviews),
-    });
-  }, [reviews, onReviewsMetaChange]);
-
-  useEffect(() => {
-    if (initialReviews.length) {
-      setReviews(initialReviews);
-      setLoading(false);
-      return;
-    }
-
-    let cancelled = false;
-
-    fetch("/api/reviews")
-      .then((response) => response.json())
-      .then((payload) => {
-        if (!cancelled && Array.isArray(payload?.reviews)) {
-          setReviews(payload.reviews);
-        }
-      })
-      .catch(() => {})
-      .finally(() => {
-        if (!cancelled) {
-          setLoading(false);
-        }
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [initialReviews]);
-
-  useEffect(() => {
-    function updateColumns() {
-      setColumns(getReviewColumns(window.innerWidth));
-    }
-
-    updateColumns();
-    window.addEventListener("resize", updateColumns);
-    return () => window.removeEventListener("resize", updateColumns);
-  }, []);
-
-  const pageSize = REVIEWS_ROWS * columns;
-  const totalPages = Math.max(1, Math.ceil(reviews.length / pageSize));
-
-  useEffect(() => {
-    if (page > totalPages) {
-      setPage(totalPages);
-    }
-  }, [page, totalPages]);
-
-  const paginatedReviews = useMemo(() => {
-    const start = (page - 1) * pageSize;
-    return reviews.slice(start, start + pageSize);
-  }, [reviews, page, pageSize]);
-
-  const handlePageChange = useCallback((nextPage) => {
-    setPage(nextPage);
-  }, []);
-
-  useLayoutEffect(() => {
-    if (loading || !paginatedReviews.length) {
-      return;
-    }
-
-    const section = reviewsSectionRef.current;
-    if (!section) {
-      return;
-    }
-
-    const cards = Array.from(section.querySelectorAll(".review-card-reveal"));
-    const paginationItems = Array.from(
-      section.querySelectorAll(".reviews-pagination-arrow, .reviews-pagination-page, .reviews-pagination-ellipsis"),
-    );
-
-    const hiddenTransform = "translate3d(0, 34px, 0)";
-    const transitionValue = "opacity 0.74s ease, transform 0.74s cubic-bezier(0.22, 0.95, 0.3, 1)";
-
-    const forceHidden = (node) => {
-      node.classList.remove("is-visible");
-      node.style.opacity = "0";
-      node.style.transform = hiddenTransform;
-      node.style.transition = transitionValue;
-    };
-
-    const reveal = (node, delayMs) => {
-      node.style.transitionDelay = `${delayMs}ms`;
-      node.style.opacity = "1";
-      node.style.transform = "translate3d(0, 0, 0)";
-      node.classList.add("is-visible");
-    };
-
-    cards.forEach(forceHidden);
-    paginationItems.forEach(forceHidden);
-
-    const timers = [];
-
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        cards.forEach((card, index) => {
-          reveal(card, Math.min(70 + index * 45, 720));
-        });
-        paginationItems.forEach((item, index) => {
-          reveal(item, Math.min(40 + index * 30, 720));
-        });
-
-        const cleanup = window.setTimeout(() => {
-          [...cards, ...paginationItems].forEach((node) => {
-            node.style.opacity = "";
-            node.style.transform = "";
-            node.style.transition = "";
-            node.style.transitionDelay = "";
-          });
-        }, 2000);
-        timers.push(cleanup);
-      });
-    });
-
-    return () => {
-      timers.forEach((id) => window.clearTimeout(id));
-    };
-  }, [loading, page, paginatedReviews]);
-
-  return (
-    <section className="section reviews-section" data-scroll-target ref={reviewsSectionRef}>
-      <div className="container">
-        {loading ? (
-          <p className="reviews-empty">Loading reviews...</p>
-        ) : reviews.length ? (
-          <>
-            <ReviewsPagination key={`reviews-pagination-top-${page}`} page={page} totalPages={totalPages} onPageChange={handlePageChange} />
-            <div className="reviews-grid" data-reveal-group data-reveal-base="70" data-reveal-step="45">
-              {paginatedReviews.map((review) => (
-                <ReviewCard key={review.id} review={review} />
-              ))}
-            </div>
-            <ReviewsPagination key={`reviews-pagination-bottom-${page}`} page={page} totalPages={totalPages} onPageChange={handlePageChange} />
-          </>
-        ) : (
-          <p className="reviews-empty">Reviews are temporarily unavailable. Please try again later.</p>
-        )}
-      </div>
-    </section>
   );
 }
 
@@ -4377,7 +4077,7 @@ function RulesContent() {
           </div>
         </div>
         <div className="rules-note">
-          Remember that you accepted the phantom-cheats.com rules when you created an account in the service.
+          Remember that you accepted the peak-cheats.com rules when you created an account in the service.
         </div>
         <article ref={articleRef} className="terms-content" dangerouslySetInnerHTML={{ __html: selected.content }} />
       </div>
@@ -4742,7 +4442,7 @@ function LoaderContent({ brandSlug = "", brandName = "", brandProductSlugs = nul
             </LoaderHubContext.Provider>
           </div>
         )}
-        {brandSlug ? null : (
+        {brandSlug || !loaderGuideVideo.src ? null : (
           <div className="loader-intro">
             <button
               className="loader-note loader-guide-cta"
@@ -4793,11 +4493,11 @@ function LoaderContent({ brandSlug = "", brandName = "", brandProductSlugs = nul
         </div>
         ) : null}
 
-        {brandSlug ? null : (
+        {brandSlug || !loaderGuideVideo.src ? null : (
           <ProductShowcaseVideo
             id="instruction"
-            src="/images/video/guide.mp4"
-            poster="/images/video/thumbnail.png"
+            src={loaderGuideVideo.src}
+            poster={loaderGuideVideo.poster}
             chapters={loaderGuideChapters}
           />
         )}
@@ -5726,7 +5426,7 @@ function LoaderDetailContent({
                 </span>
                 <span className="loader-howto-card-text">
                   <strong>HOW TO LAUNCH?</strong>
-                  <small>Watch our 1 minute guide.</small>
+                  <small>{loaderGuideVideo.src ? "Watch our 1 minute guide." : "Read our short guide."}</small>
                 </span>
                 <ArrowRight size={16} strokeWidth={2.4} />
               </Link>
@@ -5863,34 +5563,13 @@ function LoaderDetailContent({
                 )}
               </div>
             </div>
-            {showRedeemedPerks ? (
-              Number(licenseRecord?.discord_extension_ms || 0) > 0 ? (
-                <div className="loader-free-time-bar" role="note">
-                  <p className="loader-free-time-bar-extended">
-                    <Check size={16} className="loader-free-time-bar-check" aria-hidden="true" />
-                    <span>This license was successfully extended (+{Math.round(Number(licenseRecord.discord_extension_ms) / 3600000)}h)</span>
-                  </p>
-                </div>
-              ) : (
-                <div className="loader-free-time-bar" role="note">
-                  <div className="loader-free-time-bar-head">
-                    <span className="loader-free-time-bar-badge">FREE</span>
-                    <strong>Get free time for your license!</strong>
-                  </div>
-                  <p>
-                    <a
-                      className="loader-free-time-bar-link"
-                      href={DISCORD_INVITE_URL}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      Join our Discord
-                    </a>
-                    , leave an honest review with a screenshot and redeem your key to get free time.
-                    It is fully automatic, and each license can be extended once.
-                  </p>
-                </div>
-              )
+            {showRedeemedPerks && Number(licenseRecord?.discord_extension_ms || 0) > 0 ? (
+              <div className="loader-free-time-bar" role="note">
+                <p className="loader-free-time-bar-extended">
+                  <Check size={16} className="loader-free-time-bar-check" aria-hidden="true" />
+                  <span>This license was successfully extended (+{Math.round(Number(licenseRecord.discord_extension_ms) / 3600000)}h)</span>
+                </p>
+              </div>
             ) : null}
             <div className="loader-side-card loader-actions-card">
               <div className="loader-actions-header">
@@ -5911,7 +5590,7 @@ function LoaderDetailContent({
                     </span>
                     <span className="loader-actions-item-text">
                       <strong>How to launch loader</strong>
-                      <small>Watch the setup video guide.</small>
+                      <small>{loaderGuideVideo.src ? "Watch the setup video guide." : "Read the setup guide."}</small>
                     </span>
                     <ArrowRight size={16} strokeWidth={2.4} />
                   </Link>
@@ -6159,7 +5838,7 @@ function NickPanel() {
   return (
     <div className="account-panel">
       <div className="mc-head dark">
-        <img src="/images/phantom.png" alt="" />
+        <img src="/images/peak.png" alt="" />
       </div>
       <div className="account-form">
         <FloatingInput label="EMAIL" value={email} onChange={setEmail} type="email" />
@@ -6178,7 +5857,7 @@ function ShopHeader({ activeServer, servers, setActiveIndex }) {
         <div className="shop-top fade-up">
           <div>
             <h1>Products</h1>
-            <p>Choose your phantom-cheats.com product and complete checkout.</p>
+            <p>Choose your peak-cheats.com product and complete checkout.</p>
           </div>
           <NickPanel />
         </div>
@@ -6542,44 +6221,16 @@ function LoginContent() {
   );
 }
 
-export function HomePage({ reviewCount = 0, averageRating = null }) {
+export function HomePage() {
   const [selectedGame, setSelectedGame] = useState(null);
 
   return (
     <PageChrome active="home">
       <HomeHero />
-      <HeroStats reviewCount={reviewCount} averageRating={averageRating} />
       <ModesSection selectedGame={selectedGame} setSelectedGame={setSelectedGame} />
       {selectedGame ? null : <BestSellersSection />}
-      {selectedGame ? null : <Advantages reviewCount={reviewCount} averageRating={averageRating} />}
+      {selectedGame ? null : <Advantages />}
       <PurchasesSection />
-    </PageChrome>
-  );
-}
-
-export function ReviewsPage({ reviews: initialReviews = [] }) {
-  const [totalVouches, setTotalVouches] = useState(initialReviews.length);
-  const [averageRating, setAverageRating] = useState(computeAverageRating(initialReviews));
-
-  const handleReviewsMetaChange = useCallback(({ totalVouches: nextTotal, averageRating: nextAverage }) => {
-    setTotalVouches(nextTotal);
-    setAverageRating(nextAverage);
-  }, []);
-
-  const reviewsTitle =
-    totalVouches > 0 && averageRating ? (
-      <>
-        Our Rating: <span className="reviews-vouch-highlight">{averageRating}</span> based on {" "}
-        <span className="reviews-vouch-highlight">{totalVouches}</span> customer reviews.
-      </>
-    ) : (
-      "Our Rating based on customer reviews."
-    );
-
-  return (
-    <PageChrome active="reviews">
-      <SimpleHeader title={reviewsTitle} linkText="See reviews" />
-      <ReviewsContent reviews={initialReviews} onReviewsMetaChange={handleReviewsMetaChange} />
     </PageChrome>
   );
 }
@@ -6617,7 +6268,7 @@ function useLoaderBrand(slug) {
         }
         if (ok && result?.brand) {
           setBrand({
-            color: result.brand.color || "#9783d1",
+            color: result.brand.color || "#1d70ff",
             brandName: result.brand.brand_name || "",
             logo: result.brand.logo || "",
             discordLink: result.brand.discord_link || "",
@@ -6653,7 +6304,7 @@ function useLoaderBrand(slug) {
       }
     }
     return () => {
-      const vars = buildBrandColorVars("#9783d1");
+      const vars = buildBrandColorVars("#1d70ff");
       if (vars) {
         Object.keys(vars).forEach((key) => {
           root.style.removeProperty(key);
@@ -6868,7 +6519,7 @@ export function LoaderPreview({ brand }) {
   const portalRef = useRef(null);
   const brandColor = /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(String(brand?.color || ""))
     ? brand.color
-    : "#9783d1";
+    : "#1d70ff";
   const brandVars = buildBrandColorVars(brandColor) || {};
   const previewBrandSlug = brand?.slug || "preview";
   const brandName = brand?.brandName || "";
@@ -7324,7 +6975,7 @@ function LoaderLaunchButton({ className = "" }) {
         className={`button loader-launch-button loader-launch-button--animated is-${launchAnim} ${className}`.trim()}
         onClick={() => void handleLaunch()}
         disabled={launchAnim !== "idle"}
-        title="Open the Phantom desktop loader and sign it in with this Discord account"
+        title="Open the Peak desktop loader and sign it in with this Discord account"
       >
         <span className="loader-launch-state loader-launch-state--default" aria-hidden={launchAnim === "launched" || launchAnim === "busy"}>
           <span className="loader-launch-icon">
@@ -7647,7 +7298,7 @@ function LoaderHubHero() {
 
 
   return (
-    <section className="lx-top" id="loader-download" aria-label="Phantom loader">
+    <section className="lx-top" id="loader-download" aria-label="Peak loader">
       {/* Left: get the loader */}
       <div className="lx-card">
         <div className="lx-card-head">
@@ -7655,7 +7306,7 @@ function LoaderHubHero() {
             <Download size={18} />
           </div>
           <span className="lx-card-title">
-            <strong>Phantom Loader</strong>
+            <strong>Peak Loader</strong>
             <small>Redeem, download and keep it up to date</small>
           </span>
           {loading ? (
@@ -7923,7 +7574,7 @@ function LoaderHubHero() {
             <Play size={15} aria-hidden="true" />
             <strong>How to launch loader</strong>
             <span className="lx-announce-cta">
-              Watch the guide
+              {loaderGuideVideo.src ? "Watch the guide" : "Read the guide"}
               <ArrowRight size={14} aria-hidden="true" />
             </span>
           </Link>
@@ -9439,7 +9090,7 @@ export function LoaderDetailPage({ slug: productSlug, brandSlug }) {
 export function LoginPage() {
   return (
     <PageChrome active="login">
-      <SimpleHeader className="simple-header--login" title="Login" subtitle="Access your phantom-cheats.com account." />
+      <SimpleHeader className="simple-header--login" title="Login" subtitle="Access your peak-cheats.com account." />
       <LoginContent />
     </PageChrome>
   );

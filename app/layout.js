@@ -10,9 +10,9 @@ export const metadata = {
   ...createSiteMetadata(),
   manifest: "/site.webmanifest",
   icons: {
-    icon: "/images/phantom.png",
-    apple: "/images/phantom.png",
-    shortcut: "/images/phantom.png",
+    icon: "/images/peak.png",
+    apple: "/images/peak.png",
+    shortcut: "/images/peak.png",
   },
 };
 

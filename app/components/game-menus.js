@@ -6,10 +6,8 @@ import {
   VehicleFilter, vehicleStart, WeaponConfig, WEAPONS,
 } from "./GameMenuParts";
 
-import { ARC_RAIDERS_SHOWCASE_URL, FORTNITE_SHOWCASE_URL } from "../../lib/showcase-videos";
-
 const WHITE = "#e4e4e8";
-const BLUE = "#7d8fd0";
+const BLUE = "#16aaff";
 
 function ArrowIcon(props) {
   return (
@@ -480,9 +478,9 @@ const CALL_OF_DUTY_PAGES = [
   },
 ];
 
-const PURPLE = "#868bc5";
-const LILAC = "#929bd9";
-const POLICE = "#5aaaff";
+const PURPLE = "#1497ff";
+const LILAC = "#34abff";
+const POLICE = "#22d1ff";
 const ROBBER = "#ff3c3c";
 const CIVILIAN = "#dcdcdc";
 const YELLOW = "#ffd66e";
@@ -514,7 +512,7 @@ const ROB_RUN_PAGES = [
               slider("FOV", "fovSize", 10, 1, 15, { ...TENTH, unit: " deg" }),
               slider("Smooth", "smoothness", 2.5, 1, 15, TENTH),
               toggle("Show FOV", "showFov", true, [LILAC]),
-              toggle("Fill FOV", "fillFov", false, ["#9783d1"]),
+              toggle("Fill FOV", "fillFov", false, ["#1d70ff"]),
               toggle("Stick to Target", "stick", true),
               toggle("Skip Knocked", "skipKnocked", true),
               choice("Aimbot Priority", "priority", "Closest to crosshair", ["Closest to crosshair", "Closest distance"]),
@@ -653,7 +651,7 @@ const ROB_RUN_PAGES = [
           [
             card(
               "Roles",
-              warning("Police", "warnPolice", "#6392ff"),
+              warning("Police", "warnPolice", "#2bbcff"),
               warning("Robbers", "warnRobbers", "#ff4444"),
               warning("Civilian", "warnCivilian", "#808080")
             ),
@@ -739,11 +737,11 @@ const ROB_RUN_PAGES = [
             card(
               "World Colors",
               tint("Loose Loot", "lootTint", "#ebebeb"),
-              tint("Loot Node", "lootNodeTint", "#c99bff"),
+              tint("Loot Node", "lootNodeTint", "#9bc0ff"),
               tint("Container", "containerTint", "#ffbe5c"),
               tint("Door", "doorTint", "#c8c8c8"),
               tint("Dropped Loot", "droppedLootTint", "#6fe891"),
-              tint("Vehicle Loot", "vehicleLootTint", "#69b2ff"),
+              tint("Vehicle Loot", "vehicleLootTint", "#31d4ff"),
               tint("Vehicle", colorId("vehicles", 0), YELLOW),
               tint("Vehicle Chams", "vehicleChamsTint", YELLOW),
               tint("Player Chams", "playerChamsTint", ROBBER)
@@ -758,8 +756,8 @@ const ROB_RUN_PAGES = [
               "Rarity Colors",
               tint("Common", "commonTint", "#e6e6e6"),
               tint("Uncommon", "uncommonTint", "#6fe891"),
-              tint("Rare", "rareTint", "#69b2ff"),
-              tint("Epic", "epicTint", "#d39bff"),
+              tint("Rare", "rareTint", "#31d4ff"),
+              tint("Epic", "epicTint", "#9bc0ff"),
               tint("Legendary", "legendaryTint", "#ffbe5c"),
               tint("Exotic", "exoticTint", "#ff7195")
             ),
@@ -857,7 +855,7 @@ const ROB_RUN_PAGES = [
 ];
 
 const SNOW = "#ffffff";
-const IRIS = "#9d9dff";
+const IRIS = "#9dcfff";
 const SAND = "#cfcf75";
 const PIXELS = { unit: "px" };
 
@@ -917,7 +915,7 @@ const ARC_RAIDERS_PAGES = [
           [
             card(
               "ESP Style",
-              toggle("Box", "box", false, ["#8c8cff"]),
+              toggle("Box", "box", false, ["#8cc7ff"]),
               only(ON("box"), toggle("Fill", "boxFill", false, ["#00ff78"])),
               toggle("Skeleton", "skeleton", true, [SNOW]),
               toggle("Box Outline", "boxOutline", true),
@@ -962,7 +960,7 @@ const ARC_RAIDERS_PAGES = [
               toggle("Show Distance", "radarDistance", true),
               toggle("Show Players", "radarPlayers", true, [IRIS]),
               toggle("Show ARCs", "radarArcs", true, ["#cece74"]),
-              toggle("Show FOV", "radarFov", true, ["#b8b8ff"]),
+              toggle("Show FOV", "radarFov", true, ["#b8dcff"]),
               choice("Shape", "radarShape", "Circle", ["Square", "Circle"])
             ),
           ],
@@ -1063,7 +1061,7 @@ const weaponStart = Object.fromEntries(
   WEAPONS.flatMap((name) => [[`${name}Smoothness`, 3], [`${name}Fov`, 100], [`${name}Bone`, "Closest"]])
 );
 
-// `film`: a link, and a short piece of it that lives on our site and plays when the link does not work.
+// `isBare`: the picture shows no aim circle of its own, so ours is drawn on it from the start.
 // The first one is shown first.
 export const GAMES = [
   {
@@ -1071,8 +1069,8 @@ export const GAMES = [
     name: "Arc Raiders",
     icon: "/images/guide-icons/arc-raiders.png",
     build: "Steam SDK:27291732 December 15 2026",
-    film: { src: ARC_RAIDERS_SHOWCASE_URL, spare: "/images/video/arc-raiders-loop.webm", poster: "/images/video/arc-raiders-loop.webp" },
-    fovUnit: 0.669, // measured in the film
+    picture: "/images/showcase/arc-raiders.webp",
+    fovUnit: 0.669, // measured in the game
     pages: ARC_RAIDERS_PAGES,
     start: collectStart(ARC_RAIDERS_PAGES, { aimKey: "M5", arcKey: "M4" }),
   },
@@ -1081,7 +1079,8 @@ export const GAMES = [
     name: "Fortnite",
     icon: "/images/guide-icons/fortnite.png",
     build: "++Fortnite+Release-44.00CL-61084164",
-    film: { src: FORTNITE_SHOWCASE_URL, spare: "/images/video/fortnite-loop.webm", poster: "/images/video/fortnite-loop.webp" },
+    picture: "/images/showcase/fortnite.webp",
+    isBare: true,
     pages: FORTNITE_PAGES,
     start: collectStart(FORTNITE_PAGES, { aimKey: "M5", menuKey: "INS", weaponConfig: false, weaponPicked: WEAPONS[0], ...weaponStart }),
   },
@@ -1090,6 +1089,8 @@ export const GAMES = [
     name: "Call of Duty",
     icon: "/images/guide-icons/call-of-duty.png",
     build: "steam timestamp 0x6B0296AE (SDK26884249)",
+    picture: "/images/showcase/call-of-duty.webp",
+    isBare: true,
     pages: CALL_OF_DUTY_PAGES,
     start: collectStart(CALL_OF_DUTY_PAGES, { aimKey: "M5", menuKey: "INS", lobbyData: false }),
   },
@@ -1097,7 +1098,7 @@ export const GAMES = [
     id: "rob-run",
     name: "Rob Run",
     icon: "/images/guide-icons/rob-run.png",
-    picture: "/images/video/rob-run.webp",
+    picture: "/images/showcase/rob-run.webp",
     fovUnit: 10.8, // one degree, in thousandths of the width of the picture
     pages: ROB_RUN_PAGES,
     start: collectStart(ROB_RUN_PAGES, { aimKey: "M5", warnKey: "None", menuKey: "INS", ...vehicleStart }),

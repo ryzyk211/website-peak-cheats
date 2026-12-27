@@ -1,21 +1,21 @@
 {
-  "name": "phantom-cheats.com",
-  "short_name": "phantom-cheats.com",
+  "name": "peak-cheats.com",
+  "short_name": "peak-cheats.com",
   "icons": [
     {
-      "src": "/images/phantom.png",
+      "src": "/images/peak.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/images/phantom.png",
+      "src": "/images/peak-maskable.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
     }
   ],
-  "theme_color": "#9783d1",
+  "theme_color": "#0095ff",
   "background_color": "#0f0f10",
   "display": "standalone"
 }

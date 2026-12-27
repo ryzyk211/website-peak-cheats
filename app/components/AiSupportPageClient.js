@@ -39,13 +39,13 @@ function AiSupportPageLoading() {
 
         <div className={`container ${styles.shellLoadingWrap}`}>
           <div className={styles.shellLoadingLogo} aria-hidden="true">
-            <img src="/images/phantom.png" alt="" />
+            <img src="/images/peak.png" alt="" />
           </div>
           <div className={`${styles.shell} ${styles.shellLoading}`}>
             <header className={styles.intro}>
               <div className={styles.introCopy}>
                 <h1>Ask anything</h1>
-                <p>Public AI Support for phantom-cheats — customers & visitors.</p>
+                <p>Public AI Support for peak-cheats — customers & visitors.</p>
                 <span className={styles.introBadge}>
                   Alternative help only — this bot may not always be right
                 </span>

@@ -25,10 +25,10 @@ const LOGIN_CSS = `
 @keyframes wrlSweep{to{transform:rotate(360deg)}}
 .wrl-h{color:#f3f4f6;font-size:22px;font-weight:650;line-height:1.32;letter-spacing:-0.015em;margin:0}
 .wrl-sub{color:#8a8c94;font-size:12.5px;line-height:1.65;margin:11px 0 0}
-.wrl-shield{display:flex;gap:13px;padding:15px 16px;background:rgba(124,131,255,0.06);border:1px solid rgba(124,131,255,0.16);border-radius:6px}
-.wrl-shield-ic{flex-shrink:0;width:32px;height:32px;border-radius:7px;background:rgba(124,131,255,0.14);display:flex;align-items:center;justify-content:center}
-.wrl-shield-ic svg{width:17px;height:17px;fill:none;stroke:#9ba2ff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.wrl-shield-t{color:#e9eaf2;font-size:13px;font-weight:650;margin-bottom:3px}
+.wrl-shield{display:flex;gap:13px;padding:15px 16px;background:rgba(68,169,255,0.06);border:1px solid rgba(68,169,255,0.16);border-radius:6px}
+.wrl-shield-ic{flex-shrink:0;width:32px;height:32px;border-radius:7px;background:rgba(68,169,255,0.14);display:flex;align-items:center;justify-content:center}
+.wrl-shield-ic svg{width:17px;height:17px;fill:none;stroke:#9bd2ff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wrl-shield-t{color:#e0f0fc;font-size:13px;font-weight:650;margin-bottom:3px}
 .wrl-shield-p{color:#8a8c94;font-size:11.5px;line-height:1.6;margin:0}
 .wrl-faq{margin-top:-15px;border:1px solid rgba(255,255,255,0.08);border-radius:6px;overflow:hidden;background:rgba(255,255,255,0.02)}
 .wrl-faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;background:transparent;border:0;cursor:pointer;color:#e7e8ee;font-size:12.5px;font-weight:600;font-family:inherit;text-align:left;transition:background .15s ease}
@@ -44,20 +44,20 @@ const LOGIN_CSS = `
 .wrl-chip .d{width:5px;height:5px;border-radius:50%;background:#6b6d75}
 .wrl-chip .d.green{background:#1fd87f}
 .wrl-right{padding:40px 36px;display:flex;flex-direction:column;justify-content:center;background:rgba(10,10,13,0.45)}
-.wrl-tag{color:#7c83ff;font-size:10.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;margin-bottom:11px}
+.wrl-tag{color:#44a9ff;font-size:10.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;margin-bottom:11px}
 .wrl-rt{color:#fff;font-size:20px;font-weight:650;margin:0;letter-spacing:-0.01em}
 .wrl-rsub{color:#86888f;font-size:12.5px;line-height:1.55;margin:7px 0 26px}
 .wrl-ilabel{color:#9a9ca4;font-size:11px;font-weight:600;letter-spacing:.02em;margin-bottom:8px;display:block}
 .wrl-input{width:100%;box-sizing:border-box;background:#17171b;border:1px solid rgba(255,255,255,0.1);border-radius:5px;padding:13px 16px;color:#fff;font-size:17px;font-family:'JetBrains Mono','SF Mono',monospace;letter-spacing:5px;text-align:center;outline:none;transition:border-color .18s ease,box-shadow .18s ease}
 .wrl-input::placeholder{color:#44454c;letter-spacing:5px}
-.wrl-input:focus{border-color:#7c83ff;box-shadow:0 0 0 3px rgba(124,131,255,0.14)}
+.wrl-input:focus{border-color:#44a9ff;box-shadow:0 0 0 3px rgba(68,169,255,0.14)}
 .wrl-input.err{border-color:#ef4444;box-shadow:0 0 0 3px rgba(239,68,68,0.12)}
 .wrl-input:disabled{opacity:.55}
 .wrl-note{font-size:11.5px;line-height:1.5;margin:12px 2px 0;min-height:16px;display:flex;align-items:center;gap:8px}
 .wrl-note.muted{color:#6a6c73}
-.wrl-note.connecting{color:#7c83ff}
+.wrl-note.connecting{color:#44a9ff}
 .wrl-note.err{color:#f06565}
-.wrl-spin{width:13px;height:13px;border-radius:50%;border:2px solid rgba(124,131,255,0.25);border-top-color:#7c83ff;animation:wrlSpin .7s linear infinite;flex-shrink:0}
+.wrl-spin{width:13px;height:13px;border-radius:50%;border:2px solid rgba(68,169,255,0.25);border-top-color:#44a9ff;animation:wrlSpin .7s linear infinite;flex-shrink:0}
 @keyframes wrlSpin{to{transform:rotate(360deg)}}
 .wrl-btn{margin-top:20px;width:100%;background:#1fd87f;color:#05291a;border:0;border-radius:5px;padding:13px;font-size:13.5px;font-weight:700;font-family:inherit;letter-spacing:.01em;cursor:pointer;transition:background .16s ease,transform .1s ease}
 .wrl-btn:hover{background:#2ee98e}
@@ -72,12 +72,12 @@ const LOGIN_CSS = `
 .wrl-wrap.light::after{background:radial-gradient(ellipse 90% 80% at center,rgba(255,255,255,0),rgba(226,228,232,0.4) 88%)}
 .wrl-wrap.light .wrl-card{background:rgba(255,255,255,0.86);border-color:rgba(0,0,0,0.1);box-shadow:0 30px 90px rgba(0,0,0,0.18)}
 .wrl-wrap.light .wrl-left{border-right-color:rgba(0,0,0,0.08)}
-.wrl-wrap.light .wrl-logo{content:url("/images/phantom-cheats-header-light.png")}
+.wrl-wrap.light .wrl-logo{content:url("/images/peak-cheats-header-light.png")}
 .wrl-wrap.light .wrl-h{color:#14151a}
 .wrl-wrap.light .wrl-sub{color:#565b63}
-.wrl-wrap.light .wrl-shield{background:rgba(124,131,255,0.09);border-color:rgba(124,131,255,0.24)}
-.wrl-wrap.light .wrl-shield-ic{background:rgba(124,131,255,0.16)}
-.wrl-wrap.light .wrl-shield-ic svg{stroke:#5a62e0}
+.wrl-wrap.light .wrl-shield{background:rgba(68,169,255,0.09);border-color:rgba(68,169,255,0.24)}
+.wrl-wrap.light .wrl-shield-ic{background:rgba(68,169,255,0.16)}
+.wrl-wrap.light .wrl-shield-ic svg{stroke:#038cff}
 .wrl-wrap.light .wrl-shield-t{color:#1c1d21}
 .wrl-wrap.light .wrl-shield-p{color:#565b63}
 .wrl-wrap.light .wrl-faq{border-color:rgba(0,0,0,0.1);background:rgba(0,0,0,0.02)}
@@ -265,7 +265,7 @@ export default function WebRadarClient({ initialHash }) {
         <div className="wrl-card">
           <div className="wrl-left">
             <div className="wrl-brand">
-              <img className="wrl-logo" src="/images/phantom-cheats-header.png" alt="phantom-cheats.com" />
+              <img className="wrl-logo" src="/images/peak-cheats-header.png" alt="peak-cheats.com" />
             </div>
 
             <div>
@@ -359,7 +359,7 @@ function buildRadarHTML() {
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#1A1A1A;--surface:rgba(23,24,29,0.92);--surface-2:#1e1f25;--border:rgba(255,255,255,0.05);--text:#e2e2e2;--muted:#9195a0;--muted-2:#50545c;--primary:#919dda;--primary-rgb:145,157,218;--scheme-end:#8bb4dd;--scheme-end-rgb:139,180,221;--accent-grad:linear-gradient(90deg,#7c6fb2,#8bb4dd);--success:#17c964;--danger:#ef4444;--font:'Inter',sans-serif;--font-admin:'Plus Jakarta Sans',system-ui,sans-serif}
+:root{--bg:#1A1A1A;--surface:rgba(23,24,29,0.92);--surface-2:#1e1f25;--border:rgba(255,255,255,0.05);--text:#e2e2e2;--muted:#9195a0;--muted-2:#50545c;--primary:#34afff;--primary-rgb:52, 175, 255;--scheme-end:#31d6ff;--scheme-end-rgb:49, 214, 255;--accent-grad:linear-gradient(90deg,#227aff,#31d6ff);--success:#17c964;--danger:#ef4444;--font:'Inter',sans-serif;--font-admin:'Plus Jakarta Sans',system-ui,sans-serif}
 html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:var(--font);user-select:none}
 #nav{position:fixed;top:0;left:0;right:0;height:58px;background:rgba(18,18,18,0.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;padding:0 20px;z-index:100;gap:12px;font-family:var(--font-admin);font-weight:300}
 .nav-brand{display:flex;align-items:center;gap:8px;flex-shrink:0;text-decoration:none;font-size:15px;font-weight:700;letter-spacing:-0.01em;color:#fff;font-family:var(--font-admin)}
@@ -392,7 +392,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);fon
 html.light{--bg:#f2f3f5;--surface:#ffffff;--surface-2:#e9ebee;--surface-3:#dfe2e6;--text:#1c1d21;--muted:#5b616b;--muted-2:#9aa0a8;--border:rgba(0,0,0,0.08)}
 html.light body{background:var(--bg);color:var(--text)}
 html.light #nav{background:rgba(255,255,255,0.92);border-bottom-color:rgba(0,0,0,0.08)}
-html.light .nav-brand img{content:url("/images/phantom-cheats-header-light.png")}
+html.light .nav-brand img{content:url("/images/peak-cheats-header-light.png")}
 html.light .atb-link{color:#555}
 html.light .atb-link:hover{background:rgba(0,0,0,0.05);color:#111}
 html.light .atb-icon{color:#555}
@@ -400,7 +400,7 @@ html.light .atb-icon:hover{background:rgba(0,0,0,0.06);color:#111}
 html.light #sidebar{background:#f2f3f5;border-right-color:rgba(0,0,0,0.08)}
 html.light .sec-top{color:#444}
 html.light .sec-top:hover{background:rgba(0,0,0,0.05);color:#111}
-html.light .sb-sec.open .sec-top{color:#1c1d21;background:rgba(145,157,218,0.2)}
+html.light .sb-sec.open .sec-top{color:#1c1d21;background:rgba(52,175,255,0.2)}
 html.light .sp-lbl,html.light .sp-clr-row .sp-clr-lbl{color:#444}
 html.light .info-k{color:#9aa0a8}html.light .info-v{color:#1c1d21}
 html.light #map-container,html.light #lobby-bg{background:var(--bg)}
@@ -425,12 +425,12 @@ html.light .pl{color:#000;text-shadow:0 1px 2px rgba(255,255,255,0.95),0 0 3px r
 .sb-sec{margin-bottom:0}
 .sec-top{display:flex;align-items:center;gap:10px;margin:0 8px;padding:6px 10px;border-radius:6px;border-left:2px solid transparent;cursor:pointer;font-size:13px;font-weight:500;color:#bdbdbd;transition:background 0.15s ease,color 0.15s ease}
 .sec-top:hover{color:#fff;background:rgba(255,255,255,0.04)}
-.sb-sec.open .sec-top{color:#fff;background:rgba(145,157,218,0.16);border-left-color:#919dda}
+.sb-sec.open .sec-top{color:#fff;background:rgba(52,175,255,0.16);border-left-color:#34afff}
 .sec-top .sec-ico{flex-shrink:0;color:#7c7c7c;transition:color 0.15s ease}
-.sb-sec.open .sec-top .sec-ico{color:#919dda}
+.sb-sec.open .sec-top .sec-ico{color:#34afff}
 .sec-top>span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sec-top .arr{margin-left:auto;flex-shrink:0;color:#7c7c7c;transition:transform 0.22s ease,color 0.15s ease}
-.sb-sec.open .sec-top .arr{transform:rotate(180deg);color:#919dda}
+.sb-sec.open .sec-top .arr{transform:rotate(180deg);color:#34afff}
 .sec-body{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows 0.24s ease,opacity 0.18s ease}
 .sb-sec.open .sec-body{grid-template-rows:1fr;opacity:1}
 .sec-body-inner{overflow:hidden;min-height:0;display:flex;flex-direction:column;gap:2px;margin:4px 8px 6px 24px;padding-left:12px;border-left:1px solid rgba(255,255,255,0.1)}
@@ -453,7 +453,7 @@ html.light .pl{color:#000;text-shadow:0 1px 2px rgba(255,255,255,0.95),0 0 3px r
 .sb-foot{margin-top:auto;padding:12px;flex:0 0 auto;display:flex;flex-direction:column;gap:6px;border-top:1px solid rgba(255,255,255,0.06);position:sticky;bottom:-8px;background:#121212;z-index:2}
 html.light .sb-foot{background:#f2f3f5;border-top-color:rgba(0,0,0,0.08)}
 .sb-user-card{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 10px;border-radius:4px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.03);min-width:0}
-.sb-ava{width:34px;height:34px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;background:rgba(145,157,218,0.18);color:#a5b8e8}
+.sb-ava{width:34px;height:34px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;background:rgba(52,175,255,0.18);color:#8edaff}
 .sb-meta{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
 .sb-name{margin:0;color:#f3f4f6;font-size:12px;font-weight:600;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;filter:blur(4px);user-select:none;transition:filter .35s ease;cursor:default}
 .sb-user-card:hover .sb-name{filter:blur(0)}
@@ -467,7 +467,7 @@ html.light .sb-foot{background:#f2f3f5;border-top-color:rgba(0,0,0,0.08)}
 #cpk{position:fixed;z-index:9999;display:none;width:220px;background:var(--surface-2);border:1px solid rgba(255,255,255,0.05);border-radius:8px;padding:12px;box-shadow:0 8px 32px rgba(0,0,0,0.6);font-family:var(--font)}
 #cpk-sv{position:relative;width:100%;height:140px;border-radius:6px;cursor:crosshair;overflow:hidden}
 #cpk-sv-cur{position:absolute;width:12px;height:12px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 4px rgba(0,0,0,0.5);pointer-events:none;transform:translate(-50%,-50%)}
-#cpk-hue{width:100%;height:14px;border-radius:7px;margin-top:10px;cursor:crosshair;background:linear-gradient(to right,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00);position:relative}
+#cpk-hue{width:100%;height:14px;border-radius:7px;margin-top:10px;cursor:crosshair;background:linear-gradient(to right,#f00,#ff0,#0f0,#0ff,#0082ff,#005eff,#f00);position:relative}
 #cpk-hue-cur{position:absolute;width:6px;height:18px;border:2px solid #fff;border-radius:3px;box-shadow:0 0 4px rgba(0,0,0,0.5);pointer-events:none;transform:translate(-50%,-50%);top:50%}
 #cpk-hex{display:flex;align-items:center;gap:8px;margin-top:10px}
 #cpk-hex label{color:var(--muted-2);font-size:10px}
@@ -622,12 +622,12 @@ html.light #wr-toast{background:rgba(252,252,253,0.94);border-color:rgba(0,0,0,0
 </head>
 <body>
 <div id="nav">
-<a href="/" class="nav-brand"><img src="/images/phantom-cheats-header.png" alt="phantom-cheats.com"></a>
+<a href="/" class="nav-brand"><img src="/images/peak-cheats-header.png" alt="peak-cheats.com"></a>
 <nav class="atb-nav">
 <div class="nav-pill status off" id="ss">Waiting...</div>
-<a href="https://phantom-cheats.com" target="_blank" rel="noopener noreferrer" class="atb-link"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span class="atb-lbl">Website</span></a>
-<a href="https://discord.gg/phantom-cheats" target="_blank" rel="noopener noreferrer" class="atb-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057.1 18.08.12 18.1.143 18.115a19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg><span class="atb-lbl">Discord</span></a>
-<a href="https://discord.gg/phantom-cheats" target="_blank" rel="noopener noreferrer" class="atb-link"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span class="atb-lbl">Support</span></a>
+<a href="https://peak-cheats.com" target="_blank" rel="noopener noreferrer" class="atb-link"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span class="atb-lbl">Website</span></a>
+<a href="https://discord.gg/peakcheats" target="_blank" rel="noopener noreferrer" class="atb-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057.1 18.08.12 18.1.143 18.115a19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg><span class="atb-lbl">Discord</span></a>
+<a href="https://discord.gg/peakcheats" target="_blank" rel="noopener noreferrer" class="atb-link"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span class="atb-lbl">Support</span></a>
 <button type="button" class="atb-link atb-btn" onclick="openResp()" title="Backend response monitor"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span>Response:</span><span id="resp-val">—</span></button>
 <button type="button" class="atb-icon atb-btn" id="theme-btn" onclick="toggleTheme()" title="Theme"></button>
 <button type="button" class="atb-icon atb-btn" onclick="doLogout()" title="Sign out"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
@@ -663,7 +663,7 @@ html.light #wr-toast{background:rgba(252,252,253,0.94);border-color:rgba(0,0,0,0
 </div></div></div>
 <div class="sb-sec"><div class="sec-top" onclick="this.parentNode.classList.toggle('open')"><svg class="sec-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".8" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".8" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".8" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".8" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C22 6.012 17.502 2 12 2z"/></svg><span>Colors</span><svg class="arr" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></div><div class="sec-body"><div class="sec-body-inner">
 <div class="sp-clr-row"><div class="sp-clr-dot" id="d-enemy" style="background:#ef4444"></div><div class="sp-clr-lbl">Enemy</div><div class="sp-swatch" id="c-enemy" onclick="openCpk('enemy',this)" style="background:#ef4444"></div></div>
-<div class="sp-clr-row"><div class="sp-clr-dot" id="d-team" style="background:#44aaff"></div><div class="sp-clr-lbl">Team</div><div class="sp-swatch" id="c-team" onclick="openCpk('team',this)" style="background:#44aaff"></div></div>
+<div class="sp-clr-row"><div class="sp-clr-dot" id="d-team" style="background:#0cceff"></div><div class="sp-clr-lbl">Team</div><div class="sp-swatch" id="c-team" onclick="openCpk('team',this)" style="background:#0cceff"></div></div>
 <div class="sp-clr-row"><div class="sp-clr-dot" id="d-local" style="background:#17c964"></div><div class="sp-clr-lbl">Me</div><div class="sp-swatch" id="c-local" onclick="openCpk('local',this)" style="background:#17c964"></div></div>
 <div style="padding:6px 0"><div class="sp-tog" onclick="rstc()" style="width:auto;padding:3px 10px;border-radius:4px;font-size:9px;color:var(--muted);cursor:pointer;text-align:center">Reset</div></div>
 </div></div></div>
@@ -708,7 +708,7 @@ ovl=document.getElementById('player-overlay'),crd=document.getElementById('coord
 zb=document.getElementById('zoom-badge'),sd=document.getElementById('sd'),st=document.getElementById('st'),
 pcEl=document.getElementById('inf-pc'),posEl=document.getElementById('inf-pos');
 mapImg=document.getElementById('map-img');
-var DEF={enemy:'#ef4444',team:'#44aaff',local:'#17c964',range:'#9783d1'};
+var DEF={enemy:'#ef4444',team:'#0cceff',local:'#17c964',range:'#1d70ff'};
 var clrs={enemy:DEF.enemy,team:DEF.team,local:DEF.local,range:DEF.range};
 var cStyle=document.createElement('style');document.head.appendChild(cStyle);
 var plStyle=document.createElement('style');document.head.appendChild(plStyle);
@@ -761,7 +761,7 @@ function pingOrigin(){if(realOrigin)return realOrigin;var o=location.origin;if(o
 function pingResp(){var origin=pingOrigin();if(!origin)return;var target=origin+'/api/ping?t='+Date.now();var start=performance.now();var done=function(){var ms=Math.round(performance.now()-start);respMs=ms;respHist.push(ms);if(respHist.length>60)respHist.shift();var rv=document.getElementById('resp-val');if(rv)rv.textContent=ms+'ms';if(respOpen)renderResp()};fetch(target,{method:'GET',cache:'no-store'}).then(done,done)}
 function openResp(){respOpen=true;var m=document.getElementById('resp-modal');if(m)m.classList.add('open');renderResp()}
 function closeResp(){respOpen=false;var m=document.getElementById('resp-modal');if(m)m.classList.remove('open')}
-function renderResp(){var cur=document.getElementById('resp-cur'),avg=document.getElementById('resp-avg'),smp=document.getElementById('resp-smp'),sv=document.getElementById('resp-chart');if(cur)cur.textContent=respMs==null?'—':respMs+'ms';if(smp)smp.textContent=respHist.length;if(avg)avg.textContent=respHist.length?Math.round(respHist.reduce(function(a,b){return a+b},0)/respHist.length)+'ms':'—';if(!sv)return;if(!respHist.length){sv.innerHTML='';return}var W=560,H=140,n=respHist.length,mx=Math.max.apply(null,respHist),mn=Math.min.apply(null,respHist),rng=Math.max(1,mx-mn),pts=[];for(var i=0;i<n;i++){var x=n===1?0:(i/(n-1))*W;var y=H-6-((respHist[i]-mn)/rng)*(H-12);pts.push(x.toFixed(1)+','+y.toFixed(1))}sv.innerHTML='<polyline fill="none" stroke="#9783d1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="'+pts.join(' ')+'"/>'}
+function renderResp(){var cur=document.getElementById('resp-cur'),avg=document.getElementById('resp-avg'),smp=document.getElementById('resp-smp'),sv=document.getElementById('resp-chart');if(cur)cur.textContent=respMs==null?'—':respMs+'ms';if(smp)smp.textContent=respHist.length;if(avg)avg.textContent=respHist.length?Math.round(respHist.reduce(function(a,b){return a+b},0)/respHist.length)+'ms':'—';if(!sv)return;if(!respHist.length){sv.innerHTML='';return}var W=560,H=140,n=respHist.length,mx=Math.max.apply(null,respHist),mn=Math.min.apply(null,respHist),rng=Math.max(1,mx-mn),pts=[];for(var i=0;i<n;i++){var x=n===1?0:(i/(n-1))*W;var y=H-6-((respHist[i]-mn)/rng)*(H-12);pts.push(x.toFixed(1)+','+y.toFixed(1))}sv.innerHTML='<polyline fill="none" stroke="#1d70ff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="'+pts.join(' ')+'"/>'}
 setInterval(pingResp,1000);pingResp();
 function tdm(){darkMap=!darkMap;var db=document.getElementById('dark-btn');if(db)db.className='map-icon-btn'+(darkMap?' on':'');mapImg.style.filter=darkMap?'grayscale(1) brightness(0.45)':'';try{localStorage.setItem('wr_dark',darkMap?'true':'false')}catch(e){}}
 function tfov(){showFov=!showFov;document.getElementById('t-fov').className='sp-tog'+(showFov?' on':'');try{localStorage.setItem('wr_fov',showFov?'true':'false')}catch(e){}}

@@ -43,8 +43,8 @@ export default function GameMenu({ game, values, setValues, onUnload }) {
     <div className={styles.menu}>
       <header data-drag>
         <strong>
-          <img src="/images/phantom.png" alt="" draggable={false} />
-          phantom-cheats<sup>.com</sup>
+          <img src="/images/peak.png" alt="" draggable={false} />
+          peak-cheats<sup>.com</sup>
         </strong>
         {page.tabs.map(({ name, icon: Icon }, index) => (
           <button key={name} type="button" aria-pressed={index === tabIndex} onClick={() => setTabIndex(index)}>

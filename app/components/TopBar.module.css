@@ -1,4 +1,4 @@
-/* At the top of the page, it scrolls away with it. Above the snow (30), below dialogs. */
+/* At the top of the page, it scrolls away with it. Below dialogs. */
 .wrap {
   position: absolute;
   top: 12px;
@@ -29,7 +29,7 @@
 
 /* Over the pictures of the product pages: a thin edge of frosted glass, drawn inside, so nothing moves. */
 .bar[data-edge] {
-  box-shadow: inset 0 0 0 1px rgba(226, 230, 240, 0.13);
+  box-shadow: inset 0 0 0 1px rgba(215, 239, 251, 0.13);
 }
 
 .logo {

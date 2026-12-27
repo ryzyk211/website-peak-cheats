@@ -7,7 +7,7 @@
 
 .showcase {
   position: relative;
-  margin-top: 64px;
+  margin-top: 40px;
   perspective: 1600px;
 }
 
@@ -52,99 +52,16 @@
   display: none;
 }
 
-.screen video {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.snow {
-  position: absolute;
-  top: 0;
-  left: -0.55%;
-  width: 101.1%;
-  max-width: none;
-  height: auto;
-  transform: translateY(-50%);
-  pointer-events: none;
-  user-select: none;
-}
-
-.film {
+.picture {
   position: absolute;
   inset: 0;
-}
-
-img.film {
   width: 100%;
   height: 100%;
   object-fit: cover;
   user-select: none;
 }
 
-.youtube {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  background: #0b0c10;
-}
-
-/* Taller than the film: YouTube puts its title and logo into the bars above and below, which are cut off. */
-.youtube iframe {
-  position: absolute;
-  top: -140px;
-  left: 0;
-  width: 100%;
-  height: calc(100% + 280px);
-  border: 0;
-  pointer-events: none;
-}
-
-.youtube span {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 26px;
-  background: radial-gradient(circle at 50% 46%, #23253a, #0b0c10 62%);
-  transition: opacity 0.5s ease;
-}
-
-.youtube[data-clean] span {
-  opacity: 0;
-}
-
-.youtube span img {
-  width: min(260px, 40cqw);
-  height: auto;
-}
-
-/* A light that runs along a line while the film loads */
-.youtube span i {
-  width: min(180px, 30cqw);
-  height: 3px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, transparent, var(--primary-start), var(--primary-end), transparent) 0 0 / 60% 100% no-repeat
-    rgba(255, 255, 255, 0.08);
-  animation: loading 1.3s ease-in-out infinite;
-}
-
-.youtube[data-clean] span i {
-  animation: none;
-}
-
-@keyframes loading {
-  from {
-    background-position: -160% 0;
-  }
-  to {
-    background-position: 260% 0;
-  }
-}
-
-/* The aim circle of "Show FOV" and "Fill FOV" in the middle of the film */
+/* The aim circle of "Show FOV" and "Fill FOV" in the middle of the picture */
 .fov {
   position: absolute;
   top: 50%;
@@ -158,7 +75,7 @@ img.film {
   pointer-events: none;
 }
 
-/* One unit is one pixel of a 1280 pixels wide film. */
+/* One unit is one pixel of a 1280 pixels wide picture. */
 .crosshair {
   position: absolute;
   top: 50%;
@@ -177,7 +94,7 @@ img.film {
 }
 
 .box {
-  /* The width of the menu in percent of the film, and one pixel of the real menu, which is 766 pixels wide. */
+  /* The width of the menu in percent of the picture, and one pixel of the real menu, which is 766 pixels wide. */
   --menu-scale: 38;
   --u: calc(var(--menu-scale) * 1cqw / 766);
   transition: --menu-scale 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
@@ -205,7 +122,7 @@ img.film {
 }
 
 .box :focus-visible {
-  outline: 2px solid #8bb4dd;
+  outline: 2px solid #31d6ff;
   outline-offset: 2px;
 }
 
@@ -267,7 +184,7 @@ img.film {
 }
 
 .toolbar button[aria-expanded="true"] svg {
-  color: #8bb4dd;
+  color: #31d6ff;
 }
 
 .toolbar.games {
@@ -347,7 +264,7 @@ img.film {
   grid-template-columns: calc(184 * var(--u)) minmax(0, 1fr);
   height: calc(514 * var(--u));
   overflow: hidden;
-  border-top: 1px solid #7f86bf;
+  border-top: 1px solid #0795ff;
   border-radius: calc(8 * var(--u));
   background: #0b0d11;
   color: #dddee2;
@@ -394,7 +311,7 @@ img.film {
 
 .menu header sup {
   margin: 0 0 calc(5 * var(--u)) calc(2 * var(--u));
-  color: #7fa3cf;
+  color: #17caff;
   font-size: 0.75em;
   line-height: 1;
 }
@@ -427,7 +344,7 @@ img.film {
 
 .menu header button[aria-pressed="true"] svg,
 .menu nav button[aria-current] svg {
-  color: #82b1e4;
+  color: #2fd3ff;
 }
 
 .menu header small {
@@ -532,7 +449,7 @@ img.film {
 .card {
   overflow: hidden;
   border: 1px solid #1c1e23;
-  border-top-color: #8b93c4;
+  border-top-color: #18a1ff;
   border-radius: calc(5 * var(--u));
   background: #17181c;
 }
@@ -587,8 +504,8 @@ img.film {
 }
 
 .row[data-on] i {
-  border-color: #a9b6ea;
-  background: linear-gradient(90deg, #958fd3, #8bb0dd);
+  border-color: #94d7ff;
+  background: linear-gradient(90deg, #2b8cff, #31d0ff);
   color: #15161b;
 }
 
@@ -635,7 +552,7 @@ img.film {
   flex-shrink: 0;
   width: calc(15 * var(--u));
   height: calc(15 * var(--u));
-  color: #78b4f0;
+  color: #31d6ff;
 }
 
 .keySlot {
@@ -857,7 +774,7 @@ img.film {
   padding: 0;
   border: 0;
   background: none;
-  color: #8f9be6;
+  color: #3eb0ff;
   vertical-align: middle;
   cursor: pointer;
 }
@@ -1003,7 +920,7 @@ img.film {
 }
 
 .color:focus-within {
-  outline: 2px solid #8bb4dd;
+  outline: 2px solid #31d6ff;
   outline-offset: 2px;
 }
 
@@ -1022,7 +939,7 @@ img.film {
   width: calc(4 * var(--u));
   height: calc(4 * var(--u));
   border-radius: 50%;
-  background: #8f9be6;
+  background: #3eb0ff;
 }
 
 .slider small {
@@ -1046,7 +963,7 @@ img.film {
   margin: 0 calc(var(--knob) / 2);
   border-radius: 1px;
   background:
-    linear-gradient(90deg, #9c86d2, #6a86ad) 0 / calc(var(--share) * 100%) 100% no-repeat,
+    linear-gradient(90deg, #2172ff, #6a86ad) 0 / calc(var(--share) * 100%) 100% no-repeat,
     #1e1f25;
 }
 
@@ -1068,7 +985,7 @@ img.film {
 
 .slider input::-moz-range-progress {
   height: calc(6 * var(--u));
-  background: linear-gradient(90deg, #9c86d2, #6a86ad);
+  background: linear-gradient(90deg, #2172ff, #6a86ad);
 }
 
 .slider input::-moz-range-thumb {
@@ -1110,7 +1027,7 @@ img.film {
   right: calc(9 * var(--u));
   width: calc(14 * var(--u));
   height: calc(14 * var(--u));
-  color: #7f8bd0;
+  color: #18a2ff;
   pointer-events: none;
 }
 
@@ -1198,9 +1115,5 @@ img.film {
   .panel,
   .panel[data-open] {
     transition: none;
-  }
-
-  .youtube span i {
-    animation: none;
   }
 }

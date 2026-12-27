@@ -238,9 +238,9 @@ export function ConnectLoaderClient({ licenseKey, appId }) {
         <section className={styles.card}>
           <div className={styles.header}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className={styles.logo} src="/images/phantom.png" alt="phantom-cheats" />
+            <img className={styles.logo} src="/images/peak.png" alt="peak-cheats" />
             <div className={styles.headerText}>
-              <div className={styles.brand}>phantom-cheats</div>
+              <div className={styles.brand}>peak-cheats</div>
               <h1 className={styles.title}>Discord OAuth</h1>
             </div>
           </div>
